@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 271 67% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 346 79% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 240 6% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 271 67% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 346 79% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 221 83% 53%;
+
+    --sidebar-background: 240 6% 10%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 16%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Hebrew font setup */
+  @font-face {
+    font-family: 'Heebo';
+    src: url('https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400;500;600;700;800;900&display=swap');
+    font-display: swap;
+  }
+}
+
+@layer components {
+  /* Glass morphism components */
+  .glass {
+    @apply bg-white/80 dark:bg-black/80 backdrop-blur-md border border-white/30 dark:border-black/30 shadow-lg;
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl transition-all duration-300 hover:shadow-xl;
+  }
+  
+  /* Blob animation for decorative elements */
+  .blob {
+    @apply animate-blob transition-all duration-1000;
+  }
+  
+  /* Progress bar component */
+  .progress-bar {
+    @apply h-2 bg-muted rounded-full overflow-hidden;
+  }
+  
+  .progress-bar-value {
+    @apply h-full bg-primary rounded-full transition-all duration-500;
+  }
+  
+  /* Button styles */
+  .btn-primary {
+    @apply rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 font-medium transition-all duration-300 hover:shadow-lg active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90 px-6 py-3 font-medium transition-all duration-300 hover:shadow-lg active:scale-95;
+  }
+  
+  .btn-accent {
+    @apply rounded-full bg-accent text-accent-foreground hover:bg-accent/90 px-6 py-3 font-medium transition-all duration-300 hover:shadow-lg active:scale-95;
+  }
+  
+  /* Chat bubbles */
+  .chat-bubble-user {
+    @apply bg-primary text-primary-foreground px-4 py-3 rounded-2xl rounded-tr-none max-w-[80%] shadow-md;
+  }
+  
+  .chat-bubble-bot {
+    @apply glass px-4 py-3 rounded-2xl rounded-tl-none max-w-[80%] shadow-md;
+  }
+  
+  /* Interactive card effects */
+  .interactive-card {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer;
+  }
+  
+  /* Step indicator */
+  .step-indicator {
+    @apply flex items-center justify-center gap-2 py-4;
+  }
+  
+  .step-dot {
+    @apply w-3 h-3 rounded-full bg-muted transition-all duration-300;
+  }
+  
+  .step-dot.active {
+    @apply bg-primary w-4 h-4;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/50 rounded-full hover:bg-primary/70 transition-colors;
+  }
+  
+  /* Markdown content styling */
+  .markdown-content {
+    @apply text-sm leading-relaxed;
+  }
+  
+  .markdown-content h1 {
+    @apply text-xl font-bold mb-2 mt-3;
+  }
+  
+  .markdown-content h2 {
+    @apply text-lg font-bold mb-2 mt-3;
+  }
+  
+  .markdown-content h3 {
+    @apply text-base font-bold mb-1 mt-2;
+  }
+  
+  .markdown-content p {
+    @apply mb-2;
+  }
+  
+  .markdown-content ul, .markdown-content ol {
+    @apply mb-2 pl-5;
+  }
+  
+  .markdown-content ul {
+    @apply list-disc;
+  }
+  
+  .markdown-content ol {
+    @apply list-decimal;
+  }
+  
+  .markdown-content a {
+    @apply text-primary underline;
+  }
+  
+  .markdown-content code {
+    @apply bg-muted px-1 py-0.5 rounded text-sm font-mono;
+  }
+  
+  .markdown-content pre {
+    @apply bg-muted p-3 rounded my-2 overflow-x-auto;
+  }
+  
+  .markdown-content blockquote {
+    @apply border-r-4 border-primary/30 pr-3 italic my-2;
+  }
+  
+  /* Direction setup for RTL */
+  .rtl {
+    direction: rtl;
+  }
+  
+  .ltr {
+    direction: ltr;
+  }
+  
+  /* Override for blob animations */
+  .no-blob-animation * {
+    animation: none !important;
+    transition: opacity 0.3s, transform 0.3s !important;
+  }
+}
+
+/* Custom timeline styles */
+.timeline-compact .w-16 {
+  width: 3rem !important; /* Bigger circle width */
+  height: 3rem !important; /* Bigger circle height */
+  font-size: 1rem !important; /* Bigger font size for numbers */
+}
+
+.timeline-compact .gap-16 {
+  gap: 2rem !important; /* Adjusted gap between steps */
+}
+
+.timeline-compact {
+  transform: scale(0.95);
+  transform-origin: center;
+}
