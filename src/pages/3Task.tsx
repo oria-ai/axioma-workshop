@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams, Link } from "react-router-dom";
-import { FileDown, ExternalLink, SendHorizontal, ArrowLeft } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
+import { FileDown, ExternalLink, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import AnimatedButton from "@/components/AnimatedButton";
 import ProcessTimeline from "@/components/ProcessTimeline";
@@ -8,8 +8,6 @@ import { useToast } from "@/hooks/use-toast";
 import type { TimelineStep } from "@/components/ProcessTimeline";
 import WelcomeBackground from "@/components/WelcomeBackground";
 import InstructionCarousel, { InstructionCard } from "@/components/InstructionCarousel";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
 
 const WorkIcon = () => (
   <svg 
@@ -40,13 +38,20 @@ const newlineToBr = (s: string) =>
     .replace(/\n{2,}/g, "<br><br>")
     .replace(/\n/g, "<br>");
 
+// Centralized styles for per-card action buttons (single source of truth)
+type ActionColor = 'purple' | 'blue';
+const ACTION_BUTTON_COLOR_CLASSES: Record<ActionColor, string> = {
+  purple: 'bg-purple-600 hover:bg-purple-700 text-white',
+  blue: 'bg-blue-600 hover:bg-blue-700 text-white',
+};
+
 // Per-card action button config placed next to instructions
 type CardAction = {
   type: 'link' | 'download';
   label: string;
   url?: string;        // for type 'link'
   fileUrl?: string;    // for type 'download' (falls back to currentTask.fileUrl if omitted)
-  variant?: 'primary' | 'secondary' | 'accent';
+  color?: ActionColor; // optional override: 'purple' or 'blue'
 };
 
 // Instructions (editable as normal multiline strings)
@@ -68,14 +73,14 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
       `,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'download', label: 'להורדת הקובץ' },
-        { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', variant: 'secondary' },
+        { type: 'link', label: 'להורדת הקובץ', url: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=drive_link', color: 'blue' },
+        { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/' },
       ],
     },
     {
       id: 3,
       content: `<b>תרגום המסמך האירופי לעברית והשוואה בין מסמכים</b>
-      - לאחר שאיתרתם את המסמך האירופי, בקשו מ-Perplexity לתרגם את עיקרי המסמך לעברית.
+- לאחר שאיתרתם את המסמך האירופי, בקשו מ-Perplexity לתרגם את עיקרי המסמך לעברית.
 דוגמה לניסוח באנגלית:
 “Please summarize and translate the main points of this European AI policy document into Hebrew.”
 - ודאו שהתרגום כולל את העקרונות המרכזיים, הכותרות וההמלצות העיקריות.
@@ -86,41 +91,64 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
 `,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', variant: 'secondary' },
+        { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/' },
       ],
     },
     {
       id: 4,
-      content: `טוב, היום כולם רוצים את המידע באופן ויזואלי. בואו נייצר אינפוגרפיקה שממחישה את המסרים העיקריים של המסמך שלנו.
-
-הכנסו ל- Napkin AI ובצעו רישום מהיר באמצעות חשבון ה-Google שלכם (אל תסגרו את CHAT GPT, כבר חוזרים אליו).`,
+      content: `<b>השוואת מדיניות באקסל בעזרת ChatGPT</b>
+- היכנסו ל־ChatGPT.
+- העלו לשיחה את שני המסמכים:
+המסמך האירופי שמצאתם ותרגמתם.
+המסמך הישראלי של מערך הדיגיטל הלאומי (מצורף לכם מראש).
+- בקשו מ־ChatGPT לערוך השוואה בין ההמלצות המרכזיות של שני המסמכים, ולהציג את ההבדלים והדמיון ביניהם בטבלה מסודרת שמתאימה לייצוא לאקסל.      
+      `,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: 'Chat-GPT', url: 'https://chatgpt.com' },
+      ],
     },
     {
       id: 5,
-      content: `העתיקו את תמצות המסמך בעברית מCHAT GPT ל Napkin AI
-עשו מספר ניסיונות ובחרו יחד באינפוגרפיקה שמייצגת בצורה הטובה ביותר את סיכום המסמך בעיניכם.
-שמרו את התמונה על המחשב וטענו אותה לפאדלט (קישור למטה 👇).`,
+      content: `<b>ניתוח והשוואה בין שני מסמכים, הפקת תובנות</b>
+בחרו שני מסמכים רלוונטיים לתחום הפעילות שלכם. למשל:
+-מדיניות משרדית (דיגיטל, שירות, ניהול ידע)
+-דו"ח פנימי או בין־משרדי
+-נוהל מקצועי או רגולציה
+-השוואה בין נוהל פנימי למסמך ממשלתי אחר (או בינלאומי)
+🔒 שימו לב: אין להעלות מסמכים רגישים או אישיים! השתמשו רק במסמכים ציבוריים או מגרסאות "מנוקות".
+העלו את שני המסמכים לאחד מכלי ה-AI (כמו GPT, Claude, Gemini, עוד)
+בקשו מהכלי לבצע:
+-השוואה בין הגישות של שני המסמכים
+-ניתוח נקודות חוזק וחולשה של כל מסמך
+-תובנות והמלצות ליישום עתידי
+✍️ שמרו את התובנות המתקבלות – תצטרכו אותן לשלב הבא.
+      
+      `,
       bgColor: "bg-blue-100",
     },
     {
       id: 6,
-      content: `במשימה זו התנסתם בשימוש בכלי שפה דיגיטליים להפקת מידע במהירות וביעילות.
-למדתם לסכם, לתמצת, לתרגם וליצור המחשה ויזואלית של מסמך מדיניות בעזרת ChatGPT ו-Napkin AI.`,
-      bgColor: "bg-blue-100",
-    },
-  ],
-  "2": [
-    {
-      id: 1,
-      content: `מהו הצוות המנצח עבורכם? בואו נכין תמונה של הצוות הזה.
-כעת נלמד כיצד ניתן לעשות מניפולציות על תמונות באמצעות כלי AI. (בעצם נעצב תמונה כרצונכם).`,
+      content: `העמקה ויצירת פודקאסט ב־NotebookLM
+העתיקו את התובנות שאספתם והזינו אותן ל־NotebookLM.
+בקשו מהכלי להעמיק את הניתוח, למשל:
+אילו מגמות או דפוסים עולים מהשוואת הגישות?
+מה ניתן ללמוד מהפערים? מה חשוב לקחת הלאה?
+כיצד ניתן ליישם את ההמלצות בהקשר הציבורי או המשרדי?
+לאחר מכן, בקשו מ־NotebookLM לנסח תסריט לפודקאסט כתוב שיסכם את עיקרי הדברים.
+הנחו את הכלי להתמקד בנושאים שחשובים לכם, לדוגמא:
+-המלצות ליישום עתידי
+-דגשים שעלו מהשוואת הגישות
+-מה חשוב לדעת אם רוצים להטמיע את הרעיונות בארגון ממשלתי
+לחצו על Deep Dive conversation (בחלק הימני של המסך) על מנת שהכלי יחולל לכם פודקאסט
+
+`,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'link', label: 'Remove.bg', url: 'https://www.remove.bg/', variant: 'secondary' },
-        { type: 'link', label: 'Sider AI', url: 'https://sider.ai/create/image/photo-background-changer', variant: 'secondary' },
+        { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/' },
       ],
-    },
+    }],
+    "2": [
     {
       id: 2,
       content: `בחרו את אחד הכלים - Sider AI / Remove.bg.
@@ -128,8 +156,8 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
 צלמו את עצמכם כצוות מנצח והעלו את התמונה שצילמתם לכלי שבחרתם.`,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'link', label: 'Remove.bg', url: 'https://www.remove.bg/', variant: 'secondary' },
-        { type: 'link', label: 'Sider AI', url: 'https://sider.ai/create/image/photo-background-changer', variant: 'secondary' },
+        { type: 'link', label: 'Remove.bg', url: 'https://www.remove.bg/' },
+        { type: 'link', label: 'Sider AI', url: 'https://sider.ai/create/image/photo-background-changer' },
       ],
     },
     {
@@ -152,7 +180,7 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
 פתחו חשבון ב-DI-D ובצעו רישום מהיר עם חשבון ה-Google שלכם.`,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'link', label: 'DI-D', url: 'https://d-id.com', variant: 'secondary' },
+        { type: 'link', label: 'DI-D', url: 'https://d-id.com' },
       ],
     },
     {
@@ -180,8 +208,8 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
 כנסו ל-Base44 או Claude.`,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'link', label: 'Claude', url: 'https://claude.ai/', variant: 'secondary' },
-        { type: 'link', label: 'Base44', url: 'https://base44.com/', variant: 'secondary' },
+        { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
+        { type: 'link', label: 'Base44', url: 'https://base44.com/' },
       ],
     },
     {
@@ -230,9 +258,9 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
       content: `כלי AI מסייעים לנו בתרגום ובקבלת החלטות, אך האם אפשר לסמוך עליהם? במשימה זו נבחן כיצד הם מתמודדים עם תרגום, נבדוק הטיות מגדריות ותרבותיות, ונשווה בין הכלים כדי להבין מי מספק את התוצאה המדויקת ביותר. דרך חשיבה ביקורתית נלמד כיצד להשתמש בבינה מלאכותית בצורה חכמה ומודעת.`,
       bgColor: "bg-blue-100",
       actions: [
-        { type: 'link', label: "לצ'אט GPT", url: 'https://chat.openai.com', variant: 'secondary' },
-        { type: 'link', label: 'Claude', url: 'https://claude.ai/', variant: 'secondary' },
-        { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', variant: 'secondary' },
+        { type: 'link', label: "לצ'אט GPT", url: 'https://chat.openai.com' },
+        { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
+        { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
       ],
     },
     {
@@ -281,19 +309,7 @@ const TASK_INSTRUCTIONS: Record<string, InstructionCard[]> = Object.fromEntries(
   ])
 );
 
-// Define Padlet URLs for each task
-const PADLET_URLS: Record<string, { tables6to30: string; tables31to55: string; tables56to80: string }> = {
-  "1": {
-    tables6to30: "https://padlet.com/opalkirschner/napkin-6-30-ynq8fdnpmvh37j1a",
-    tables31to55: "https://padlet.com/opalkirschner/napkin-31-55-hf4bm5duizjpwtlg",
-    tables56to80: "https://padlet.com/opalkirschner/napkin-56-80-rglzbzh4fxy2lswi"
-  },
-  "2": {
-    tables6to30: "https://padlet.com/opal20/6-30-z7t104sv5mv33mtx",
-    tables31to55: "https://padlet.com/opal20/31-55-1sxawpv6s93ya931",
-    tables56to80: "https://padlet.com/opal20/56-80-e6b56fa92bzxklp7"
-  },
-};
+// (Removed) Padlet URLs and related button code
 
 const TASKS: Record<string, { title: string; description: string; fileUrl?: string }> = {
   "1": {
@@ -327,7 +343,6 @@ export default function Task() {
   const navigate = useNavigate();
   const { taskId } = useParams();
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [isPadletDialogOpen, setIsPadletDialogOpen] = useState(false);
   console.log("Current taskId:", taskId); // Debug log
   
   // Make sure taskId is valid, default to "1" if not
@@ -350,15 +365,7 @@ export default function Task() {
     };
   }, []);
   
-  // Determine if we should show the Padlet button
-  const shouldShowPadletButton = () => {
-    const numTaskId = Number(validTaskId);
-    // Only show on tasks 2, 3, 4
-    if (numTaskId < 2 || numTaskId > 4) return false;
-    
-    // Only show on the last card
-    return currentCardIndex === taskInstructions.length - 1;
-  };
+  // (Removed) Padlet button visibility logic
   
   const timelineSteps: TimelineStep[] = [
     { 
@@ -496,14 +503,7 @@ export default function Task() {
     return "למשימה הבאה";
   };
 
-  const handlePadletRedirect = () => {
-    setIsPadletDialogOpen(true);
-  };
-  
-  const navigateToPadlet = (url: string) => {
-    window.open(url, '_blank');
-    setIsPadletDialogOpen(false);
-  };
+  // (Removed) Padlet dialog open/close and navigation handlers
 
   // Get task-specific buttons based on the current task
   const getTaskButtons = () => {
@@ -516,17 +516,17 @@ export default function Task() {
       return (
         <>
           {actions.map((action, index) => {
-            const variant: 'primary' | 'secondary' | 'accent' =
-              action.variant ?? (action.type === 'link' ? 'accent' : 'primary');
+            const defaultColor: ActionColor = action.type === 'link' ? 'purple' : 'blue';
+            const colorClass = ACTION_BUTTON_COLOR_CLASSES[action.color ?? defaultColor];
             if (action.type === 'link') {
               if (!action.url) return null;
               return (
                 <AnimatedButton
                   key={`action-${index}`}
-                  variant={variant}
                   size="md"
                   onClick={() => window.open(action.url!, '_blank')}
                   icon={<ExternalLink size={20} />}
+                  className={colorClass}
                 >
                   {action.label}
                 </AnimatedButton>
@@ -539,10 +539,10 @@ export default function Task() {
               return (
                 <AnimatedButton
                   key={`action-${index}`}
-                  variant={variant}
                   size="md"
                   onClick={() => handleDownload(fileUrlToUse)}
                   icon={<FileDown size={20} />}
+                  className={colorClass}
                 >
                   {action.label}
                 </AnimatedButton>
@@ -616,20 +616,6 @@ export default function Task() {
           </div>
           
           <div className="flex flex-col items-center gap-5 mt-5 w-full max-w-md mx-auto">
-            {/* Padlet button logic - only for tasks 1 and 2 */}
-            {(validTaskId === "2" && currentCardIndex === taskInstructions.length - 1) || 
-             (validTaskId === "1" && (currentCardIndex === 4 || currentCardIndex === 5)) ? (
-              <AnimatedButton
-                onClick={handlePadletRedirect}
-                variant="accent"
-                size="md"
-                icon={<ExternalLink size={20} />}
-                className="w-full"
-              >
-                לפאדלט
-              </AnimatedButton>
-            ) : null}
-            
             {/* Next task button - show on last card for all tasks or specifically card 6 for task 1 */}
             {(validTaskId !== "1" && currentCardIndex === taskInstructions.length - 1) || 
              (validTaskId === "1" && currentCardIndex === 5) ? (
@@ -647,54 +633,6 @@ export default function Task() {
           </div>
         </div>
       </div>
-
-      {/* Padlet Selection Dialog */}
-      <Dialog open={isPadletDialogOpen} onOpenChange={setIsPadletDialogOpen}>
-        <DialogContent className="w-auto max-w-2xl h-auto p-6 rtl bg-background/95 backdrop-blur-sm border-primary/20 shadow-xl mx-auto">
-          <div className="flex flex-col items-center w-full">
-            <DialogTitle className="text-2xl font-bold my-4 text-center">
-              בחירת פאדלט לפי מספר שולחן
-            </DialogTitle>
-            <div className="flex justify-center gap-4 p-4">
-              {/* Table 6-30 Button */}
-              <div 
-                onClick={() => navigateToPadlet(PADLET_URLS[validTaskId].tables6to30)}
-                className={cn(
-                  "glass-card w-36 h-36 p-4 flex flex-col items-center justify-center rounded-xl border cursor-pointer",
-                  "border-red-400 bg-red-50/80 hover:bg-red-100/80 transition-colors shadow-md"
-                )}
-              >
-                <p className="text-lg font-bold text-center">שולחנות</p>
-                <p className="text-lg font-bold">6-30</p>
-              </div>
-              
-              {/* Table 31-55 Button */}
-              <div 
-                onClick={() => navigateToPadlet(PADLET_URLS[validTaskId].tables31to55)}
-                className={cn(
-                  "glass-card w-36 h-36 p-4 flex flex-col items-center justify-center rounded-xl border cursor-pointer",
-                  "border-red-400 bg-red-50/80 hover:bg-red-100/80 transition-colors shadow-md"
-                )}
-              >
-                <p className="text-lg font-bold text-center">שולחנות</p>
-                <p className="text-lg font-bold">31-55</p>
-              </div>
-              
-              {/* Table 56-80 Button */}
-              <div 
-                onClick={() => navigateToPadlet(PADLET_URLS[validTaskId].tables56to80)}
-                className={cn(
-                  "glass-card w-36 h-36 p-4 flex flex-col items-center justify-center rounded-xl border cursor-pointer",
-                  "border-red-400 bg-red-50/80 hover:bg-red-100/80 transition-colors shadow-md"
-                )}
-              >
-                <p className="text-lg font-bold text-center">שולחנות</p>
-                <p className="text-lg font-bold">56-80</p>
-              </div>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
     </WelcomeBackground>
   );
 }

@@ -18,6 +18,7 @@ interface InstructionCarouselProps {
 
 export default function InstructionCarousel({ cards }: InstructionCarouselProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState<number | undefined>(undefined);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: 'start',
@@ -26,23 +27,36 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
     watchDrag: () => false
   });
 
+  const updateHeight = useCallback(() => {
+    if (!emblaApi) return;
+    const index = emblaApi.selectedScrollSnap();
+    const slides = emblaApi.slideNodes() as HTMLElement[];
+    const currentSlideEl = slides?.[index] as HTMLElement | undefined;
+    if (currentSlideEl) {
+      const newHeight = currentSlideEl.offsetHeight;
+      setViewportHeight(newHeight);
+    }
+  }, [emblaApi]);
+
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     const newIndex = emblaApi.selectedScrollSnap();
     setCurrentSlide(newIndex);
+    updateHeight();
     
     // Dispatch event for parent components to listen for
     const event = new CustomEvent('instructionCardChange', { 
       detail: { currentSlide: newIndex } 
     });
     window.dispatchEvent(event);
-  }, [emblaApi]);
+  }, [emblaApi, updateHeight]);
 
   useEffect(() => {
     if (!emblaApi) return;
     
     emblaApi.on('select', onSelect);
     onSelect(); // Initialize with the current slide
+    updateHeight();
     
     // Debug logging
     console.log('Embla API initialized');
@@ -52,7 +66,13 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
     return () => {
       emblaApi.off('select', onSelect);
     };
-  }, [emblaApi, onSelect]);
+  }, [emblaApi, onSelect, updateHeight, cards.length]);
+
+  useEffect(() => {
+    const onResize = () => updateHeight();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [updateHeight]);
 
   const scrollTo = useCallback(
     (index: number) => {
@@ -67,12 +87,12 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
   return (
     <div className="w-full max-w-2xl mx-auto my-6">
       <div className="relative">
-        <div className="overflow-hidden rounded-lg" ref={emblaRef}>
+        <div className="overflow-hidden rounded-lg" ref={emblaRef} style={{ height: viewportHeight }}>
           <div className="flex">
             {cards.map((card, index) => (
               <div key={card.id} className="flex-none w-full relative">
-                <Card className="border-2 border-primary/20 bg-white/90 backdrop-blur-sm shadow-md overflow-hidden h-full mx-2">
-                  <CardContent className="p-0 h-full relative">
+                <Card className="border-2 border-primary/20 bg-white/90 backdrop-blur-sm shadow-md overflow-hidden mx-2">
+                  <CardContent className="p-0 relative">
                     {/* Navigation arrows */}
                     <div className="absolute bottom-2 left-2 right-2 flex justify-between">
                       {index > 0 && (
