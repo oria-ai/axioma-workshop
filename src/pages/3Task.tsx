@@ -140,7 +140,7 @@ const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string;
 -המלצות ליישום עתידי
 -דגשים שעלו מהשוואת הגישות
 -מה חשוב לדעת אם רוצים להטמיע את הרעיונות בארגון ממשלתי
-לחצו על Deep Dive conversation (בחלק הימני של המסך) על מנת שהכלי יחולל לכם פודקאסט
+לחצו על Deep Dive conversation (בחלק הימני של המסך) על מנת שהכלי יחולל לכם פודקאסט.
 
 `,
       bgColor: "bg-blue-100",

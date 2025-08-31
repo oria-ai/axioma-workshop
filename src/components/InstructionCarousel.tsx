@@ -33,7 +33,12 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
     const slides = emblaApi.slideNodes() as HTMLElement[];
     const currentSlideEl = slides?.[index] as HTMLElement | undefined;
     if (currentSlideEl) {
-      const newHeight = currentSlideEl.offsetHeight;
+      const contentEl = currentSlideEl.querySelector('[data-slide-content]') as HTMLElement | null;
+      const navEl = currentSlideEl.querySelector('[data-slide-nav]') as HTMLElement | null;
+      const contentHeight = (contentEl?.offsetHeight ?? currentSlideEl.offsetHeight);
+      const navHeight = navEl?.offsetHeight ?? 0;
+      const safetyBottomGap = 16; // px, accounts for bottom spacing like bottom-2 etc.
+      const newHeight = contentHeight + navHeight + safetyBottomGap;
       setViewportHeight(newHeight);
     }
   }, [emblaApi]);
@@ -87,14 +92,14 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
   return (
     <div className="w-full max-w-2xl mx-auto my-6">
       <div className="relative">
-        <div className="overflow-hidden rounded-lg" ref={emblaRef} style={{ height: viewportHeight }}>
-          <div className="flex">
+        <div className="overflow-hidden rounded-lg" ref={emblaRef} style={{ height: viewportHeight, transition: 'height 200ms ease' }}>
+          <div className="flex items-start">
             {cards.map((card, index) => (
               <div key={card.id} className="flex-none w-full relative">
                 <Card className="border-2 border-primary/20 bg-white/90 backdrop-blur-sm shadow-md overflow-hidden mx-2">
-                  <CardContent className="p-0 relative">
+                  <CardContent className="p-0 relative pb-4">
                     {/* Navigation arrows */}
-                    <div className="absolute bottom-2 left-2 right-2 flex justify-between">
+                    <div className="absolute bottom-2 left-2 right-2 flex justify-between" data-slide-nav>
                       {index > 0 && (
                         <Button
                           variant="ghost"
@@ -119,7 +124,7 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
                       )}
                     </div>
 
-                    <div className="flex items-start gap-4 p-6">
+                    <div className="flex items-start gap-4 p-6" data-slide-content>
                       <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold">
                         {card.id}
                       </div>
