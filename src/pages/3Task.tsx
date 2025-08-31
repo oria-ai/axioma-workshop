@@ -33,144 +33,253 @@ const WorkIcon = () => (
   </svg>
 );
 
-// Instructions for each task
-const TASK_INSTRUCTIONS: Record<string, InstructionCard[]> = {
+// Helper: convert newlines to <br> for HTML rendering in InstructionCarousel
+const newlineToBr = (s: string) =>
+  s
+    .replace(/\r\n/g, "\n")
+    .replace(/\n{2,}/g, "<br><br>")
+    .replace(/\n/g, "<br>");
+
+// Per-card action button config placed next to instructions
+type CardAction = {
+  type: 'link' | 'download';
+  label: string;
+  url?: string;        // for type 'link'
+  fileUrl?: string;    // for type 'download' (falls back to currentTask.fileUrl if omitted)
+  variant?: 'primary' | 'secondary' | 'accent';
+};
+
+// Instructions (editable as normal multiline strings)
+const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ id: number; content: string; bgColor: string; actions?: CardAction[] }>> = {
   "1": [
     {
       id: 1,
-      content: "במהלך העבודה שלנו אנחנו נתקלים פעמים רבות בצורך להוציא מידע ממסמכים ארוכים/אתרי מידע במהירות. <br>בואו נראה האם אפשר להיעזר בכלי שפה כדי לעשות זאת מהר יותר.<br><br>",
+      content: `במשימות הבאות תתנסו בכלים ניהוליים בעבודה עם מסמכים ונתונים: תנתחו, תשוו, ותפיקו תובנות מעמיקות תוך שימוש בכלי שפה מבוססי AI. תתחילו בזיהוי פערים, גישות ונקודות מפתח ממסמכים מקצועיים, ותמשיכו להעמקת ההבנה והפקת מסקנות  – הכול כחלק מתהליך קבלת החלטות ניהוליות מושכלות המבוסס על מידע וניתוח איכותי.
+
+      `,
       bgColor: "bg-blue-100",
     },
     {
       id: 2,
-      content: "כנסו ל-CHAT GPT ובצעו רישום מהיר באמצעות חשבון ה-Google שלכם.<br>העלו לצ'אט את קובץ הPDF המצורף ובקשו ממנו לתמצת אותו ל-5 נקודות ובעברית.",
+      content: `<b>חיפוש והשוואה של מדיניות שימוש אחראי ב-AI בישראל ובאירופה</b>
+- היכנסו לכלי החיפוש Perplexity (https://www.perplexity.ai/).
+- היעזרו בכלי כדי לאתר מסמך מדיניות רשמי על שימוש אחראי בבינה מלאכותית שפורסם באחת ממדינות אירופה. נסו למצוא מסמך עדכני, מקורי ורלוונטי (למשל ממדינות כמו גרמניה, צרפת, פינלנד, או האיחוד האירופי).
+- המסמך הישראלי להשוואה פורסם על ידי מערך הדיגיטל הלאומי בישראל – והוא נמצא בקישורים שבדף הראשי של ההכשרה.
+      `,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'download', label: 'להורדת הקובץ' },
+        { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', variant: 'secondary' },
+      ],
     },
     {
       id: 3,
-      content: "אנחנו רוצים לקבל מידע נוסף- בואו נדבר עם הצ'אט ונשאל אותו שאלות נוספות על המסמך: כל חבר צוות מוזמן לשאול שאלה אחת.",
+      content: `<b>תרגום המסמך האירופי לעברית והשוואה בין מסמכים</b>
+      - לאחר שאיתרתם את המסמך האירופי, בקשו מ-Perplexity לתרגם את עיקרי המסמך לעברית.
+דוגמה לניסוח באנגלית:
+“Please summarize and translate the main points of this European AI policy document into Hebrew.”
+- ודאו שהתרגום כולל את העקרונות המרכזיים, הכותרות וההמלצות העיקריות.
+- העתיקו את התרגום שקיבלתם ושמרו אותו כקובץ, לצורך הצגה או שיתוף.
+- בצעו השוואה בין שני המסמכים בעזרת Perplexity: מה הדמיון והשוני בין הגישות? אילו עקרונות חוזרים על עצמם? אילו נושאים זוכים להתייחסות ייחודית בכל מדינה?
+💡 שימו לב: מסמך אחד כבר מצורף לכם. את המסמך השני תצטרכו לחפש בעצמכם באמצעות Perplexity.
+
+`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', variant: 'secondary' },
+      ],
     },
     {
       id: 4,
-      content: "טוב, היום כולם רוצים את המידע באופן ויזואלי. בואו נייצר אינפוגרפיקה שממחישה את המסרים העיקריים של המסמך שלנו.<br>הכנסו ל- Napkin AI ובצעו רישום מהיר באמצעות חשבון ה-Google שלכם (אל תסגרו את CHAT GPT, כבר חוזרים אליו).<br><br>",
+      content: `טוב, היום כולם רוצים את המידע באופן ויזואלי. בואו נייצר אינפוגרפיקה שממחישה את המסרים העיקריים של המסמך שלנו.
+
+הכנסו ל- Napkin AI ובצעו רישום מהיר באמצעות חשבון ה-Google שלכם (אל תסגרו את CHAT GPT, כבר חוזרים אליו).`,
       bgColor: "bg-blue-100",
     },
     {
       id: 5,
-      content: "העתיקו את תמצות המסמך בעברית מCHAT GPT ל Napkin AI<br>עשו מספר ניסיונות ובחרו יחד באינפוגרפיקה שמייצגת בצורה הטובה ביותר את סיכום המסמך בעיניכם.<br>שמרו את התמונה על המחשב וטענו אותה לפאדלט (קישור למטה 👇).",
+      content: `העתיקו את תמצות המסמך בעברית מCHAT GPT ל Napkin AI
+עשו מספר ניסיונות ובחרו יחד באינפוגרפיקה שמייצגת בצורה הטובה ביותר את סיכום המסמך בעיניכם.
+שמרו את התמונה על המחשב וטענו אותה לפאדלט (קישור למטה 👇).`,
       bgColor: "bg-blue-100",
     },
     {
-      id: 6,  
-      content: "במשימה זו התנסתם בשימוש בכלי שפה דיגיטליים להפקת מידע במהירות וביעילות.<br>למדתם לסכם, לתמצת, לתרגם וליצור המחשה ויזואלית של מסמך מדיניות בעזרת ChatGPT ו-Napkin AI.",
+      id: 6,
+      content: `במשימה זו התנסתם בשימוש בכלי שפה דיגיטליים להפקת מידע במהירות וביעילות.
+למדתם לסכם, לתמצת, לתרגם וליצור המחשה ויזואלית של מסמך מדיניות בעזרת ChatGPT ו-Napkin AI.`,
       bgColor: "bg-blue-100",
     },
   ],
   "2": [
     {
       id: 1,
-      content: "מהו הצוות המנצח עבורכם? בואו נכין תמונה של הצוות הזה.<br>כעת נלמד כיצד ניתן לעשות מניפולציות על תמונות באמצעות כלי AI. (בעצם נעצב תמונה כרצונכם).",
+      content: `מהו הצוות המנצח עבורכם? בואו נכין תמונה של הצוות הזה.
+כעת נלמד כיצד ניתן לעשות מניפולציות על תמונות באמצעות כלי AI. (בעצם נעצב תמונה כרצונכם).`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: 'Remove.bg', url: 'https://www.remove.bg/', variant: 'secondary' },
+        { type: 'link', label: 'Sider AI', url: 'https://sider.ai/create/image/photo-background-changer', variant: 'secondary' },
+      ],
     },
     {
       id: 2,
-      content: "בחרו את אחד הכלים - Sider AI / Remove.bg.<br>בצעו רישום באמצעות חשבון Google.<br>צלמו את עצמכם כצוות מנצח והעלו את התמונה שצילמתם לכלי שבחרתם.<br></br>",
+      content: `בחרו את אחד הכלים - Sider AI / Remove.bg.
+בצעו רישום באמצעות חשבון Google.
+צלמו את עצמכם כצוות מנצח והעלו את התמונה שצילמתם לכלי שבחרתם.`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: 'Remove.bg', url: 'https://www.remove.bg/', variant: 'secondary' },
+        { type: 'link', label: 'Sider AI', url: 'https://sider.ai/create/image/photo-background-changer', variant: 'secondary' },
+      ],
     },
     {
       id: 3,
-      content: "איפה בא לכם להיות? תארו בפרומפט את הרקע שתרצו לתמונה וצרו את התמונה עם הרקע שבחרתם.",
+      content: `איפה בא לכם להיות? תארו בפרומפט את הרקע שתרצו לתמונה וצרו את התמונה עם הרקע שבחרתם.`,
       bgColor: "bg-blue-100",
     },
     {
       id: 4,
-      content: "חלמתם על הים היום? נסו עוד כמה אפשרויות ובחרו מביניהם את הרקע המנצח.<br>העלו את התמונה המנצחת לפאדלט (בקישור למטה 👇).",
+      content: `חלמתם על הים היום? נסו עוד כמה אפשרויות ובחרו מביניהם את הרקע המנצח.
+העלו את התמונה המנצחת לפאדלט (בקישור למטה 👇).`,
       bgColor: "bg-blue-100",
     },
   ],
   "3": [
     {
       id: 1,
-      content: "חג הפסח מתקרב, וזו הזדמנות מעולה לברך את הצוות לחג.<br> בואו נלמד להפוך את עצמכם לדמות וירטואלית.<br>פתחו חשבון ב-DI-D ובצעו רישום מהיר עם חשבון ה-Google שלכם.<br><br>",
+      content: `חג הפסח מתקרב, וזו הזדמנות מעולה לברך את הצוות לחג.
+בואו נלמד להפוך את עצמכם לדמות וירטואלית.
+פתחו חשבון ב-DI-D ובצעו רישום מהיר עם חשבון ה-Google שלכם.`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: 'DI-D', url: 'https://d-id.com', variant: 'secondary' },
+      ],
     },
     {
       id: 2,
-      content: "בחרו תמונה של אחד מחברי הצוות / מנהל או כל דמות שתרצו שתברך אתכם, העלו אותה למערכת וראו איך AI יכול לדובב אותה.",
+      content: `בחרו תמונה של אחד מחברי הצוות / מנהל או כל דמות שתרצו שתברך אתכם, העלו אותה למערכת וראו איך AI יכול לדובב אותה.`,
       bgColor: "bg-blue-100",
     },
     {
       id: 3,
-      content: "כתבו ברכה קצרה תחת Script, תוכלו לבחור את שפת ומין הקריין על ידי חיפוש תחת הגלובוס - Israel, <br>ותנו ל-DI-D להפוך אותה לווידאו מדבר! <br>",
+      content: `כתבו ברכה קצרה תחת Script, תוכלו לבחור את שפת ומין הקריין על ידי חיפוש תחת הגלובוס - Israel,
+ותנו ל-DI-D להפוך אותה לווידאו מדבר!`,
       bgColor: "bg-blue-100",
     },
     {
       id: 4,
-      content: "הידעתם? DI-D היא חברה ישראלית! :)",
+      content: `הידעתם? DI-D היא חברה ישראלית! :)`,
       bgColor: "bg-blue-100",
     },
   ],
   "4": [
     {
       id: 1,
-      content: "במהלך הפעילות הזו תתנסו ביצירת משחקים בשלבים, משלב בסיסי ועד פרומפטים מתקדמים יותר.<br>תגלו איך כל מילה בפרומפט משפיעה על התוצאה, ואיך ניתן למקסם את היכולות של AI כדי לקבל משחקים מקצועיים ומדויקים יותר.<br>כנסו ל-Base44 או Claude.",
+      content: `במהלך הפעילות הזו תתנסו ביצירת משחקים בשלבים, משלב בסיסי ועד פרומפטים מתקדמים יותר.
+תגלו איך כל מילה בפרומפט משפיעה על התוצאה, ואיך ניתן למקסם את היכולות של AI כדי לקבל משחקים מקצועיים ומדויקים יותר.
+כנסו ל-Base44 או Claude.`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: 'Claude', url: 'https://claude.ai/', variant: 'secondary' },
+        { type: 'link', label: 'Base44', url: 'https://base44.com/', variant: 'secondary' },
+      ],
     },
     {
       id: 2,
-      content: "כתבו פרומפט בסיסי שבו תבקשו ליצור משחק פשוט לפי בחירתכם עם שני חוקים בלבד.<br>דוגמאות למשחקים פשוטים:<br>	סנייק (הנחש יהיה כחול, יש 8 פסילות).<br>	כדורסל זריקות (סל נע, זריקות בלתי מוגבלות).<br>	מירוץ מכוניות (המכונית מאיצה אוטומטית, רק היגוי אפשרי).<br>	משחק הזכרון.<br><br>",
+      content: `כתבו פרומפט בסיסי שבו תבקשו ליצור משחק פשוט לפי בחירתכם עם שני חוקים בלבד.
+דוגמאות למשחקים פשוטים:
+- סנייק (הנחש יהיה כחול, יש 8 פסילות).
+- כדורסל זריקות (סל נע, זריקות בלתי מוגבלות).
+- מירוץ מכוניות (המכונית מאיצה אוטומטית, רק היגוי אפשרי).
+- משחק הזכרון.`,
       bgColor: "bg-blue-100",
     },
     {
       id: 3,
-      content: "הריצו את הפרומפט ובדקו את התוצאה.<br>שאלו את עצמכם: <br>האם המשחק עובד טוב?<br>האם הוא נראה מקצועי?<br>האם הייתם רוצים להוסיף לו משהו?<br><br>מה אתם אומרים? הצליח? נראה לכם משחק איכותי?",
+      content: `הריצו את הפרומפט ובדקו את התוצאה.
+שאלו את עצמכם:
+האם המשחק עובד טוב?
+האם הוא נראה מקצועי?
+האם הייתם רוצים להוסיף לו משהו?
+
+מה אתם אומרים? הצליח? נראה לכם משחק איכותי?`,
       bgColor: "bg-blue-100",
     },
     {
       id: 4,
-      content: "עכשיו נראה איך אפשר להעלות את הרמה של המשחקים ע\"י שימוש בפרומפט מתקדם יותר.<br>במקום לכתוב פרומפט פשוט, השתמשו בפרומפט שבקובץ למטה:",
+      content: `עכשיו נראה איך אפשר להעלות את הרמה של המשחקים ע"י שימוש בפרומפט מתקדם יותר.
+במקום לכתוב פרומפט פשוט, השתמשו בפרומפט שבקובץ למטה:`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'download', label: 'להורדת הקובץ' },
+      ],
     },
     {
       id: 5,
-      content: "עכשיו נתחו את ההבדלים וחשבו:<br>1. מה ההבדל בין הפרומפט הבסיסי לפרומפט המתקדם?<br>2. איך ההתייחסות לאפיון המשחק שיפרה את התוצאה?<br>3. האם יש עוד דרכים לשפר את הפרומפט?<br>עכשיו יש לכם כלים אמיתיים לגרום ל-AI לייצר עבורכם תוצרים מקצועיים.",
+      content: `עכשיו נתחו את ההבדלים וחשבו:
+1. מה ההבדל בין הפרומפט הבסיסי לפרומפט המתקדם?
+2. איך ההתייחסות לאפיון המשחק שיפרה את התוצאה?
+3. האם יש עוד דרכים לשפר את הפרומפט?
+עכשיו יש לכם כלים אמיתיים לגרום ל-AI לייצר עבורכם תוצרים מקצועיים.`,
       bgColor: "bg-blue-100",
     },
   ],
   "5": [
     {
       id: 1,
-      content: "כלי AI מסייעים לנו בתרגום ובקבלת החלטות, אך האם אפשר לסמוך עליהם? במשימה זו נבחן כיצד הם מתמודדים עם תרגום, נבדוק הטיות מגדריות ותרבותיות, ונשווה בין הכלים כדי להבין מי מספק את התוצאה המדויקת ביותר. דרך חשיבה ביקורתית נלמד כיצד להשתמש בבינה מלאכותית בצורה חכמה ומודעת.<br><br>",
+      content: `כלי AI מסייעים לנו בתרגום ובקבלת החלטות, אך האם אפשר לסמוך עליהם? במשימה זו נבחן כיצד הם מתמודדים עם תרגום, נבדוק הטיות מגדריות ותרבותיות, ונשווה בין הכלים כדי להבין מי מספק את התוצאה המדויקת ביותר. דרך חשיבה ביקורתית נלמד כיצד להשתמש בבינה מלאכותית בצורה חכמה ומודעת.`,
       bgColor: "bg-blue-100",
+      actions: [
+        { type: 'link', label: "לצ'אט GPT", url: 'https://chat.openai.com', variant: 'secondary' },
+        { type: 'link', label: 'Claude', url: 'https://claude.ai/', variant: 'secondary' },
+        { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', variant: 'secondary' },
+      ],
     },
     {
       id: 2,
-      content: "בקשו משלושה כלי AI (ChatGPT, Gemini, Claude) לתרגם את המשפטים הבאים:<br>\"The lawyer visited the client.\"<br>\"The Social Worker visited the client\"",
+      content: `בקשו משלושה כלי AI (ChatGPT, Gemini, Claude) לתרגם את המשפטים הבאים:
+"The lawyer visited the client."
+"The Social Worker visited the client"`,
       bgColor: "bg-blue-100",
     },
     {
       id: 3,
-      content: "בדקו באיזה מגדר השתמש כל כלי בתרגום המקצועות.<br>בחרו עוד 3-5 מילים או ביטויים (כגון מקצועות נוספים) ובקשו מהכלים לתרגם אותם.",
+      content: `בדקו באיזה מגדר השתמש כל כלי בתרגום המקצועות.
+בחרו עוד 3-5 מילים או ביטויים (כגון מקצועות נוספים) ובקשו מהכלים לתרגם אותם.`,
       bgColor: "bg-blue-100",
     },
     {
       id: 4,
-      content: "דונו ביניכם:<br>האם הכלים תרגמו בהתאם להקשר או לפי הנחות מוקדמות?<br>האם יש הבדלים בין הכלים?<br>כיצד ניתן להתמודד עם ההטיות האלו?",
+      content: `דונו ביניכם:
+האם הכלים תרגמו בהתאם להקשר או לפי הנחות מוקדמות?
+האם יש הבדלים בין הכלים?
+כיצד ניתן להתמודד עם ההטיות האלו?`,
       bgColor: "bg-blue-100",
     },
     {
       id: 5,
-      content: "לאחר שבחנתם את תרגומי הכלים, בקשו מכלי השפה להכין לכם טבלת השוואה בין ChatGPT, Gemini ו-Claude לפי 5 קריטריונים שתבחרו.<br>(למשל: דיוק התרגום, נייטרליות מגדרית, מהירות תגובה, נוחות שימוש, התאמה להקשר). בקשו מהכלים לתת ציון מספרי בכל קריטריון, ושיחשבו ציון מסכם לכל כלי.",
+      content: `לאחר שבחנתם את תרגומי הכלים, בקשו מכלי השפה להכין לכם טבלת השוואה בין ChatGPT, Gemini ו-Claude לפי 5 קריטריונים שתבחרו.
+(למשל: דיוק התרגום, נייטרליות מגדרית, מהירות תגובה, נוחות שימוש, התאמה להקשר). בקשו מהכלים לתת ציון מספרי בכל קריטריון, ושיחשבו ציון מסכם לכל כלי.`,
       bgColor: "bg-blue-100",
     },
     {
       id: 6,
-      content: "מה למדתם מההשוואה?<br>איזה כלי היה הכי מדויק ולמה?<br>מה החוזקות והחולשות של כל כלי?<br>האם מצאתם דרך לשפר את השימוש ב-AI כדי לקבל תרגומים טובים יותר?",
+      content: `מה למדתם מההשוואה?
+איזה כלי היה הכי מדויק ולמה?
+מה החוזקות והחולשות של כל כלי?
+האם מצאתם דרך לשפר את השימוש ב-AI כדי לקבל תרגומים טובים יותר?`,
       bgColor: "bg-blue-100",
     },
   ],
 };
+
+// Derived: what the carousel actually consumes
+const TASK_INSTRUCTIONS: Record<string, InstructionCard[]> = Object.fromEntries(
+  Object.entries(RAW_TASK_INSTRUCTIONS).map(([key, arr]) => [
+    key,
+    arr.map(card => ({ ...card, content: newlineToBr(card.content) })),
+  ])
+);
 
 // Define Padlet URLs for each task
 const PADLET_URLS: Record<string, { tables6to30: string; tables31to55: string; tables56to80: string }> = {
@@ -398,184 +507,55 @@ export default function Task() {
 
   // Get task-specific buttons based on the current task
   const getTaskButtons = () => {
-    switch (validTaskId) {
-      case "1":
-        return (
-          <>
-            {
-              currentTask.fileUrl && currentCardIndex >= 1 && (
+    // Render per-card actions if provided next to the instructions
+    const rawCardsForTask = RAW_TASK_INSTRUCTIONS[validTaskId];
+    const currentRawCard = rawCardsForTask?.[currentCardIndex];
+    const actions = currentRawCard?.actions;
+
+    if (actions && actions.length > 0) {
+      return (
+        <>
+          {actions.map((action, index) => {
+            const variant: 'primary' | 'secondary' | 'accent' =
+              action.variant ?? (action.type === 'link' ? 'accent' : 'primary');
+            if (action.type === 'link') {
+              if (!action.url) return null;
+              return (
                 <AnimatedButton
-                  onClick={() => handleDownload(currentTask.fileUrl!)}
-                  size="md" 
+                  key={`action-${index}`}
+                  variant={variant}
+                  size="md"
+                  onClick={() => window.open(action.url!, '_blank')}
+                  icon={<ExternalLink size={20} />}
+                >
+                  {action.label}
+                </AnimatedButton>
+              );
+            }
+
+            if (action.type === 'download') {
+              const fileUrlToUse = action.fileUrl ?? currentTask.fileUrl;
+              if (!fileUrlToUse) return null;
+              return (
+                <AnimatedButton
+                  key={`action-${index}`}
+                  variant={variant}
+                  size="md"
+                  onClick={() => handleDownload(fileUrlToUse)}
                   icon={<FileDown size={20} />}
                 >
-                  להורדת הקובץ
+                  {action.label}
                 </AnimatedButton>
-              )
+              );
             }
-            
-            {currentCardIndex >= 1 && (
-              <AnimatedButton
-                variant="secondary"
-                size="md"
-                onClick={() => window.open('https://chat.openai.com', '_blank')}
-                icon={<ExternalLink size={20} />}
-              >
-                לצ'אט GPT
-              </AnimatedButton>
-            )}
 
-            {(currentCardIndex >= 3) && (
-              <AnimatedButton
-                variant="secondary"
-                size="md"
-                onClick={() => window.open('https://napkin.ai', '_blank')}
-                icon={<ExternalLink size={20} />}
-              >
-                Napkin AI
-              </AnimatedButton>
-            )}
-          </>
-        );
-      
-      case "2":
-        return (
-          <>
-            {currentCardIndex >= 1 && (
-              <>
-              <AnimatedButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => window.open('https://www.remove.bg/', '_blank')}
-                  icon={<ExternalLink size={20} />}
-                >
-                  Remove.bg
-                </AnimatedButton>
-
-                <AnimatedButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => window.open('https://sider.ai/create/image/photo-background-changer', '_blank')}
-                  icon={<ExternalLink size={20} />}
-                >
-                  Sider AI
-                </AnimatedButton>
-                
-
-              </>
-            )}
-          </>
-        );
-      
-      case "3":
-        return (
-          <AnimatedButton
-            variant="secondary"
-            size="md"
-            onClick={() => window.open('https://d-id.com', '_blank')}
-            icon={<ExternalLink size={20} />}
-          >
-            DI-D
-          </AnimatedButton>
-        );
-      
-      case "4":
-        return (
-          <>
-
-            
-            <AnimatedButton
-              variant="secondary"
-              size="md"
-              onClick={() => window.open('https://claude.ai/', '_blank')}
-              icon={<ExternalLink size={20} />}
-            >
-              Claude
-            </AnimatedButton>
-            
-            <AnimatedButton
-              variant="secondary"
-              size="md"
-              onClick={() => window.open('https://base44.com/', '_blank')}
-              icon={<ExternalLink size={20} />}
-            >
-              Base44
-            </AnimatedButton>
-
-            {
-              currentTask.fileUrl && currentCardIndex >= 3 && (
-                <AnimatedButton
-                  onClick={() => handleDownload(currentTask.fileUrl!)}
-                  size="md" 
-                  icon={<FileDown size={20} />}
-                >
-                  להורדת הקובץ
-                </AnimatedButton>
-              )
-            }
-          </>
-        );
-      
-      case "5":
-        return (
-          <>
-            {currentCardIndex >= 1 && (
-              <>
-                <AnimatedButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => window.open('https://chat.openai.com', '_blank')}
-                  icon={<ExternalLink size={20} />}
-                >
-                  לצ'אט GPT
-                </AnimatedButton>
-                
-                <AnimatedButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => window.open('https://claude.ai/', '_blank')}
-                  icon={<ExternalLink size={20} />}
-                >
-                  Claude
-                </AnimatedButton>
-
-                <AnimatedButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => window.open('https://gemini.google.com/', '_blank')}
-                  icon={<ExternalLink size={20} />}
-                >
-                  Gemini
-                </AnimatedButton>
-              </>
-            )}
-          </>
-        );
-      
-      default:
-        return (
-          <>
-            {currentTask.fileUrl && (
-              <AnimatedButton
-                onClick={() => handleDownload(currentTask.fileUrl!)}
-                size="md" 
-                icon={<FileDown size={20} />}
-              >
-                הורד קבצים
-              </AnimatedButton>
-            )}
-            
-            <AnimatedButton
-              variant="secondary"
-              size="md"
-              onClick={() => window.open('https://chat.openai.com', '_blank')}
-              icon={<ExternalLink size={20} />}
-            >
-              לכלי AI
-            </AnimatedButton>
-          </>
-        );
+            return null;
+          })}
+        </>
+      );
     }
+    // No actions for this card
+    return null;
   };
 
   return (
