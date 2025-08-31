@@ -30,7 +30,7 @@ const ChatbotSpeechBubbleIcon = () => (
 );
 
 const BOT_BACKGROUNDS = {
-  question: "/lovable-uploads/4c6e472d-d058-4cf9-b43e-c429a5014e12.png",
+  question: "/half_light.jpg",
   creativity: "",
   decision: "",
   refinement: ""

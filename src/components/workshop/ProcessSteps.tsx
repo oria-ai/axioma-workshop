@@ -4,27 +4,27 @@ const processSteps = [
   {
     step: 1,
     title: "בוחרים אתגר",
-    imagePath: "/lovable-uploads/challenge-preview.webp"
+    imagePath: "/work.svg"
   },
   {
     step: 2,
     title: "פוגשים את חכם - ומדייקים איתה יחד את האתגר",
-    imagePath: "/lovable-uploads/bot1-preview.webp" 
+    imagePath: "/smart.webp" 
   },
   {
     step: 3,
     title: "פונים לנערת הגומי - שתעזור לכם עם פתרונות יצירתיים",
-    imagePath: "/lovable-uploads/bot2-preview.webp"
+    imagePath: "/evil.webp"
   },
   {
     step: 4,
     title: "איתן האנט יעזור לכם.... טוב כבר מבינים",
-    imagePath: "/lovable-uploads/bot3-preview.webp"
+    imagePath: "/tam.webp"
   },
   {
     step: 5,
     title: "בסיום יוצרים מצגת ב GAMMA ושולחים אלינו",
-    imagePath: "/lovable-uploads/summary-preview.webp"
+    imagePath: "/seal-question.svg"
   }
 ];
 
