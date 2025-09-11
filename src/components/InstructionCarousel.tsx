@@ -150,6 +150,8 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
                   currentSlide === index ? "bg-primary" : "bg-primary/30"
                 }`}
                 onClick={() => scrollTo(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={currentSlide === index ? "true" : "false"}
               />
             ))}
           </div>
