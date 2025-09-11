@@ -59,14 +59,10 @@ export default function MissionOverview() {
               <AnimatedButton
                 size="lg"
                 onClick={handleStartTasks}
-                style={{ 
-                  background: "linear-gradient(45deg, #4285F4, #9266CC)",
-                  border: "none"
-                }}
                 icon={<ArrowLeft size={24} />}
                 iconPosition="right"
                 variant="primary"
-                className="text-xl px-12 py-5"
+                className="text-xl px-12 py-5 bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
               >
                 יצאנו לדרך
               </AnimatedButton>

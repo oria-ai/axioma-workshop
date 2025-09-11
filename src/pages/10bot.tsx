@@ -14,8 +14,7 @@ const WorkIcon = () => (
     viewBox="0 0 24 24" 
     width="20" 
     height="20" 
-    className="w-12 h-12 rounded-xl"
-    style={{ overflow: 'visible' }}
+    className="w-12 h-12 rounded-xl overflow-visible"
   >
     <defs>
       <linearGradient id="blueToPlurple" x1="0%" y1="0%" x2="100%" y2="100%">

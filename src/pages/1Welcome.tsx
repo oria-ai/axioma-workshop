@@ -54,10 +54,7 @@ export default function Welcome() {
             <AnimatedButton
               size="lg"
               onClick={() => navigate("/mission-overview")}
-              style={{ 
-                background: "linear-gradient(45deg, #4285F4, #9266CC)",
-                border: "none"
-              }}
+              className="bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
               icon={<ArrowLeft size={24} />}
               iconPosition="right"
             >

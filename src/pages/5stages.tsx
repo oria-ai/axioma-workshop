@@ -249,9 +249,9 @@ export default function OldWorkshop() {
             ))}
             
             {/* Arrow from challenges to number 2 */}
-            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2" style={{ top: '0', height: "calc(100% + 10px)", zIndex: 0 }}>
+            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2 top-0 h-[calc(100%+10px)] z-0">
               <div className="h-full w-2 bg-incubator-blue/70 blur-[1px]"></div>
-              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px]" style={{ transform: "translateY(20px)" }}></div>
+              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px] transform translate-y-5"></div>
             </div>
           </div>
         </div>
@@ -269,9 +269,8 @@ export default function OldWorkshop() {
             <h3 className="text-2xl font-bold">
               תפגשו נבחרת של סוכני AI  שתעזור לכם  
               <span className={clickableGradientClass} onClick={() => setShowDesignThinkingDialog(true)}> בתהליך של Design Thinking</span> 
-              <span 
-                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors" 
-                style={{ transform: "translateY(-1px)" }}
+              <span
+                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors transform -translate-y-px"
                 onClick={() => setShowDesignThinkingDialog(true)}
               >
                 <SealQuestionIcon />
@@ -294,9 +293,9 @@ export default function OldWorkshop() {
             ))}
             
             {/* Arrow from bots to number 3 */}
-            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2" style={{ top: '0', height: "calc(100% + 10px)", zIndex: 0 }}>
+            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2 top-0 h-[calc(100%+10px)] z-0">
               <div className="h-full w-2 bg-incubator-blue/70 blur-[1px]"></div>
-              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px]" style={{ transform: "translateY(20px)" }}></div>
+              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px] transform translate-y-5"></div>
             </div>
           </div>
         </div>
@@ -314,9 +313,8 @@ export default function OldWorkshop() {
           <h3 className="text-2xl font-bold">
                   כשתסיימו, תהפכו את הפתרון למצגת 
               <span className={clickableGradientClass} onClick={() => setShowGammaDialog(true)}> בעזרת GAMMA</span> 
-              <span 
-                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors" 
-                style={{ transform: "translateY(-1px)" }}
+              <span
+                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors transform -translate-y-px"
                 onClick={() => setShowGammaDialog(true)}
               >
                 <SealQuestionIcon />
@@ -345,13 +343,9 @@ export default function OldWorkshop() {
           <div className="flex justify-center">
             <Button 
               size="lg" 
-              className="mx-auto px-10 py-8 rtl text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
-              style={{ 
-                background: "linear-gradient(45deg, #4285F4, #9266CC)",
-                border: "none"
-              }}
-              onClick={() => navigate("/challenge")}
-            >
+                className="mx-auto px-10 py-8 rtl text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
+                onClick={() => navigate("/challenge")}
+              >
               להתחיל את המסע
               <ArrowLeft className="mr-3 w-8 h-8" />
             </Button>
