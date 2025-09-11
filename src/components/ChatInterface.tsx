@@ -952,9 +952,9 @@ export default function ChatInterface({
             <div className="chat-bubble-bot transform scale-x-[-1]">
               <div className="transform scale-x-[-1] flex items-center space-x-2">
                 <div className="flex space-x-1">
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-pulse" style={{ animationDelay: '0s' }} />
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-pulse" style={{ animationDelay: '0.2s' }} />
-                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-pulse" style={{ animationDelay: '0.4s' }} />
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-pulse [animation-delay:0s]" />
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-pulse [animation-delay:0.2s]" />
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-pulse [animation-delay:0.4s]" />
                 </div>
                 <span className="text-muted-foreground text-sm">הסוכן מקליד...</span>
               </div>

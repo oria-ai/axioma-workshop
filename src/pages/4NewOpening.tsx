@@ -82,13 +82,9 @@ export default function NewOpening() {
           </div>
           
           <div className="flex justify-center mt-8 mb-16">
-          <Button 
-                size="lg" 
-                className="mx-auto px-10 py-8 rtl text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
-                style={{ 
-                  background: "linear-gradient(45deg, #4285F4, #9266CC)",
-                  border: "none"
-                }}
+          <Button
+                size="lg"
+                className="mx-auto px-10 py-8 rtl text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
                 onClick={() => navigate("/workshop")}
               >
               לשלבי התהליך

@@ -97,21 +97,17 @@ export default function TipsSection({ onContinue }: TipsSectionProps) {
         transition={{ delay: 2.5 }}
         className="mt-4 text-center"
       >
-        <Button 
-          asChild
-          size="lg" 
-          variant="default"
-          className="mx-auto px-10 py-8 rtl text-2xl font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
-          style={{ 
-            background: "linear-gradient(45deg, #4285F4, #9266CC)",
-            border: "none"
-          }}
-        >
-          <Link to="/challenge">
-            {"להתחיל את המסע"}
-            <ArrowLeft className="mr-3 w-8 h-8" />
-          </Link>
-        </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="default"
+            className="mx-auto px-10 py-8 rtl text-2xl font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
+          >
+            <Link to="/challenge">
+              {"להתחיל את המסע"}
+              <ArrowLeft className="mr-3 w-8 h-8" />
+            </Link>
+          </Button>
       </motion.div>
     </div>
   );

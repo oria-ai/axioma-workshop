@@ -15,8 +15,7 @@ const WorkIcon = () => (
     viewBox="0 0 24 24" 
     width="19" 
     height="19" 
-    className="w-9 h-9 rounded-xl"
-    style={{ overflow: 'visible' }}
+    className="w-9 h-9 rounded-xl overflow-visible"
   >
     <defs>
       <linearGradient id="blueToPlurple" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -572,10 +571,10 @@ export default function Task() {
               className="h-16 w-auto"
             />
 
-            <div className="flex-1 mx-4" style={{ width: '750px', maxWidth: '80%' }}>
-              <ProcessTimeline 
-                steps={timelineSteps} 
-                className="max-w-full" 
+            <div className="flex-1 mx-4 w-[750px] max-w-[80%]">
+              <ProcessTimeline
+                steps={timelineSteps}
+                className="max-w-full"
               />
             </div>
 
