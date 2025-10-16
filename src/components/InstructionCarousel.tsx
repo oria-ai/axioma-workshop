@@ -118,18 +118,22 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
                           className="h-9 w-auto px-6 rounded-full hover:bg-blue-200 bg-blue-100 shadow-sm mr-auto flex items-center gap-2"
                           onClick={() => emblaApi?.scrollNext()}
                         >
-                          <span className="text-blue-700 font-medium text-lg">המשך המשימה</span>
+                          <span className="text-blue-700 font-medium text-lg">
+                            {index === 0 ? 'למשימה הראשונה' : 'למשימה הבאה'}
+                          </span>
                           <ArrowLeft className="h-11 w-11 text-blue-700" />
                         </Button>
                       )}
                     </div>
 
                     <div className="flex items-start gap-4 p-6" data-slide-content>
-                      <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold">
-                        {card.id}
-                      </div>
+                      {index > 0 && (
+                        <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold">
+                          {index}
+                        </div>
+                      )}
                       <p 
-                        className="text-lg rtl text-foreground font-medium flex-1 whitespace-pre-wrap"
+                        className={`text-lg rtl text-foreground font-medium flex-1 whitespace-pre-wrap ${index === 0 ? '' : ''}`}
                         dangerouslySetInnerHTML={{ __html: card.content }}
                       />
                     </div>
