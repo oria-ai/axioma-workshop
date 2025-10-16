@@ -29,7 +29,7 @@ export default function NewOpening() {
         <div className="flex-shrink-0">
           <img 
             src="/maarach.png" 
-            alt="המערך הדיגיטל הלאומי" 
+            alt="מערך הדיגיטל הלאומי" 
             className="h-16 w-auto"
           />
         </div>
@@ -59,25 +59,16 @@ export default function NewOpening() {
             
           <div className="glass-card p-4 mb-6 bg-white/80 backdrop-blur-md border border-primary/10 shadow-lg rounded-xl">
             <p className="text-lg leading-relaxed mb-3">
-              עכשיו כשהוכחתם שיש לכם את זה, הגיע הזמן לפגוש סוכנים דיגיטליים במסע!<br></br> מעתה, אתם לא לבד – סוכני AI כאן כדי להיות מכפיל כוח!
+              מוכנים לצאת לדרך?<br></br>שכחו מכל מה שידעתם על תהליכי חשיבה. מעכשיו, אתם לא לבד. צוות של סוכנים דיגיטליים כאן כדי להיות מכפיל כוח ולהקפיץ את היכולות שלכם לשלב הבא. הם ילוו אתכם צעד אחר צעד במשימה, ידריכו, יאתגרו ויעזרו לכם להגיע לפתרון מדהים.
             </p>
             <p className="text-lg leading-relaxed mb-3">
-              הם ילוו אתכם וידריכו אתכם בכל שלב במשימה.
-            </p>
-            <p className="text-lg leading-relaxed mb-3">
-            <span className={gradientTextClass}>אבל מה זה בכלל סוכן AI?</span><br></br> סוכן AI הוא כלי בינה מלאכותית שתוכננה מראש לבצע משימות ספציפיות בצורה אוטומטית, כמו עוזר דיגיטלי שיודע לענות, לנתח או לבצע פעולות לפי הצורך.
-            </p>
-            <p className="text-lg leading-relaxed mb-3">
-              בחלק הקודם, כדי להשיג תוצאות טובות יותר, בתחילת כל משימה היה צריך להסביר איזו משימה אתם רוצים שיבצע, לאיזו מומחיות אתם מצפים ממנו וכל הזמן לתת לו הנחיות.
-            </p>
-            <p className="text-lg leading-relaxed mb-3">
-              סוכן AI כבר מתוכנת לביצוע משימות ספציפיות בעולמות תוכן מוגדרים, הוא מומחה במשימה וכל שנותר לכם להתחיל להתייעץ איתו ללא צורך בהקדמות מיותרות.
+            <span className={gradientTextClass}>אז מה זה סוכן AI?</span><br></br>זה עוזר דיגיטלי שתוכנת במיוחד למשימה שלפניכם. הוא לא מבזבז זמן על הקדמות מיותרות. הוא מומחה אמיתי שמחכה שתתחילו להתייעץ איתו כדי להתניע את התהליך.
             </p>
             <p className="text-xl font-bold mt-4">
-              אז איפה נפגוש את הסוכנים?
+            המסע מתחיל עכשיו!
             </p>
             <p className="text-lg leading-relaxed">
-              הם ילוו אתכם בתהליך שנקרא <span onClick={() => setShowDesignThinkingDialog(true)} className={clickableGradientClass}>Design Thinking</span> במהלכו תפתחו פתרון לאחד מאתגרי המערך
+            במסע הזה נשתמש בתהליך שנקרא <span onClick={() => setShowDesignThinkingDialog(true)} className={clickableGradientClass}>Design Thinking</span>, שכולו סביב יצירה של פתרונות חדשניים לאתגרי יום-יום. אנחנו נתקדם ביחד בארבעה שלבים, שבכל אחד מהם יחכה לכם סוכן מיוחד שיעזור לכם לפצח את האתגר.     
             </p>
           </div>
           
@@ -113,10 +104,10 @@ export default function NewOpening() {
               </p>
               <p className="font-bold text-xl mb-4 text-right">שלבי העבודה הם:</p>
               <ol className="list-decimal pr-6 space-y-3 mb-2">
-                <li>דיוק האתגר – מציאת מקרה ספציפי שנרצה להתמקד בו</li>
-                <li>מציאת פתרון חדשני, יצירתי וישים</li>
-                <li>MVP – בניית מוצר ראשוני לבחינה לפיילוט של הפתרון</li>
-                <li>פיץ' – איך לספר "ולמכור" את סיפור הפתרון</li>
+                <li>דיוק האתגר – מציאת מקרה ספציפי שנרצה להתמקד בו.</li>
+                <li>מציאת פתרון חדשני, יצירתי וישים.</li>
+                <li>MVP – בניית מוצר ראשוני לבחינה לפיילוט של הפתרון.</li>
+                <li>פיץ' – איך לספר "ולמכור" את סיפור הפתרון.</li>
               </ol>
             </div>
           </div>

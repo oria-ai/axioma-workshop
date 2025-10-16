@@ -90,13 +90,13 @@ export default function InstructionCarousel({ cards }: InstructionCarouselProps)
   );
 
   return (
-    <div className="w-full max-w-2xl mx-auto my-6">
+    <div className="w-full max-w-4xl mx-auto my-6">
       <div className="relative">
         <div className="overflow-hidden rounded-lg" ref={emblaRef} style={{ height: viewportHeight, transition: 'height 200ms ease' }}>
           <div className="flex items-start">
             {cards.map((card, index) => (
               <div key={card.id} className="flex-none w-full relative">
-                <Card className="border-2 border-primary/20 bg-white/90 backdrop-blur-sm shadow-md overflow-hidden mx-2">
+                <Card className="border-2 border-primary/20 bg-white/90 backdrop-blur-sm shadow-md overflow-hidden mx-2 rounded-3xl">
                   <CardContent className="p-0 relative pb-4">
                     {/* Navigation arrows */}
                     <div className="absolute bottom-2 left-2 right-2 flex justify-between" data-slide-nav>

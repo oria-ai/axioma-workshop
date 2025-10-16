@@ -19,7 +19,7 @@ const processSteps = [
   },
   {
     id: 3,
-    title: "סוכן הרשע - יצירתיות",
+    title: "סוכן הפריצת גבולות - יצירתיות",
     subtitle: "העלאת רעיונות לפתרון",
     image: "/2.webp" // Second bot image
   },

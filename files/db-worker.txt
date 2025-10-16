@@ -1,0 +1,401 @@
+// ========================================
+// CONFIGURATION CONSTANTS - Edit these to change accounts/settings
+// ========================================
+
+// Gemini API Configuration
+const GEMINI_API_KEY = "paste";
+const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+
+// Airtable Configuration
+const AIRTABLE_TOKEN = "paste";
+const AIRTABLE_BASE_ID = "paste";
+const AIRTABLE_TABLE_ID = "paste";
+const AIRTABLE_API_URL = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_ID}`;
+
+// R2 Configuration
+// Note: R2_BUCKET_NAME is used for the binding name in wrangler.toml
+const R2_BUCKET_NAME = "MY_BUCKET"; // This must match your binding name in wrangler.toml
+const R2_PUBLIC_URL = "paste_public_url";
+
+// ========================================
+// CORS Configuration
+// ========================================
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+export default {
+  async fetch(request, env) {
+    // Handle preflight OPTIONS request for CORS
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: CORS_HEADERS
+      });
+    }
+    
+    if (request.method !== 'POST') {
+      return new Response(JSON.stringify({ error: "Only POST requests are allowed" }), {
+        status: 405,
+        headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      });
+    }
+
+    try {
+      const contentType = request.headers.get("content-type") || "";
+      if (!contentType.includes("multipart/form-data")) {
+        return new Response(JSON.stringify({ error: "Invalid content type. Use multipart/form-data" }), {
+          status: 400,
+          headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+        });
+      }
+
+      // Parse form data
+      const formData = await request.formData();
+      const groupName = formData.get("group_name");
+      const challenge = formData.get("challenge");
+      const solution = formData.get("solution");
+      const file = formData.get("file");
+
+      // Check for required fields
+      if (!groupName || !challenge || !solution) {
+        return new Response(JSON.stringify({ 
+          error: "Missing required fields. You must provide: group_name, challenge, and solution" 
+        }), { 
+          status: 400, 
+          headers: { ...CORS_HEADERS, "Content-Type": "application/json" } 
+        });
+      }
+
+      // Response object to track the entire process
+      const responseData = {
+        group_name: groupName,
+        challenge: challenge,
+        solution: solution
+      };
+
+      // Step 1: Get score from Gemini API - this is the mandatory first step
+      let score = null;
+      try {
+        // Build the user message by combining challenge and solution
+        const userMessage = `Challenge: ${challenge}\nSolution: ${solution}`;
+        
+        // Gemini system prompt from original code
+        const geminiSystemPrompt = `
+
+          
+  your role is to evaluate the user solution based on 5 criteria, give a score to each criteria and answer with single avarage number detailed with a decimal number (xx.x). don't round to common numbers like 80, 90
+  עליך להעריך את הפתרון של המשתמש בהתאם לפרמטרים הבאים, לתת ציון לכל פרמטר ולשקלל ציון סופי : 
+  1. הבנה נכונה של האתגר המקצועי: האם ניכר מהפתרון שהצוות הבין נכון את האתגר המקצועי הניצב לפניו? האם הפתרון משקף התעמקות מספקת בעולם הבעיה, זיהוי של צרכי הלקוח, והבנה של תחום התוכן המקצועי שנדון? 
+  
+  2. פתרון יצירתי ומקורי: האם הפתרון מספק פתרון יצירתי ולא שגרתי לאתגר? האם הפתרון חדשני, פורץ דרך, ומייצג חשיבה מחוץ לקופסה? 
+  
+  3. ישימות: האם הפתרון המוצע ע"י הצוות הוא ישים ופרקטי? האם ניתן לפרוס אותו בעלויות סבירות, והוא לא דורש אלמנטים שהם קשים מאוד להשגה? 
+  
+  4. אימפקט: האם, לאחר שהפתרון ייושם, צפויה להיות ליישומו השפעה דרמטית על עולם הבעיה, עד כדי פתרון מהותי לבעיה? האם הפתרון צפוי לשפר באופן דרמטי את חייהם של המשתמשים? לתקן עוול? להעניק הזדמנויות לאוכלוסיות הזקוקות להן? לייעל באופן משמעותי תהליכים קיימים? 
+  
+  5. מחשבה נכונה על אתגרים וחסמים: האם הפתרון משקף זיהוי נכון של האתגרים והחסמים בפני מימוש הפתרון, ומציגה דרך הגיונית להתמודד עם חסמים ואתגרים אלה? חסמים ואתגרים בולטים בפני מימוש מערכות דיגיטליות עשויים להיות היבטי פרטיות, אתיקה, אתגרים טכנולוגיים במימוש הפתרון, אתגרים ארגוניים בתוך הממשלה ואתגרי רכש. האם החסמים הללו מזוהים בפתרון? האם ניתן להם מענה?  
+    
+  חשב ציון מדויק בין 1-100 לכל קריטריון ולבסוף סכם את הממוצע ושלח מספר עם ספרה אחת אחרי הנקודה העשרונית, בלי לעגל למספרים בנאליים כמו 80,90
+    Please evaluate this solution and provide a decimal score from 1-100, where 1 is the lowest and 100 is the highest quality solution. evaluate each parameter from the 5 abouve separatly, give 5 different 1-100 scores, 1 for each param, and make an avarage for your final score answer.
+    don't bee too generous with the score, but spread the scores across all the scale of 0-100.
+    be divertic, make the score a bit randomness, especially in the ones and the tenth places
+  
+    ALWAYS ALWAYS ALWAYS ANSWER ONLY(!) IN JSON WITH THE FOLLOWING FORMAT:
+                
+    This is how to format the json:
+  
+    {
+      "score": "the final decimal score as avarage of the 5 criteria scores"
+      "reasoning": "הסבר מנומק בעברית על הציונים שנתת, עם הציון המספרי של כל פרמטר"
+    }
+    DO NOT ADD ANYTHING BEFORE OR AFTER THE JSON
+  
+    DONT WRITE ANYTHING BEFORE AND AFTER THE JSON EVER.
+    Returning ONLY a well formatted json is critical.      
+        `;
+        
+        // Call Gemini API to get the score
+        const geminiResponse = await generateGeminiScore(geminiSystemPrompt, userMessage);
+        const rawText = geminiResponse.candidates[0].content.parts[0].text.trim();
+        // Clean up text from any markdown formatting if present
+        const cleanedText = rawText.replaceAll("```json", "").replaceAll("```", "");
+        
+        let parsedResponse;
+        try {
+          parsedResponse = JSON.parse(cleanedText);
+        } catch (error) {
+          // If JSON parsing fails, attempt to extract a number from the text using regex
+          const numberMatch = cleanedText.match(/(\d+(\.\d+)?)/);
+          if (numberMatch) {
+            parsedResponse = { score: parseFloat(numberMatch[0]) };
+          } else {
+            throw new Error("Failed to parse Gemini response as JSON and no valid number found.");
+          }
+        }
+        
+        // If the parsed score is not a number (e.g. it's a string), try to convert it
+        if (typeof parsedResponse.score !== "number") {
+          const parsedScore = parseFloat(parsedResponse.score);
+          if (!isNaN(parsedScore)) {
+            parsedResponse.score = parsedScore;
+          } else {
+            // As a last resort, extract a number from the cleaned text
+            const numberMatch = cleanedText.match(/(\d+(\.\d+)?)/);
+            if (numberMatch) {
+              parsedResponse.score = parseFloat(numberMatch[0]);
+            } else {
+              throw new Error("Gemini response does not contain a valid score.");
+            }
+          }
+        }
+        
+        score = parsedResponse.score;
+        responseData.score = score;
+        // Save both score and reasoning - handle possible typo in API response
+        const reasoning = parsedResponse.reasoning || parsedResponse.resoining || null;
+        responseData.gemini_response = {
+          score: parsedResponse.score,
+          reasoning: reasoning
+        };
+      } catch (error) {
+        console.error("Error getting score from Gemini:", error);
+        responseData.score_error = error.message;
+        // Default score in case of error
+        score = 50;
+        responseData.score = score;
+      }
+      
+      // Step 2: Add record to Airtable with the score (mandatory, should happen even if file upload fails)
+      let airtableResult;
+      let recordId;
+      try {
+        // Get reasoning if available
+        const reasoning = responseData.gemini_response && responseData.gemini_response.reasoning 
+          ? responseData.gemini_response.reasoning 
+          : null;
+        
+        airtableResult = await addRecordToAirtable(
+          groupName,
+          challenge,
+          solution,
+          score,
+          reasoning
+        );
+        
+        // Extract the record ID from the Airtable response
+        if (airtableResult && airtableResult.records && airtableResult.records.length > 0) {
+          recordId = airtableResult.records[0].id;
+        }
+        
+        responseData.airtable = airtableResult;
+      } catch (error) {
+        console.error("Error adding record to Airtable:", error);
+        responseData.airtable_error = error.message;
+        // If this fails, we can't proceed with updating the record, but we can still try file upload
+      }
+
+      // Step 3: Handle file upload only if a file is provided (optional)
+      if (file) {
+        try {
+          // Hebrew to English transliteration for group name
+          function transliterateHebrew(text) {
+            const hebrewToEnglish = {
+              'א': 'a', 'ב': 'b', 'ג': 'g', 'ד': 'd', 'ה': 'h', 'ו': 'v', 'ז': 'z', 
+              'ח': 'ch', 'ט': 't', 'י': 'y', 'כ': 'k', 'ל': 'l', 'מ': 'm', 'נ': 'n', 
+              'ס': 's', 'ע': 'a', 'פ': 'p', 'צ': 'ts', 'ק': 'k', 'ר': 'r', 'ש': 'sh', 'ת': 't',
+              'ם': 'm', 'ן': 'n', 'ץ': 'ts', 'ף': 'f', 'ך': 'kh'
+            };
+            
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+              const char = text[i];
+              if (hebrewToEnglish[char]) {
+                result += hebrewToEnglish[char];
+              } else if (/[0-9a-zA-Z]/.test(char)) {
+                // Keep numbers and English letters as is
+                result += char;
+              } else if (char === ' ') {
+                // Replace spaces with hyphens for URLs
+                result += '-';
+              } else {
+                // Skip other special characters for clean URLs
+                continue;
+              }
+            }
+            return result;
+          }
+
+          // Transliterate group name to English
+          const transliteratedGroupName = transliterateHebrew(groupName).replace(/\s+/g, '-');
+          
+          // Create file key: challenge.transliteratedGroupName.filename
+          const sanitizedChallenge = challenge.replace(/\s+/g, '-');
+          const fileKey = `${sanitizedChallenge}.${transliteratedGroupName}.${file.name.replace(/\s+/g, '-')}`;
+          
+          // Read file data
+          const fileData = new Uint8Array(await file.arrayBuffer());
+          
+          // Upload to R2 bucket - use the binding from env
+          await env[R2_BUCKET_NAME].put(fileKey, fileData, {
+            httpMetadata: { 
+              contentType: file.type,
+              customMetadata: {
+                groupName: groupName,
+                challenge: challenge,
+                solution: solution,
+                score: score.toString()
+              }
+            }
+          });
+          
+          // Generate public URL
+          const fileUrl = `${R2_PUBLIC_URL}/${encodeURIComponent(fileKey)}`;
+          
+          // Add file details to response
+          responseData.file_name = fileKey;
+          responseData.file_url = fileUrl;
+          
+          // Step 4: Update the Airtable record with the file URL if we have a record ID
+          if (recordId) {
+            try {
+              const updateResult = await updateAirtableRecordWithFileUrl(recordId, fileUrl);
+              responseData.airtable_update = updateResult;
+            } catch (updateError) {
+              console.error("Error updating Airtable record with file URL:", updateError);
+              responseData.airtable_update_error = updateError.message;
+            }
+          }
+        } catch (fileError) {
+          console.error("Error processing file:", fileError);
+          responseData.file_error = fileError.message;
+          // File upload failed, but we already have the Airtable record with the score
+        }
+      }
+      
+      // Return response with CORS headers
+      return new Response(JSON.stringify(responseData), {
+        status: 200,
+        headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+      });
+      
+    } catch (error) {
+      return new Response(JSON.stringify({ error: error.message }), {
+        status: 500,
+        headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+      });
+    }
+  }
+};
+
+// Function to call the Gemini API with your system prompt and single user message
+async function generateGeminiScore(systemPrompt, userMessage) {
+  const url = `${GEMINI_API_URL}?key=${GEMINI_API_KEY}`;
+  
+  const payload = {
+    // Provide one user message (not an array of messages)
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: userMessage }],
+      },
+    ],
+    systemInstruction: {
+      role: "system",
+      parts: [
+        {
+          text: systemPrompt + `
+ALWAYS ANSWER ONLY IN JSON WITH THE FOLLOWING FORMAT:
+{
+  "score": "decimal_number"
+  "resoining": "plain explenation"
+}
+DO NOT ADD ANYTHING BEFORE OR AFTER THE JSON.
+`
+        },
+      ],
+    },
+    generationConfig: {
+      temperature: 1.4,
+      topK: 40,
+      topP: 0.95,
+      maxOutputTokens: 1000,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: "object",
+        properties: {
+          score: { type: "number" },
+          reasoning: { type: "string"}
+        },
+        required: ["score"],
+      },
+    },
+  };
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return response.json();
+}
+
+// Function to add a record to Airtable
+async function addRecordToAirtable(group_name, challenge, solution, score, reasoning = null) {
+  const fields = {
+    group_name,
+    challenge,
+    solution,
+    score,
+  };
+  
+  // Add reasoning to fields if it exists
+  if (reasoning) {
+    fields.reasoning = reasoning;
+  }
+  
+  const recordPayload = {
+    records: [
+      {
+        fields
+      },
+    ],
+  };
+  
+  const response = await fetch(AIRTABLE_API_URL, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${AIRTABLE_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(recordPayload),
+  });
+  
+  const result = await response.json();
+  return result;
+}
+
+// Function to update an existing Airtable record with a file URL
+async function updateAirtableRecordWithFileUrl(recordId, fileUrl) {
+  const url = `${AIRTABLE_API_URL}/${recordId}`;
+  
+  const updatePayload = {
+    fields: {
+      link: fileUrl
+    }
+  };
+  
+  const response = await fetch(url, {
+    method: "PATCH",
+    headers: {
+      "Authorization": `Bearer ${AIRTABLE_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(updatePayload),
+  });
+  
+  const result = await response.json();
+  return result;
+}

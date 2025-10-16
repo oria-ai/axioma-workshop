@@ -33,6 +33,7 @@ interface ChallengeDialogProps {
     description: string;
   };
   id: string;
+  isOpenChallenge?: boolean;
 }
 
 export default function ChallengeDialog({
@@ -50,6 +51,7 @@ export default function ChallengeDialog({
   useCase,
   solutionExample,
   id,
+  isOpenChallenge = false,
 }: ChallengeDialogProps) {
   const navigate = useNavigate();
   const [showUseCase, setShowUseCase] = useState(false);
@@ -99,64 +101,75 @@ export default function ChallengeDialog({
         </DialogHeader>
         
         <div className="space-y-4 mt-2">
-          <Collapsible 
-            open={!showUseCase} 
-            onOpenChange={(open) => setShowUseCase(!open)}
-            className="glass-card bg-background/80"
-          >
-            <CollapsibleContent className="p-4">
-              <h3 className="text-lg font-bold mb-2 text-right">תיאור מפורט</h3>
-              <p className="text-muted-foreground text-right">{detailedDescription || "תיאור מפורט של האתגר יופיע כאן, כולל הרקע, המטרות והתוצאות הרצויות."}</p>
-            </CollapsibleContent>
-            
-            {!showUseCase && (
-              <div className="flex justify-center py-2">
-                <CollapsibleTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    className="bg-background/50 border-dashed"
-                    onClick={() => setShowUseCase(true)}
-                  >
-                    רוצים דוגמא למקרה בוחן?
-                  </Button>
-                </CollapsibleTrigger>
+          {isOpenChallenge ? (
+            <div className="glass-card bg-background/80 p-4">
+              <h3 className="text-lg font-bold mb-2 text-right">כללים לבחירת אתגר</h3>
+              <div className="text-muted-foreground text-right whitespace-pre-line">
+                {detailedDescription || "כללים לבחירת אתגר יופיעו כאן."}
               </div>
-            )}
-          </Collapsible>
-          
-          <Collapsible 
-            open={showUseCase} 
-            onOpenChange={setShowUseCase}
-            className={cn("glass-card bg-background/80", !showUseCase && "hidden")}
-          >
-            {useCase && (
-              <CollapsibleContent className="p-4">
-                <h3 className="text-lg font-bold mb-2 text-right">{useCase.title || "מקרה בוחן"}</h3>
-                <p className="text-muted-foreground text-right">{useCase.description}</p>
+            </div>
+          ) : (
+            <>
+              <Collapsible 
+                open={!showUseCase} 
+                onOpenChange={(open) => setShowUseCase(!open)}
+                className="glass-card bg-background/80"
+              >
+                <CollapsibleContent className="p-4">
+                  <h3 className="text-lg font-bold mb-2 text-right">תיאור מפורט</h3>
+                  <p className="text-muted-foreground text-right">{detailedDescription || "תיאור מפורט של האתגר יופיע כאן, כולל הרקע, המטרות והתוצאות הרצויות."}</p>
+                </CollapsibleContent>
                 
-                {solutionExample && (
-                  <div className="mt-4 pt-4 border-t border-border/30">
-                    <h3 className="text-lg font-bold mb-2 text-right">{solutionExample.title || "דוגמה לפתרון"}</h3>
-                    <p className="text-muted-foreground text-right">{solutionExample.description}</p>
+                {!showUseCase && (
+                  <div className="flex justify-center py-2">
+                    <CollapsibleTrigger asChild>
+                      <Button 
+                        variant="outline" 
+                        className="bg-background/50 border-dashed"
+                        onClick={() => setShowUseCase(true)}
+                      >
+                        רוצים דוגמא למקרה בוחן?
+                      </Button>
+                    </CollapsibleTrigger>
                   </div>
                 )}
-              </CollapsibleContent>
-            )}
-            
-            {showUseCase && (
-              <div className="flex justify-center py-2">
-                <CollapsibleTrigger asChild>
-                  <Button 
-                    variant="outline"
-                    className="bg-background/50 border-dashed"
-                    onClick={() => setShowUseCase(false)}
-                  >
-                    חזרה לתיאור מפורט
-                  </Button>
-                </CollapsibleTrigger>
-              </div>
-            )}
-          </Collapsible>
+              </Collapsible>
+              
+              <Collapsible 
+                open={showUseCase} 
+                onOpenChange={setShowUseCase}
+                className={cn("glass-card bg-background/80", !showUseCase && "hidden")}
+              >
+                {useCase && (
+                  <CollapsibleContent className="p-4">
+                    <h3 className="text-lg font-bold mb-2 text-right">{useCase.title || "מקרה בוחן"}</h3>
+                    <p className="text-muted-foreground text-right">{useCase.description}</p>
+                    
+                    {solutionExample && (
+                      <div className="mt-4 pt-4 border-t border-border/30">
+                        <h3 className="text-lg font-bold mb-2 text-right">{solutionExample.title || "דוגמה לפתרון"}</h3>
+                        <p className="text-muted-foreground text-right">{solutionExample.description}</p>
+                      </div>
+                    )}
+                  </CollapsibleContent>
+                )}
+                
+                {showUseCase && (
+                  <div className="flex justify-center py-2">
+                    <CollapsibleTrigger asChild>
+                      <Button 
+                        variant="outline"
+                        className="bg-background/50 border-dashed"
+                        onClick={() => setShowUseCase(false)}
+                      >
+                        חזרה לתיאור מפורט
+                      </Button>
+                    </CollapsibleTrigger>
+                  </div>
+                )}
+              </Collapsible>
+            </>
+          )}
         </div>
         
         {showProceedButton && (
@@ -165,7 +178,7 @@ export default function ChallengeDialog({
               className="btn-primary min-w-[200px]"
               onClick={handleProceed}
             >
-              בחירת האתגר
+              להמשך התהליך
             </Button>
           </DialogFooter>
         )}

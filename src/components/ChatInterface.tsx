@@ -93,16 +93,16 @@ export default function ChatInterface({
       thinking: ["חושב על שאלות נוספות...", "מנתח את התשובה שלך..."],
       color: "bg-incubator-blue",
       promptFile: "/questionbot.txt",
-      avatar: <img src="/smart.webp" alt="חכם" className="w-full h-full object-cover rounded-full" />,
+      avatar: <img src="/1.png" alt="חכם" className="w-full h-full object-cover rounded-full" />,
       primaryColor: "#4285F4"
     },
     creativity: {
-      name: "רשע",
-      greeting: initialMessage || "היי! אני רשע ואני כאן לעזור לך לחשוב מחוץ לקופסה. איזה רעיון נפתח יחד?",
+      name: "פריצת גבולות",
+      greeting: initialMessage || "היי! אני פריצת גבולות ואני כאן לעזור לך לחשוב מחוץ לקופסה. איזה רעיון נפתח יחד?",
       thinking: ["מחפש השראה...", "מפתח רעיונות יצירתיים..."],
       color: "bg-incubator-purple",
       promptFile: "/creativitybot.txt",
-      avatar: <img src="/evil.webp" alt="רשע" className="w-full h-full object-cover rounded-full" />,
+      avatar: <img src="/2.png" alt="פריצת גבולות" className="w-full h-full object-cover rounded-full" />,
       primaryColor: "#4285F4"
     },
     decision: {
@@ -111,16 +111,16 @@ export default function ChatInterface({
       thinking: ["מנתח את האפשרויות...", "שוקל יתרונות וחסרונות..."],
       color: "bg-incubator-orange",
       promptFile: "/decisionbot.txt",
-      avatar: <img src="/tam.webp" alt="תם" className="w-full h-full object-cover rounded-full" />,
+      avatar: <img src="/3.png" alt="תם" className="w-full h-full object-cover rounded-full" />,
       primaryColor: "#4285F4"
     },
     refinement: {
-      name: "שאינה יודעת לשאול",
+      name: "סיפורים קצרים",
       greeting: initialMessage || "שלום! אני כאן לעזור לך לשפר ולדייק את הרעיון שלך. ספר לי על הרעיון הנוכחי שלך.",
       thinking: ["מחדד את הפרטים...", "מעדכן את הרעיון..."],
       color: "bg-incubator-teal",
       promptFile: "/refinementbot.txt",
-      avatar: <img src="/noask.webp" alt="שאינה יודעת לשאול" className="w-full h-full object-cover rounded-full" />,
+      avatar: <img src="/4.png" alt="סיפורים קצרים" className="w-full h-full object-cover rounded-full" />,
       primaryColor: "#4285F4"
     },
   };
@@ -222,7 +222,7 @@ export default function ChatInterface({
             try {
               const parsedConclusion = JSON.parse(savedCreativityConclusion);
               if (parsedConclusion.content && parsedConclusion.content.trim() !== "") {
-                systemContent += `\n\nPrevious Bot's Conclusion (רשע): ${parsedConclusion.content}`;
+                systemContent += `\n\nPrevious Bot's Conclusion (פריצת גבולות): ${parsedConclusion.content}`;
                 // Add guidance line for decision bot
                 systemContent += `\n\nעליך לבנות את הפיילוט על בסיס הפתרון המתואר למעלה`;
               }
@@ -233,8 +233,8 @@ export default function ChatInterface({
         } else if (botType === 'refinement') {
           // Add all previous bots' conclusions
           const botTypes = ['question', 'creativity', 'decision'];
-          const botNames = ['חכם', 'רשע', 'תם'];
-          const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום רשע - בחירת פתרון', 'סיכום תם - תיאור MVP'];
+          const botNames = ['חכם', 'פריצת גבולות', 'תם'];
+          const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום פריצת גבולות - בחירת פתרון', 'סיכוםניסויים וקסמים- תיאור MVP'];
           
           for (let i = 0; i < botTypes.length; i++) {
             const conclusionKey = `ideaIncubator_${botTypes[i]}_conclusion`;
@@ -335,8 +335,8 @@ export default function ChatInterface({
         } else if (botType === 'refinement') {
           // Add all previous bots' conclusions
           const botTypes = ['question', 'creativity', 'decision'];
-          const botNames = ['חכם', 'רשע', 'תם'];
-          const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום רשע - בחירת פתרון', 'סיכום תם - תיאור MVP'];
+          const botNames = ['חכם', 'פריצת גבולות', 'תם'];
+          const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום פריצת גבולות - בחירת פתרון', 'סיכוםניסויים וקסמים- תיאור MVP'];
           
           for (let i = 0; i < botTypes.length; i++) {
             const conclusionKey = `ideaIncubator_${botTypes[i]}_conclusion`;
@@ -499,7 +499,7 @@ export default function ChatInterface({
           try {
             const parsedConclusion = JSON.parse(savedCreativityConclusion);
             if (parsedConclusion.content && parsedConclusion.content.trim() !== "") {
-              systemContent += `\n\nPrevious Bot's Conclusion (רשע): ${parsedConclusion.content}`;
+              systemContent += `\n\nPrevious Bot's Conclusion (פריצת גבולות): ${parsedConclusion.content}`;
               // Add guidance line
               systemContent += `\n\nעליך לבנות את הפיילוט על בסיס הפתרון המתואר למעלה`;
             }
@@ -510,7 +510,7 @@ export default function ChatInterface({
       } else if (targetBotType === 'refinement') {
         // Add all previous bots' conclusions
         const botTypes = ['question', 'creativity', 'decision'];
-        const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום רשע - בחירת פתרון', 'סיכום תם - תיאור MVP'];
+        const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום פריצת גבולות - בחירת פתרון', 'סיכוםניסויים וקסמים- תיאור MVP'];
         
         for (let i = 0; i < botTypes.length; i++) {
           const conclusionKey = `ideaIncubator_${botTypes[i]}_conclusion`;

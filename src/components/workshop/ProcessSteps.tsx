@@ -9,17 +9,17 @@ const processSteps = [
   {
     step: 2,
     title: "פוגשים את חכם - ומדייקים איתה יחד את האתגר",
-    imagePath: "/smart.webp" 
+    imagePath: "/1.png" 
   },
   {
     step: 3,
     title: "פונים לנערת הגומי - שתעזור לכם עם פתרונות יצירתיים",
-    imagePath: "/evil.webp"
+    imagePath: "/2.png"
   },
   {
     step: 4,
     title: "איתן האנט יעזור לכם.... טוב כבר מבינים",
-    imagePath: "/tam.webp"
+    imagePath: "/3.png"
   },
   {
     step: 5,

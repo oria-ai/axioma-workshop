@@ -90,7 +90,7 @@ export default function InstructionsSection() {
           number={5}
           color="bg-purple-500" 
           content={<>
-            <span className="font-bold">ודאו שהפיץ' לשביעות רצונכם</span> והגישו אותו לאליהו הנביא, שיבחר את המנצחים.
+            <span className="font-bold">ודאו שהפיץ' לשביעות רצונכם</span> והגישו אותו לשופט, שיבחר את המנצחים.
           </>}
         />
       </div>
