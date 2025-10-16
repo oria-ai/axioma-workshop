@@ -190,8 +190,12 @@ export default function Challenge() {
       
       <div className="container min-h-screen px-4 py-2 flex flex-col rtl">
         <Header 
-          title="בחרו אתגר" 
-          subtitle="לחצו על האתגרים למידע נוסף ולבחירת האתגר"
+          title="הגדירו אתגר" 
+          subtitle={[
+            "לחצו על שמות נושאי האתגרים למידע נוסף ולתחילת התהליך",
+            "שימו לב - אתגר ולא פתרון. הגדירו את הבעיה ולא את הדרך לפתרון.",
+            'לדוגמא - "שיפור שיתופי פעולה בין אגפים" ולא "בניית פורטל לשיתוף מידע"'
+          ]}
           className="py-4"
         />
         

@@ -922,20 +922,15 @@ export default function Task() {
           />
           
               <div className="w-full p-2 overflow-hidden">
-                {getTaskButtons() && (
-                  <>
-                    <h3 className="text-xl font-bold mb-4 text-center">קישורים רלוונטיים</h3>
-                    <div className="flex justify-center gap-4 mb-6">
-                      {getTaskButtons()}
-                    </div>
-                  </>
-                )}
-                
                 <h3 className="text-xl font-bold mb-4 text-center">הנחיות למשימה</h3>
             <InstructionCarousel 
               cards={taskInstructions} 
               key={`carousel-${validTaskId}`} 
             />
+          </div>
+          
+              <div className="flex justify-center gap-4 mt-4">
+            {getTaskButtons()}
           </div>
           
               <div className="flex flex-col items-center gap-5 mt-8 w-full max-w-md mx-auto">
