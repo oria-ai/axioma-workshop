@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronDown, ChevronUp, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, CheckCircle2, Lightbulb } from "lucide-react";
 import Header from "@/components/Header";
 import AnimatedButton from "@/components/AnimatedButton";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import InstructionCarousel, { InstructionCard } from "@/components/InstructionCarousel";
 import SiteFooter from "@/components/SiteFooter";
 import useEmblaCarousel from "embla-carousel-react";
@@ -943,6 +944,7 @@ export default function Task() {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [expandedTask, setExpandedTask] = useState<string>("");
   const [emblaApi, setEmblaApi] = useState<ReturnType<typeof useEmblaCarousel>[1]>(undefined);
+  const [showIntro, setShowIntro] = useState(true);
   const [completedTasks, setCompletedTasks] = useState<Set<string>>(() => {
     // Load completed tasks from localStorage
     const saved = localStorage.getItem('completedTasks');
@@ -957,6 +959,12 @@ export default function Task() {
   const { toast } = useToast();
   const currentTask = TASKS[validTaskId];
   const taskInstructions = TASK_INSTRUCTIONS[validTaskId];
+  
+  // Reset intro screen when task changes
+  useEffect(() => {
+    setShowIntro(true);
+    setCurrentCardIndex(0);
+  }, [validTaskId]);
   
   // Expand current task by default
   useEffect(() => {
@@ -1080,14 +1088,55 @@ export default function Task() {
     navigate(`/task/${taskId}`);
   };
 
+  // Get intro content and split it
+  const getIntroContent = () => {
+    const firstCard = RAW_TASK_INSTRUCTIONS[validTaskId][0];
+    if (!firstCard || !firstCard.content) return { part1: '', part2: '' };
+    
+    const content = firstCard.content;
+    
+    // Define split points - last words before the blue card for each task
+    const splitMarkers: Record<string, string> = {
+      "1": "ממסמכים מקצועיים.",
+      "2": "עבודה מעשית.",
+      "3": "התקשורת הכתובה שלכם.",
+      "4": "שגרות ניהול קיימות.",
+      "5": "ושיחות משוב."
+    };
+    
+    const marker = splitMarkers[validTaskId];
+    if (marker) {
+      const splitIndex = content.indexOf(marker);
+      if (splitIndex !== -1) {
+        const endOfMarker = splitIndex + marker.length;
+        return {
+          part1: content.substring(0, endOfMarker).trim(),
+          part2: content.substring(endOfMarker).trim()
+        };
+      }
+    }
+    
+    // Fallback: split roughly in half if marker not found
+    const midPoint = Math.floor(content.length / 2);
+    return {
+      part1: content.substring(0, midPoint).trim(),
+      part2: content.substring(midPoint).trim()
+    };
+  };
+
+  // Get carousel cards (excluding first intro card)
+  const carouselCards = taskInstructions.slice(1);
+
   return (
     <div 
-      className="min-h-screen bg-cover bg-center bg-no-repeat relative" 
-      style={{ backgroundImage: "url('/task.png')" }}
+      className="min-h-screen relative" 
       dir="rtl"
     >
-      {/* Background overlay for better readability */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/40 to-purple-50/40 pointer-events-none" />
+      {/* Background image - full opacity on intro (100%), reduced on carousel (25%) */}
+      <div 
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-300 ${showIntro ? 'opacity-100' : 'opacity-75'}`}
+        style={{ backgroundImage: "url('/task.png')" }}
+      />
       
       <div className="relative z-10">
         {/* Header */}
@@ -1158,9 +1207,10 @@ export default function Task() {
                           variant="ghost"
                           className={`w-full p-2 h-auto text-xs rounded-lg transition-all duration-300 ${
                             isActive 
-                              ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-sm hover:text-white' 
+                              ? 'text-white shadow-sm hover:text-white' 
                               : 'hover:bg-gray-100 hover:text-gray-700'
                           }`}
+                          style={isActive ? { backgroundColor: '#27A9E1' } : {}}
                           onClick={() => handleTaskSelect(id)}
                         >
                           <span>{isActive ? 'בביצוע כעת' : 'כנסו למשימות'}</span>
@@ -1176,7 +1226,8 @@ export default function Task() {
             <div className="pt-2 border-t border-gray-200">
               <Button
                 variant="ghost"
-                className="w-full p-2.5 h-auto rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-md transition-all duration-300"
+                className="w-full p-2.5 h-auto rounded-xl text-white shadow-md transition-all duration-300"
+                style={{ backgroundColor: '#27A9E1' }}
                 onClick={() => navigate('/intro')}
               >
                 <div className="text-center">
@@ -1194,36 +1245,83 @@ export default function Task() {
       
           {/* Main Content */}
           <div className="flex-1 p-6 overflow-x-hidden">
-            {/* Carousel Section */}
-            <div className="px-4 max-w-6xl mx-auto">
-              <InstructionCarousel 
-                cards={taskInstructions}
-                emblaApiRef={setEmblaApi}
-                onSlideChange={setCurrentCardIndex}
-                onDownload={handleDownload}
-                currentTaskFileUrl={currentTask.fileUrl}
-                showNavigation={true}
-                key={`carousel-${validTaskId}`}
-              />
-            </div>
-            
-            {/* Next Task Button */}
-            <div className="flex flex-col items-center gap-4 mt-6 w-full max-w-md mx-auto px-4">
-              {/* Next task button - show on last card for all tasks or specifically card 6 for task 1 */}
-              {(validTaskId !== "1" && currentCardIndex === taskInstructions.length - 1) || 
-               (validTaskId === "1" && currentCardIndex === 5) ? (
-                <AnimatedButton
-                  onClick={handleNextTask}
-                  variant="primary"
-                  size="md"
-                  icon={<ArrowLeft size={20} />}
-                  iconPosition="right"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-                >
-                  {getNextButtonText()}
-                </AnimatedButton>
-              ) : null}
-            </div>
+            {showIntro ? (
+              /* Intro Screen */
+              <div className="px-4 max-w-6xl ml-auto mr-6">
+                {(() => {
+                  const { part1, part2 } = getIntroContent();
+                  return (
+                    <div className="space-y-6 max-w-3xl ml-auto">
+                      {/* Part 1: Plain text */}
+                      <div className="text-right">
+                        <p className="text-2xl text-white font-medium leading-relaxed whitespace-pre-wrap">
+                          {part1}
+                        </p>
+                      </div>
+
+                      {/* Part 2: Blue card with icon */}
+                      <Card className="border-none shadow-lg rounded-3xl" style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}>
+                        <CardContent className="p-8">
+                          <div className="flex items-start gap-4 mb-4">
+                            <div className="bg-white rounded-full p-3 flex-shrink-0">
+                              <Lightbulb className="h-6 w-6" style={{ color: '#5857E1' }} />
+                            </div>
+                            <h3 className="text-2xl font-bold text-white text-right">
+                              מה תעשו במשימות?
+                            </h3>
+                          </div>
+                          <p className="text-white text-right text-xl leading-relaxed whitespace-pre-wrap">
+                            {part2}
+                          </p>
+                        </CardContent>
+                      </Card>
+
+                      {/* Forward Button */}
+                      <div className="flex justify-center mt-8">
+                        <Button
+                          onClick={() => setShowIntro(false)}
+                          className="bg-white text-black hover:bg-gray-100 rounded-xl px-8 py-6 text-xl font-medium shadow-md transition-all hover:scale-105"
+                        >
+                          קדימה, בואו נתקדם
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            ) : (
+              /* Carousel Section */
+              <>
+                <div className="px-4 max-w-6xl mx-auto">
+                  <InstructionCarousel 
+                    cards={carouselCards}
+                    emblaApiRef={setEmblaApi}
+                    onSlideChange={setCurrentCardIndex}
+                    onDownload={handleDownload}
+                    currentTaskFileUrl={currentTask.fileUrl}
+                    showNavigation={true}
+                    key={`carousel-${validTaskId}`}
+                  />
+                </div>
+                
+                {/* Next Task Button */}
+                <div className="flex flex-col items-center gap-4 mt-6 w-full max-w-md mx-auto px-4">
+                  {/* Next task button - show on last card */}
+                  {currentCardIndex === carouselCards.length - 1 ? (
+                    <AnimatedButton
+                      onClick={handleNextTask}
+                      variant="primary"
+                      size="md"
+                      icon={<ArrowLeft size={20} />}
+                      iconPosition="right"
+                      className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+                    >
+                      {getNextButtonText()}
+                    </AnimatedButton>
+                  ) : null}
+                </div>
+              </>
+            )}
           </div>
         </div>
         
