@@ -57,21 +57,23 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
         </div>
 
         {/* Part 2: Blue card with icon */}
-        <Card className="border-none shadow-lg rounded-3xl" style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}>
-          <CardContent className="p-8">
-            <div className="flex items-start gap-4 mb-4">
-              <div className="bg-white rounded-full p-3 flex-shrink-0">
-                <Lightbulb className="h-6 w-6" style={{ color: '#5857E1' }} />
+        <div className="flex justify-start">
+          <Card className="border-none shadow-lg rounded-3xl max-w-2xl" style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}>
+            <CardContent className="p-8">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="bg-white rounded-full p-3 flex-shrink-0">
+                  <Lightbulb className="h-6 w-6" style={{ color: '#5857E1' }} />
+                </div>
+                <h3 className="text-2xl font-bold text-white text-right">
+                  מה תעשו במשימות?
+                </h3>
               </div>
-              <h3 className="text-2xl font-bold text-white text-right">
-                מה תעשו במשימות?
-              </h3>
-            </div>
-            <p className="text-white text-right text-xl leading-relaxed whitespace-pre-wrap">
-              {part2}
-            </p>
-          </CardContent>
-        </Card>
+              <p className="text-white text-right text-xl leading-relaxed whitespace-pre-wrap">
+                {part2}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Forward Button */}
         <div className="flex justify-center mt-8">
