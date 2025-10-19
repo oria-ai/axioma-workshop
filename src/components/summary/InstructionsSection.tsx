@@ -74,9 +74,8 @@ export default function InstructionsSection() {
           </>}
           onClick={() => setVideoOpen(true)}
           icon={
-            <span 
-              className="inline-flex items-center align-middle mx-2 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors" 
-              style={{ transform: "translateY(-1px)" }}
+            <span
+              className="inline-flex items-center align-middle mx-2 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors transform -translate-y-px"
               onClick={(e) => {
                 e.stopPropagation();
                 setVideoOpen(true);
@@ -91,7 +90,7 @@ export default function InstructionsSection() {
           number={5}
           color="bg-purple-500" 
           content={<>
-            <span className="font-bold">ודאו שהפיץ' לשביעות רצונכם</span> והגישו אותו לאליהו הנביא, שיבחר את המנצחים.
+            <span className="font-bold">ודאו שהפיץ' לשביעות רצונכם</span> והגישו אותו לשופט, שיבחר את המנצחים.
           </>}
         />
       </div>

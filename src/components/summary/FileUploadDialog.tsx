@@ -126,12 +126,12 @@ export default function FileUploadDialog({ isOpen, onOpenChange, onSubmit }: Fil
     <>
       <Dialog open={isOpen} onOpenChange={handleDialogChange}>
         <DialogContent className="rtl flex flex-col items-center justify-center text-center p-6">
-          <h2 className="text-2xl font-bold mb-2 text-center">סוכן השיפוט - אליהו הנביא</h2>
+          <h2 className="text-2xl font-bold mb-2 text-center">השופטת</h2>
           
           <div className="w-32 h-32 rounded-full overflow-hidden mb-4 mx-auto">
             <img 
-              src="/moshe.webp" 
-              alt="אליהו הנביא" 
+              src="/5.png" 
+              alt="השופטת" 
               className="w-full h-full object-cover"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
@@ -140,7 +140,8 @@ export default function FileUploadDialog({ isOpen, onOpenChange, onSubmit }: Fil
             />
           </div>
           
-          <p className="text-lg mb-6 text-center">אני רואה מעבר לזמן, שופט את התוצרים בעין חדה ומנבא את עתידם. אני בוחן, יורד לדקויות, ורק מה שיעמוד במבחן האמת יוכל להוביל לארץ המובטחת!
+          <p className="text-lg mb-6 text-center">
+            אני כאן כדי לשפוט את התוצר שלכם, ולבדוק האם הוא אכן פותר את הבעיה, והאם הוא מוצג בצורה ברורה.
           </p>
           
           {isLoading ? (
@@ -156,14 +157,14 @@ export default function FileUploadDialog({ isOpen, onOpenChange, onSubmit }: Fil
           ) : !isSubmitted ? (
             <div className="w-full max-w-sm space-y-4 mb-6 mx-auto">
               <div className="text-center">
-                <Label htmlFor="group-name" className="block mb-2 text-center">שם ר״צ ומספר קבוצה:</Label>
+                <Label htmlFor="group-name" className="block mb-2 text-center">שם המגישים:</Label>
                 <Input
                   id="group-name"
                   type="text"
                   value={groupName}
                   onChange={(e) => setGroupName(e.target.value)}
                   className="w-full text-center"
-                  placeholder="שם מלא של הר״צ ומספר קבוצה..."
+                  placeholder="כתבו את שמכם ..."
                 />
               </div>
               

@@ -21,6 +21,7 @@ interface ChallengeCardProps {
     description: string;
   };
   id: string;
+  isOpenChallenge?: boolean;
 }
 
 export default function ChallengeCard({
@@ -35,6 +36,7 @@ export default function ChallengeCard({
   useCase,
   solutionExample,
   id,
+  isOpenChallenge = false,
 }: ChallengeCardProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
   
@@ -95,6 +97,7 @@ export default function ChallengeCard({
         useCase={useCase}
         solutionExample={solutionExample}
         id={id}
+        isOpenChallenge={isOpenChallenge}
       />
     </>
   );

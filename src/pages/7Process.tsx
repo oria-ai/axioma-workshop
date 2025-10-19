@@ -30,7 +30,7 @@ const ChatbotSpeechBubbleIcon = () => (
 );
 
 const BOT_BACKGROUNDS = {
-  question: "/lovable-uploads/4c6e472d-d058-4cf9-b43e-c429a5014e12.png",
+  question: "/half_light.jpg",
   creativity: "",
   decision: "",
   refinement: ""
@@ -89,11 +89,11 @@ export default function Process() {
     return [
       { id: 1, name: "הסבר", path: "/intro", visited: true },
       { id: 2, name: "האתגר", path: "/challenge", visited: true },
-      { id: 3, name: "חכמה", path: "/process", icon: <img src="/smart.webp" alt="חכם" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 0 || completedSteps.includes(0) },
-      { id: 4, name: "רשע", path: "/process?bot=creativity", icon: <img src="/evil.webp" alt="רשע" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 1 || completedSteps.includes(1) },
-      { id: 5, name: "תם", path: "/process?bot=decision", icon: <img src="/tam.webp" alt="תם" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 2 || completedSteps.includes(2) },
-      { id: 6, name: "שאינה יודעת לשאול", path: "/process?bot=refinement", icon: <img src="/noask.webp" alt="שאינה יודעת לשאול" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 3 || completedSteps.includes(3) },
-      { id: 7, name: "שיפוט", path: "/summary", icon: <img src="/moshe.webp" alt="שאינה יודעת לשאול" className="w-10 h-10 rounded-full object-cover" />, visited: false },    ];
+      { id: 3, name: "ניתוח הבעיה", path: "/process", icon: <img src="/1.png" alt="חכם" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 0 || completedSteps.includes(0) },
+      { id: 4, name: "פריצת גבולות", path: "/process?bot=creativity", icon: <img src="/2.png" alt="פריצת גבולות" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 1 || completedSteps.includes(1) },
+      { id: 5, name: "ניסויים וקסמים", path: "/process?bot=decision", icon: <img src="/3.png" alt="ניסויים וקסמים" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 2 || completedSteps.includes(2) },
+      { id: 6, name: "סיפורים קצרים", path: "/process?bot=refinement", icon: <img src="/4.png" alt="סיפורים קצרים" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 3 || completedSteps.includes(3) },
+      { id: 7, name: "שופטת", path: "/summary", icon: <img src="/5.png" alt="סיפורים קצרים" className="w-10 h-10 rounded-full object-cover" />, visited: false },    ];
   };
   
   const [applicationSteps, setApplicationSteps] = useState<ExtendedStep[]>(getApplicationSteps());
@@ -177,68 +177,65 @@ export default function Process() {
   const steps = [
     {
       id: 0,
-      title: "חכמה - מה הבעיה?",
-      header: "חכמה",
-      description: "אני יודעת לזהות בעיות עוד לפני שידעתם שהם קיימות, אני מתחקרת ויורדת לשורש העניין, שואלת את כל הקושיות ולא עוצרת עד שמגיעה לארץ המובטחת",
+      title: "המומחית לניתוח הבעיה",
+      header: "ניתוח הבעיה",
+      description: "אני מומחית לאפיון וזיהוי בעיות שורש ארגוניות. אני כאן כדי לעזור לכם לזהות ולזקק את האתגר שאתם רוצים לטפל בו ולהגיע לשורש של הבעיה",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/smart.webp" alt="חכם" className="w-full h-full object-cover rounded-full" />
+              <img src="/1.png" alt="חכם" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "question" as const,
-      initialMessage: `שלום, אני אני מומחית לאפיון וזיהוי בעיות שורש ארגוניות . 
-אני כאן כדי לעזור לכם לזהות ולזקק את האתגר שאתם רוצים לטפל בו ולהגיע לשורש של הבעיה 
-כדי שנוכל להגיע להבנה מדויקת, אקדיש מספר דקות לשאול אתכם על **${challenge.ask || "האתגר שלכם"}.** האם זה זמן שמתאים לכם להתחיל?`,
+      initialMessage: `מוכנים לצאת לדרך? אני כאן כדי לעזור לכם לזהות את הבעיה, לפרק אותה לחלקים קטנים ולהגיע לשורש שלה. בואו נתחיל לדבר על האתגר שבחרתם. יחד נפרק אותו לגורמים, נזהה את השורש האמיתי ונכין את הקרקע לפתרון. 
+      
+מוכנים להתחיל?`,
       primaryColor: "#88cbff",
       backgroundImage: BOT_BACKGROUNDS.question
     },
     {
       id: 1,
-      title: "רשע - מה הפתרון?",
-      header: "רשע",
-      description: "אין מכשול שאני לא יכול לעקוף, אין בעיה שאין לה פתרון. אני מסתגל לכל מצב, חושב אחרת, ומוצא דרכים חכמות גם כשנראה שאין דרך.",
+      title: "המומחה לפריצת גבולות",
+      header: "המומחה לפריצת גבולות",
+      description: "אין מכשול שאני לא יכול לעקוף, אין בעיה שאין לה פתרון. אני מסתגל לכל מצב, חושב אחרת, ומוצא דרכים חכמות וישימות גם כשנראה שאין דרך.",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/evil.webp" alt="רשע" className="w-full h-full object-cover rounded-full" />
+              <img src="/2.png" alt="המומחה לפריצת גבולות" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "creativity" as const,
-      initialMessage: `יופי, חכמה העבירה לי אפיון מעמיק של האתגר שלכם. עכשיו, נתחיל בגיבוש פתרונות. באיזה כיוון של יצירתיות בפתרונות תרצו להתחיל? 
-
-✔ פתרונות מוכרים ומוכחים – פתרונות שנמצאים בשימוש רחב בעולם העסקי והבנקאי.
-
-✔ פתרונות יצירתיים וחדשניים – רעיונות פורצי דרך שחורגים מהמקובל.
-
-✔ פתרונות בהשראת תחומים אחרים – שימוש בגישות מתחומים שונים כדי להציע פתרון רענן ובלתי צפוי.
-
-✔ פתרונות טכנולוגיים – שימוש בבינה מלאכותית, אוטומציה ודיגיטציה לפתרון הבעיה. 
-
-✔ פתרונות מבוססי שיתוף פעולה – פתרונות הכוללים עבודה עם צוותים, שותפים חיצוניים או קהילות לקידום חדשנות.
+      initialMessage: `זה הרגע לשבור מוסכמות ולפתוח את הראש. אין מגבלות ואין חוקים – כל רעיון, אפילו הכי פרוע, יכול להוביל לפתרון מבריק. בואו ניתן לדמיון להשתולל!
+      
+מוכנים לשמוע על כמה כיוונים יצירתיים לפתרון?
 `,
       primaryColor: "#88cbff",
       secondaryColor: "#88cbff"
     },
     {
       id: 2,
-      title: "תם - מה הפיילוט?",
-      header: "תם",
+      title: "המומחה לניסויים וקסמים",
+      header: "המומחה לניסויים וקסמים",
       description: "אומנם אני נראה תמים, אבל כשזה מגיע לפיילוט המשנה משתנה. אני בונה גרסה ראשונית לבחינת הפתרונות, בודק, משפר, ומתקדם צעד אחר צעד עד שייצאו מים מן הסלע.",
       additionalInfo: "תוצר סופי - MVP",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/tam.webp" alt="תם" className="w-full h-full object-cover rounded-full" />
+              <img src="/3.png" alt="המומחה לניסויים וקסמים" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "decision" as const,
-      initialMessage: "שמח שהגעתם, רשע העביר לי את הפתרון יחד עם ההיגיון מאחוריו. עכשיו הגיע הזמן לבנות תכנית פעולה שתוכיח את הערך שלו בשטח. אז בואו נפרק את הפתרון לשלבים ברורים ונגדיר איך למדוד הצלחה. מוכן להתחיל?",
+      initialMessage: `עכשיו מגיע החלק הכיפי – הופכים רעיונות למשהו מוחשי. לא צריך משהו מושלם, רק מודל קטן ומהיר שימחיש איך הפתרון שלכם עובד - נהפוך את הרעיון לשרטוט, סיפור מצחיק או כל דבר שיוכל להראות איך הוא עובד. 
+      
+מוכנים?
+`,
       primaryColor: "#FA7B17",
       secondaryColor: "#FFF1E6"
     },
     {
       id: 3,
-      title: "שאינה יודעת לשאול - מה הסיפור?",
-      header: "שאינה יודעת לשאול",
-      description: "אני לא שואלת הרבה, אבל מספרת סיפורים מעולה, אני כאן לבנות סטוריטלינג שיהפוך את הרעיון שלכם למסע שמשאיר חותם.",
+      title: "המומחית לסיפורים קצרים",
+      header: "המומחית לסיפורים קצרים",
+      description: "אני לא שואלת הרבה, אבל מספרת סיפורים מעולה, אני כאן לבנות סטוריטלינג שיהפוך את הרעיון שלכם למסע שמשאיר חותם ורתם כל שותף וממשק בדרך.",
       additionalInfo: "תוצר סופי - סיכום מוכן לעריכת מצגת בGAMMA",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/noask.webp" alt="שאינה יודעת לשאול" className="w-full h-full object-cover rounded-full" />
+              <img src="/4.png" alt="המומחית לסיפורים קצרים" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "refinement" as const,
-      initialMessage: "יופי! קיבלתי את כל המידע מהשיחות הקודמות – האתגר שזיהיתם עם חכמה, הפתרון שבחרתם עם רשע, ותכנית הפעולה שבניתם עם תם. עכשיו הגיע הזמן להפוך את הכל לסיפור משכנע שיותיר חותם. נתחיל?",
+      initialMessage: `הפתרון שלכם מדהים. בואו נבנה יחד נאום מנצח שיספר את הסיפור כולו בכמה שניות. תחשבו שאתם מדברים עם מישהו, ונותנים לו בדיוק את מה שהוא צריך כדי להבין הכל.
+
+שנתחיל?      `,
       primaryColor: "#24B5C9",
       secondaryColor: "#E6F7FA"
     },
@@ -260,7 +257,7 @@ export default function Process() {
           promptFile: "/questionbot.txt",
         },
         creativity: {
-          name: "רשע",
+          name: "פריצת גבולות",
           promptFile: "/creativitybot.txt",
         },
         decision: {
@@ -268,7 +265,7 @@ export default function Process() {
           promptFile: "/decisionbot.txt",
         },
         refinement: {
-          name: "שאינה יודעת לשאול",
+          name: "סיפורים קצרים",
           promptFile: "/refinementbot.txt",
         },
       };
@@ -309,7 +306,7 @@ export default function Process() {
           try {
             const parsedConclusion = JSON.parse(savedCreativityConclusion);
             if (parsedConclusion.content && parsedConclusion.content.trim() !== "") {
-              systemContent += `\n\nPrevious Bot's Conclusion (רשע): ${parsedConclusion.content}`;
+              systemContent += `\n\nPrevious Bot's Conclusion (פריצת גבולות): ${parsedConclusion.content}`;
               // Add guidance line
               systemContent += `\n\nעליך לבנות את הפיילוט על בסיס הפתרון המתואר למעלה`;
             }
@@ -320,7 +317,7 @@ export default function Process() {
       } else if (botType === 'refinement') {
         // Add all previous bots' conclusions
         const botTypes = ['question', 'creativity', 'decision'];
-        const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום רשע - בחירת פתרון', 'סיכום תם - תיאור MVP'];
+        const botLabels = ['סיכום חכם - אפיון הבעיה', 'סיכום פריצת גבולות - בחירת פתרון', 'סיכוםניסויים וקסמים- תיאור MVP'];
         
         for (let i = 0; i < botTypes.length; i++) {
           const conclusionKey = `ideaIncubator_${botTypes[i]}_conclusion`;

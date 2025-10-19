@@ -1,0 +1,104 @@
+// ========================================
+// CONFIGURATION CONSTANTS - Edit these to change settings
+// ========================================
+
+// OpenAI API Configuration
+const OPENAI_API_KEY = "paste";
+const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
+const OPENAI_MODEL = "gpt-4o";
+
+// ========================================
+// CORS Configuration
+// ========================================
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+// ========================================
+// Response Schema Configuration
+// ========================================
+const RESPONSE_SCHEMA = {
+  "type": "json_schema",
+  "json_schema": {
+    "name": "message_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The text content of the message."
+        },
+        "is_conclusion": {
+          "type": "boolean",
+          "description": "Indicates if this message is the final conclusion."
+        }
+      },
+      "required": [
+        "content",
+        "is_conclusion"
+      ],
+      "additionalProperties": false
+    }
+  }
+};
+
+export default {
+  async fetch(request, env) {
+    try {
+      // Handle CORS preflight request
+      if (request.method === "OPTIONS") {
+        return new Response(null, {
+          headers: CORS_HEADERS
+        });
+      }
+
+      // Parse request body
+      const { messages } = await request.json();
+
+      // Call OpenAI API
+      const openaiResponse = await fetch(OPENAI_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${OPENAI_API_KEY}`,
+        },
+        body: JSON.stringify({
+          model: OPENAI_MODEL,
+          messages: messages,
+          response_format: RESPONSE_SCHEMA
+        }),
+      });
+
+      const responseData = await openaiResponse.json();
+      
+      // Log for debugging
+      console.log({ messages });
+      console.log({ responseData });
+
+      // Return cleaned response
+      return new Response(
+        responseData.choices[0].message.content.replaceAll('\n', '').replaceAll('\r', ''),
+        {
+          headers: {
+            "Content-Type": "application/json",
+            ...CORS_HEADERS
+          },
+        }
+      );
+
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ error: `Unexpected error: ${err.message}` }),
+        {
+          status: 500,
+          headers: {
+            "Content-Type": "application/json",
+            ...CORS_HEADERS
+          },
+        }
+      );
+    }
+  },
+};

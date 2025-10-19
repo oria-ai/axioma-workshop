@@ -22,10 +22,10 @@ export default function SiteFooter({ className }: SiteFooterProps) {
     { label: "המסע - פתיחה", path: "/intro" },
     { label: "המסע - שלבים", path: "/workshop" },
     { label: "אתגרים", path: "/challenge" },
-    { label: "חכמה", path: "/process" },
-    { label: "רשע", path: "/process?bot=creativity" },
-    { label: "תם", path: "/process?bot=decision" },
-    { label: "שאינה יודעת לשאול", path: "/process?bot=refinement" },
+    { label: "ניתוח הבעיה", path: "/process" },
+    { label: "פריצת גבולות", path: "/process?bot=creativity" },
+    { label: "ניסויים וקסמים", path: "/process?bot=decision" },
+    { label: "סיפורים קצרים", path: "/process?bot=refinement" },
     { label: "סיכום", path: "/summary" }
   ];
 

@@ -16,11 +16,11 @@ interface BotCardProps {
 
 // Bot image placeholders mapped by ID
 const botIcons: Record<number, string> = {
-  1: "/smart.webp",    // חכמה
-  2: "/evil.webp",     // רשע
-  3: "/tam.webp",      // תם
-  4: "/noask.webp",    // שאינה יודעת לשאול
-  5: "/moshe.webp"     // אליהו הנביא
+  1: "/1.png",    // ניתוח הבעיה
+  2: "/2.png",     // פריצת גבולות
+  3: "/3.png",      // תם
+  4: "/4.png",    // סיפורים קצרים
+  5: "/5.png"     // אליהו הנביא
 };
 
 export default function BotCard({
@@ -49,7 +49,7 @@ export default function BotCard({
           damping: 15
         }}
         className={cn(
-          "glass-card p-4 flex flex-col items-center justify-center rounded-xl border border-muted/30 bg-white/50 backdrop-blur-sm w-[220px] h-[290px] relative shadow-md hover:shadow-lg",
+          "glass-card p-4 flex flex-col items-center justify-start rounded-xl border border-muted/30 bg-white/50 backdrop-blur-sm w-[240px] h-[380px] relative shadow-md hover:shadow-lg",
           isActive && "ring-2 ring-primary",
           onClick && "cursor-pointer",
           className
@@ -67,7 +67,7 @@ export default function BotCard({
         <h3 className="text-xl text-center font-bold mb-4">{name}</h3>
         
         {/* Bot image */}
-        <div className="w-20 h-20 rounded-lg overflow-hidden mb-4">
+        <div className="w-24 h-24 rounded-lg overflow-hidden mb-6">
           <img 
             src={botId ? botIcons[botId] : "/placeholder.svg"} 
             alt={typeof name === 'string' ? `${name} icon` : "Bot icon"}
@@ -75,9 +75,11 @@ export default function BotCard({
           />
         </div>
         
-        {/* Subtitle */}
+        {/* Subtitle - centered in remaining space */}
         {subtitle && (
-          <p className="text-xs leading-relaxed text-center font-bold text-muted-foreground">{subtitle}</p>
+          <div className="flex-1 flex items-center justify-center">
+            <p className="text-xs leading-relaxed text-center font-bold text-muted-foreground">{subtitle}</p>
+          </div>
         )}
       </motion.div>
     </div>

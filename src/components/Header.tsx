@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   title: string;
-  subtitle?: string;
+  subtitle?: string | string[];
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl' | number;
 }
@@ -49,14 +49,22 @@ export default function Header({ title, subtitle, className, size = 'lg' }: Head
         {title}
       </motion.h1>
       {subtitle && (
-        <motion.p
+        <motion.div
           initial={{ opacity: 0 }}
           animate={isLoaded ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
           className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto"
         >
-          {subtitle}
-        </motion.p>
+          {Array.isArray(subtitle) ? (
+            subtitle.map((line, index) => (
+              <p key={index} className="mb-1 last:mb-0">
+                {line}
+              </p>
+            ))
+          ) : (
+            <p>{subtitle}</p>
+          )}
+        </motion.div>
       )}
     </header>
   );

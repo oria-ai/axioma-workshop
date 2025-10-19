@@ -45,19 +45,16 @@ export default function Welcome() {
           <div className="text-xl font-medium text-foreground mb-12 max-w-3xl mx-auto space-y-4">
             <p>ברוכות וברוכים הבאים!</p>
             <p>עוד רגע נצלול לתחרות שבה יצירתיות ומהירות הן הדרך לפסגה</p>
-            <p>אנחנו רגע לפני חג החירות – וכמו שיציאת מצרים היתה מסע, גם פה נצא למסע של מחשבה, פתרון אתגרים ופריצת גבולות</p>
-            <p>כדי לנווט בדרך, נקבל עזרה מדמויות מוכרות מההגדה, שקיבלו שדרוג דיגיטלי</p>
-            <p>וכמובן לזכייה בפרס יקר ערך!!  🏆</p>
+            <p>בעוד רגע נצלול לפעילות אינטראקטיבית וסוחפת, שתכניס אתכן ואתכם לעולם המרתק של <b>הבינה המלאכותית (AI).</b></p>
+            <p>העולם הזה משתנה במהירות – וזו ההזדמנות שלכם להתנסות, לחשוב אחרת, ולהבין איך אפשר לרתום את הכלים החדשים לטובת העבודה, הניהול והיצירתיות.</p>
+            <p>מצפה לנו מסע של אתגרים, למידה חווייתית ותחרות ידידותית – ואולי גם הפתעה שווה במיוחד למי שיגיעו לפסגה  🏆</p>
           </div>
           
           <div className="flex justify-center">
             <AnimatedButton
               size="lg"
               onClick={() => navigate("/mission-overview")}
-              style={{ 
-                background: "linear-gradient(45deg, #4285F4, #9266CC)",
-                border: "none"
-              }}
+              className="bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
               icon={<ArrowLeft size={24} />}
               iconPosition="right"
             >

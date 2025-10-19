@@ -1,0 +1,184 @@
+// ========================================
+// CONFIGURATION CONSTANTS - Edit these to change settings
+// ========================================
+
+// Gemini API Configuration
+const GEMINI_API_KEY = "paste";
+const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+const GEMINI_MODEL = "gemini-2.0-flash";
+
+// Generation Configuration
+const GENERATION_CONFIG = {
+  temperature: 1,
+  topK: 40,
+  topP: 0.95,
+  maxOutputTokens: 8192,
+  responseMimeType: "application/json",
+  responseSchema: {
+    type: "object",
+    properties: {
+      content: {
+        type: "string"
+      },
+      is_conclusion: {
+        type: "boolean"
+      }
+    },
+    required: ["content", "is_conclusion"]
+  }
+};
+
+// Retry Configuration
+const MAX_RETRY_ATTEMPTS = 1;
+
+// ========================================
+// CORS Configuration
+// ========================================
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+// ========================================
+// JSON Format Instructions
+// ========================================
+const JSON_FORMAT_INSTRUCTIONS = `עבודה עם מבנה JSON מוגדר מראש
+✅ התשובות שלך מוגדרות מראש בסכמה הבאה:
+json
+{
+      "content": "תוכן התשובה כפי שנוסח על ידך",
+      "is_conclusion": false
+}
+✅ כללים לניהול is_conclusion
+הגדר is_conclusion=true בדיוק פעם אחת בכל מחזור סיכום.
+לא ניתן לסיים שיחה בלי סיכום מסודר.
+אם המשתמש בוחר לעצור באמצע – תספק סיכום על סמך הנתונים שנאספו עד כה.
+אם המשתמש ממשיך לחדד את האתגר – תוכל להפיק סיכום נוסף (is_conclusion=true) לאחר שהדיוק הושלם.
+בתשובות ביניים, הבהרות או המלצות – is_conclusion תמיד יהיה false.
+שמור על הפרדה ברורה בין content לבין is_conclusion – אין לשלב is_conclusion בתוך תוכן ההודעה.
+כל הודעה חייבת להסתיים בשאלה או הנעה לפעולה כדי למנוע תקיעה של השיחה, עליך תמיד לחתור אקטיבית להגיע לסיכום`;
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: CORS_HEADERS });
+    }
+
+    try {
+      const { messages } = await request.json();
+
+      // Extract the system message and the rest of the messages
+      const geminiSystemMessage = messages.find((msg) => msg.role === "system").content;
+      const geminiMessages = messages
+        .filter((msg) => msg.role !== "system" && msg && msg.content)
+        .map((msg) => {
+          if (msg.role === "assistant") {
+            msg.role = "model";
+          }
+          return {
+            role: msg.role,
+            parts: [{ text: msg.content }],
+          };
+        });
+
+      console.log('------------------------------------');
+      console.log('geminiSystemMessage');
+      console.log(geminiSystemMessage);
+      console.log('------------------------------------');
+
+      // Retry logic
+      let validResponse = null;
+
+      for (let attempt = 0; attempt < MAX_RETRY_ATTEMPTS; attempt++) {
+        const responseData = await generateGeminiResponse(geminiSystemMessage, geminiMessages);
+
+        console.log('------------------------------------');
+        console.log('responseData');
+        console.log(responseData);
+        console.log('------------------------------------');
+
+        const rawText = responseData.candidates[0].content.parts[0].text
+          .trim()
+          .replaceAll("```json", "")
+          .replaceAll("```", "");
+
+        try {
+          console.log('------------------------------------');
+          console.log('rawText');
+          console.log(rawText);
+          console.log('------------------------------------');
+
+          const parsed = JSON.parse(rawText);
+
+          if (parsed.content && typeof parsed.is_conclusion !== "undefined") {
+            validResponse = parsed;
+            break;
+          }
+        } catch (parseError) {
+          console.warn(`Attempt ${attempt + 1} failed to parse JSON.`);
+        }
+      }
+
+      if (!validResponse) {
+        throw new Error("Failed to get valid JSON after retries");
+      }
+
+      return new Response(JSON.stringify(validResponse), {
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS },
+      });
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ error: `Unexpected error: ${err.message}` }),
+        {
+          status: 500,
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS }
+        }
+      );
+    }
+  },
+};
+
+/**
+ * Makes a call to the Gemini API with the provided system message and messages.
+ */
+async function generateGeminiResponse(geminiSystemMessage, geminiMessages) {
+  const url = `${GEMINI_API_URL}?key=${GEMINI_API_KEY}`;
+  
+  const payload = {
+    contents: [geminiMessages],
+    systemInstruction: {
+      role: "user",
+      parts: [
+        {
+          text:
+            geminiSystemMessage +
+            `
+                ALWAYS ALWAYS ALWAYS ANSWER ONLY(!) IN JSON WITH THE FOLLOWING FORMAT:
+                
+                {
+                "content": "the text of the reply IN HEBREW",
+                "is_conclusion": BOOLEAN // only true if this is the final conclusion
+                }
+                DO NOT ADD ANYTHING BEFORE OR AFTER THE JSON
+              
+                This is how to format the json:
+
+                ${JSON_FORMAT_INSTRUCTIONS}
+                DONT WRITE ANYTHING BEFORE AND AFTER THE JSON EVER.
+                Returning ONLY a well formatted json is critical.
+                `,
+        },
+      ],
+    },
+    generationConfig: GENERATION_CONFIG
+  };
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  
+  return response.json();
+}

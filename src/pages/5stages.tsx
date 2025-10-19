@@ -32,18 +32,18 @@ const StaticBotCard = ({
 }) => {
   // Bot image placeholders mapped by ID
   const botIcons: Record<number, string> = {
-    1: "/smart.webp",    // חכמה
-    2: "/evil.webp",     // רשע
-    3: "/tam.webp",      // תם
-    4: "/noask.webp",    // שאינה יודעת לשאול
-    5: "/moshe.webp"     // אליהו הנביא
+    1: "/1.png",    // ניתוח הבעיה
+    2: "/2.png",     // פריצת גבולות
+    3: "/3.png",      // תם
+    4: "/4.png",    // סיפורים קצרים
+    5: "/5.png"     // אליהו הנביא
   };
 
   return (
     <div className="relative flex items-center">
       <div
         className={cn(
-          "glass-card p-4 flex flex-col items-center justify-center rounded-xl border border-muted/30 bg-white/50 backdrop-blur-sm w-[220px] h-[290px] relative shadow-md",
+          "glass-card p-4 flex flex-col items-center justify-start rounded-xl border border-muted/30 bg-white/50 backdrop-blur-sm w-[240px] h-[380px] relative shadow-md",
           isActive && "ring-2 ring-primary",
           onClick && "cursor-pointer",
           className
@@ -61,7 +61,7 @@ const StaticBotCard = ({
         <h3 className="text-xl text-center font-bold mb-4">{name}</h3>
         
         {/* Bot image */}
-        <div className="w-20 h-20 rounded-lg overflow-hidden mb-4">
+        <div className="w-24 h-24 rounded-lg overflow-hidden mb-6">
           <img 
             src={botId ? botIcons[botId] : "/placeholder.svg"} 
             alt={typeof name === 'string' ? `${name} icon` : "Bot icon"}
@@ -69,85 +69,85 @@ const StaticBotCard = ({
           />
         </div>
         
-        {/* Subtitle */}
+        {/* Subtitle - centered in remaining space */}
         {subtitle && (
-          <p className="text-xs leading-relaxed text-center font-bold text-muted-foreground">{subtitle}</p>
+          <div className="flex-1 flex items-center justify-center">
+            <p className="text-xs leading-relaxed text-center font-bold text-muted-foreground">{subtitle}</p>
+          </div>
         )}
       </div>
     </div>
   );
 };
 
-// Add SealQuestionIcon component
-const SealQuestionIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-    <path d="m23.158,9.879h0l-2.158-2.158v-1.721c0-1.654-1.346-3-3-3h-1.721l-2.157-2.157c-1.134-1.133-3.11-1.133-4.243,0l-2.158,2.157h-1.721c-1.654,0-3,1.346-3,3v1.721l-2.158,2.158c-1.168,1.17-1.168,3.072,0,4.242l2.158,2.158v1.721c0,1.654,1.346,3,3,3h1.721l2.157,2.157c.567.566,1.32.879,2.122.879s1.555-.312,2.121-.879l2.158-2.157h1.721c1.654,0,3-1.346,3-3v-1.721l2.158-2.158c1.168-1.17,1.168-3.072,0-4.242Zm-1.415,2.828l-2.451,2.451c-.188.188-.293.441-.293.707v2.135c0,.552-.449,1-1,1h-2.135c-.265,0-.52.105-.707.293l-2.451,2.45c-.377.379-1.036.379-1.414,0l-2.451-2.45c-.188-.188-.442-.293-.707-.293h-2.135c-.551,0-1-.448-1-1v-2.135c0-.266-.105-.52-.293-.707l-2.45-2.451c-.39-.39-.39-1.024,0-1.414l2.451-2.451c.188-.188.293-.441.293-.707v-2.135c0-.552.449-1,1-1h2.135c.265,0,.52-.105.707-.293l2.451-2.45c.377-.379,1.036-.379,1.414,0l2.451,2.45c.188.188.442.293.707.293h2.135c.551,0,1,.448,1,1v2.135c0,.266.105.52.293.707l2.45,2.451c.39.39.39,1.024,0,1.414Zm-6.791-3.242c.223,1.272-.382,2.543-1.506,3.164-.188.103-.447.563-.447.876v.495c0,.553-.448,1-1,1s-1-.447-1-1v-.495c0-1.033.637-2.163,1.481-2.628.29-.159.595-.535.502-1.066-.069-.392-.402-.725-.793-.793-.306-.057-.602.021-.832.216-.228.19-.358.47-.358.767,0,.553-.448,1-1,1s-1-.447-1-1c0-.889.391-1.727,1.072-2.299.68-.572,1.578-.814,2.463-.653,1.209.211,2.204,1.205,2.417,2.417Zm-1.453,8.035c0,.828-.672,1.5-1.5,1.5s-1.5-.672-1.5-1.5.672-1.5,1.5-1.5,1.5.672,1.5,1.5Z"/>
-  </svg>
+// Add SealExclamationIcon component
+const SealExclamationIcon = () => (
+  <span className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold leading-none">!</span>
 );
 
 const challenges = [
   {
     title: "FAST FORWARD",
-    description: "איך ניתן לשדרג את השירותים שאנחנו מספקים למשרדים הממשלתיים באמצעות טכנולוגיות מתקדמות כדי לעמוד בקצב השינוי המהיר?",
-    detailedDescription: "העולם הדיגיטלי מתקדם בקצב חסר תקדים, עם טכנולוגיות חדשות שמעצבות מחדש את האופן שבו ארגונים עובדים. כמערך הדיגיטל הלאומי, אנחנו כבר מספקים למשרדים הממשלתיים שירותים דיגיטליים מתקדמים, אבל איך נוכל לנצל כלים חדשניים כדי להפוך את השירות שלנו למהיר, חכם ויעיל עוד יותר? האתגר הוא לא רק לשפר את מה שכבר קיים, אלא לחשוב מחדש על הדרך שבה אנחנו מפתחים, מציעים ומטמיעים שירותים, כך שהם יהיו מותאמים למציאות המשתנה, יאפשרו עבודה חלקה יותר, יפחיתו חסמים, וישפרו את הפרודוקטיביות והשירות למשרדים עצמם.",
+    description: "איך ניתן לשדרג את השירותים שאנחנו מספקים לתושבים באמצעות טכנולוגיות מתקדמות כדי לעמוד בקצב השינוי המהיר?",
+    detailedDescription: "העולם הדיגיטלי מתקדם בקצב חסר תקדים, עם טכנולוגיות חדשות שמעצבות מחדש את האופן שבו ארגונים עובדים. כנותני שירות לתושבים אנחנו כבר מספקים שירותים דיגיטליים מתקדמים, אבל איך נוכל לנצל כלים חדשניים כדי להפוך את השירות שלנו למהיר, חכם ויעיל עוד יותר? האתגר הוא לא רק לשפר את מה שכבר קיים, אלא לחשוב מחדש על הדרך שבה אנחנו מפתחים, מציעים ומטמיעים שירותים, כך שהם יהיו מותאמים למציאות המשתנה, יאפשרו עבודה חלקה יותר, יפחיתו חסמים, וישפרו את הפרודוקטיביות והשירות לתושב עצמו.",
     icon: <Zap size={24} />,
     color: "purple"
   },
   {
-    title: "develop the Delivery",
-    description: "איך ניתן לשפר את תהליכי הפיתוח בעזרת טכנולוגיות מתקדמות, ולהפוך אותם לחכמים ומהירים יותר ולזרז את  ה delivery   ומבלי לפגוע באיכות",
-    detailedDescription: "בעולם שבו קצב הפיתוח והחדשנות רק הולך וגובר, השיטות המסורתיות לפיתוח ושחרור מוצרים דיגיטליים כבר לא מספיקות. כמערך הדיגיטל הלאומי, אנחנו מחויבים לספק למשרדים הממשלתיים כלים שמאפשרים להם לפתח, לשדרג ולשחרר שירותים דיגיטליים במהירות ובאיכות גבוהה. האתגר הוא לא רק להאיץ את תהליכי ה-Delivery, אלא גם לייעל אותם באמצעות חדשנות, אוטומציה, שיטות עבודה מתקדמות וכלים מודרניים שיבטיחו עמידה בדרישות, שיפור ביצועים וחוויית משתמש טובה יותר.",
+    title: "פרודוקטיביות 2.0",
+    description: "איך ניתן לרתום כלים דיגיטליים וחדשנות כדי להפחית עומס אדמיניסטרטיבי ולשפר את זרימת העבודה בתוך הארגונים הציבוריים?",
+    detailedDescription: "עבודת המשרדים הציבוריים רצופה במשימות אדמיניסטרטיביות מורכבות, שדורשות זמן ומשאבים רבים. העולם העסקי מתקדם לעבר אוטומציה, עבודה על ניתוח הבעיה וכלים מבוססי דאטה, וזה בדיוק הזמן לוודא שגם השירותים שאנחנו מספקים יהיו בחזית החדשנות. האתגר הוא לשלב טכנולוגיות מתקדמות, להפחית תהליכים ידניים ולייעל את העבודה, כך שהעובדים יוכלו להתמקד במשימות החשובות באמת – במקום להתעסק בניירת, אישורים ומעקב ידני.",
+    icon: <ChevronsUp size={24} />,
+    color: "teal"
+  },
+  {
+    title: "Develop the Delivery",
+    description: "איך ניתן לשפר את תהליכי הפיתוח בעזרת טכנולוגיות מתקדמות, ולהפוך אותם לחכמים ומהירים יותר ולזרז את ה Delivery ומבלי לפגוע באיכות",
+    detailedDescription: "בעולם שבו קצב הפיתוח והחדשנות רק הולך וגובר, השיטות המסורתיות לפיתוח ושחרור מוצרים דיגיטליים כבר לא מספיקות. כמובילים בארגון, אנחנו מחויבים לספק למחלקות הפיתוח והטכנולוגיות כלים שמאפשרים להם לפתח, לשדרג ולשחרר שירותים דיגיטליים במהירות ובאיכות גבוהה. האתגר הוא לא רק להאיץ את תהליכי ה-Delivery, אלא גם לייעל אותם באמצעות חדשנות, אוטומציה, שיטות עבודה מתקדמות וכלים מודרניים שיבטיחו עמידה בדרישות, שיפור ביצועים וחוויית משתמש טובה יותר.",
     icon: <Rocket size={24} />,
     color: "orange"
   },
   {
-    title: "ענן בלי סערות",
-    description: "איך ניתן לנצל חדשנות למעבר לענן בצורה אופטימלית, תוך צמצום סיכונים ושמירה על יציבות השירותים הממשלתיים?",
-    detailedDescription: "המעבר לענן הוא אחד המהלכים המשמעותיים ביותר במגזר הציבורי, עם פוטנציאל אדיר לייעול תהליכים, שיפור ביצועים וחיסכון בעלויות. אך לצד היתרונות, מדובר במהלך מורכב שדורש תכנון קפדני, אינטגרציה חלקה והתאמות טכנולוגיות כדי להבטיח מעבר ללא כשלים או אובדן מידע. האתגר הוא לפתח ולספק פתונות שמאפשרים למשרדים הממשלתיים לבצע מיגרצי לענן בצורה חכמה, מבוקרת ומאובטחת, תוך שמירה על המשכיות תפקודית ומינימום הפרעה למשתמשים.",
-    icon: <Server size={24} />,
+    title: "אתגר פתוח",
+    description: "חשבו על אתגר משמעותי בעל אימפקט גדול על העשייה הציבורית שלכם. נושא רוחבי שאתם רוצים לשפר בארגון.",
+    detailedDescription: "1. השפעה מערכתית, לא נקודתית - בחרו נושא שיש לו השפעה רחבה על הארגון או על תחום העשייה הציבורית שלכם, ולא רק על יחידה אחת או פרויקט מצומצם.\n2. אימפקט ציבורי ממשי - שאלו את עצמכם – אם נצליח לפתור את האתגר הזה, מי ירוויח? האם הציבור, השטח או עובדים אחרים ירגישו שינוי אמיתי?\n3. אתגר שנמצא בידיים שלכם - התמקדו באתגר שאתם כמנכ״לים יכולים להשפיע עליו – באמצעות החלטות, תעדוף, מדיניות או תהליכים ארגוניים.\n4. נושא רוחבי ומתמשך - אתגר שחוצה יחידות, תחומים או רמות ניהול, ומצריך שיתוף פעולה בין גורמים שונים בארגון או בממשלה.\n5. בעיה ולא פתרון - הגדירו את הבעיה ולא את הדרך לפתרון. לדוגמה: \"שיפור שיתופי פעולה בין אגפים\" ולא \"בניית פורטל לשיתוף מידע\".\n6. פוטנציאל לשינוי אמיתי - בחרו נושא שאם תעשו בו התקדמות – תהיה לכך השפעה ניכרת על הביצועים, על השירות או על תרבות הארגון.",
+    icon: <Lightbulb size={24} />,
     color: "blue"
-  },
-  {
-    title: "פרודוקטיביות 2.0",
-    description: "איך ניתן לרתום כלים דיגיטליים וחדשנות כדי להפחית עומס אדמיניסטרטיבי ולשפר את זרימת העבודה בארגונים ממשלתיים?",
-    detailedDescription: "עבודת המשרדים הממשלתיים רצופה במשימות אדמיניסטרטיות מורכבות, שדורשות זמן ומשאבים רבים. העולם העסקי מתקדם לעבר אוטומציה, עבודה חכמה וכלים מבוססי דאטה, וזה בדיוק הזמן לוודא שגם השירותים שאנחנו מספקים יהיו בחזית החדשנות. האתגר הוא לשלב טכנולוגיות מתקדמות, להפחית תהליכים ידניים ולייעל את העבודה, כך שהעובדים יוכלו להתמקד במשימות החשובות באמת – במקום להתעסק בניירת, אישורים ומעקב ידני.",
-    icon: <ChevronsUp size={24} />,
-    color: "teal"
   }
 ];
 
 const botCards = [
   { 
     id: 1, 
-    name: <>חכמה<br />מה הבעיה?</>, 
+    name: <>המומחה<br />לניתוח הבעיה</>, 
     icon: <div className="w-[60px] h-[60px] flex items-center justify-center"><MessagesSquare size={24} /></div>,
     subtitle: "אני מומחית לאפיון וזיהוי בעיות שורש ארגוניות. אני כאן כדי לעזור לכם לזהות ולזקק את האתגר שאתם רוצים לטפל בו ולהגיע לשורש של הבעיה"
   },
   { 
     id: 2, 
-    name: <>רשע<br />מה הפתרון?</>, 
+    name: <>המומחה<br />לפריצת גבולות</>, 
     icon: <div className="w-[60px] h-[60px] flex items-center justify-center"><Lightbulb size={24} /></div>,
-    subtitle: "אין מכשול שאני לא יכול לעקוף, אין בעיה שאין לה פתרון. אני מסתגל לכל מצב, חושב אחרת, ומוצא דרכים חכמות גם כשנראה שאין דרך."
+    subtitle: "אין מכשול שאני לא יכול לעקוף, אין בעיה שאין לה פתרון. אני מסתגל לכל מצב, חושב אחרת, ומוצא דרכים חכמות וישימות גם כשנראה שאין דרך."
   },
   { 
     id: 3, 
-    name: <>תם<br />מה הפיילוט?</>, 
+    name: <>המומחה<br />לניסויים וקסמים</>, 
     icon: <div className="w-[60px] h-[60px] flex items-center justify-center"><ClipboardList size={24} /></div>,
     subtitle: "אומנם אני נראה תמים, אבל כשזה מגיע לפיילוט המשנה משתנה. אני בונה גרסה ראשונית לבחינת הפתרונות, בודק, משפר, ומתקדם צעד אחר צעד עד שייצאו מים מן הסלע."
   },
   { 
     id: 4, 
-    name: <>שאינה יודעת<br />לשאול - מה הסיפור?</>, 
+    name: <>המומחה<br />לסיפורים קצרים</>, 
     icon: <div className="w-[60px] h-[60px] flex items-center justify-center"><FileCheck size={24} /></div>,
-    subtitle: "אני לא שואלת הרבה, אבל מספרת סיפורים מעולה, אני כאן לבנות סטוריטלינג שיהפוך את הרעיון שלכם למסע שמשאיר חותם."
+    subtitle: "אני לא שואלת הרבה, אבל מספרת סיפורים מעולה, אני כאן לבנות סטוריטלינג שיהפוך את הרעיון שלכם למסע שמשאיר חותם ורתם כל שותף וממשק בדרך."
   }
 ];
 
 const mosheBot = { 
   id: 5, 
-  name: "אליהו הנביא", 
-  icon: <div className="w-[60px] h-[60px] bg-gray-300 flex items-center justify-center text-xs text-gray-600">moshe.webp</div>,
-  subtitle: "אני רואה מעבר לזמן, שופט את התוצרים בעין חדה ומנבא את עתידם. אני בוחן, יורד לדקויות, ורק מה שיעמוד במבחן האמת יוכל להוביל לארץ המובטחת."
+  name: "השופטת", 
+  icon: <div className="w-[60px] h-[60px] bg-gray-300 flex items-center justify-center text-xs text-gray-600">5.png</div>,
+  subtitle: "אני כאן כדי לשפוט את התוצר שלכם, ולבדוק האם הוא אכן פותר את הבעיה, והאם הוא מוצג בצורה ברורה."
 };
 
 export default function OldWorkshop() {
@@ -157,6 +157,15 @@ export default function OldWorkshop() {
   const [showGammaDialog, setShowGammaDialog] = useState(false);
   const [lastClickedBotId, setLastClickedBotId] = useState<number | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  
+  // Bot image placeholders mapped by ID
+  const botIcons: Record<number, string> = {
+    1: "/1.png",    // ניתוח הבעיה
+    2: "/2.png",     // פריצת גבולות
+    3: "/3.png",      // תם
+    4: "/4.png",    // סיפורים קצרים
+    5: "/5.png"     // אליהו הנביא
+  };
   
   const handleContinue = () => {
     localStorage.setItem("tipsIconVisible", "true");
@@ -187,7 +196,7 @@ export default function OldWorkshop() {
         <div className="flex-shrink-0">
           <img 
             src="/maarach.png" 
-            alt="המערך הדיגיטל הלאומי" 
+            alt="מערך הדיגיטל הלאומי" 
             className="h-20 w-auto"
           />
         </div>
@@ -205,7 +214,7 @@ export default function OldWorkshop() {
         {/* Header */}
         <div className="mb-8 text-center pt-5">
         <h1 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-incubator-blue via-incubator-purple to-incubator-pink inline-block text-transparent bg-clip-text">
-            הסבר על שלבי המסע
+            שלבי המסע
           </h1>
         </div>
         
@@ -249,9 +258,9 @@ export default function OldWorkshop() {
             ))}
             
             {/* Arrow from challenges to number 2 */}
-            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2" style={{ top: '0', height: "calc(100% + 10px)", zIndex: 0 }}>
+            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2 top-0 h-[calc(100%+10px)] z-0">
               <div className="h-full w-2 bg-incubator-blue/70 blur-[1px]"></div>
-              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px]" style={{ transform: "translateY(20px)" }}></div>
+              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px] transform translate-y-5"></div>
             </div>
           </div>
         </div>
@@ -269,12 +278,11 @@ export default function OldWorkshop() {
             <h3 className="text-2xl font-bold">
               תפגשו נבחרת של סוכני AI  שתעזור לכם  
               <span className={clickableGradientClass} onClick={() => setShowDesignThinkingDialog(true)}> בתהליך של Design Thinking</span> 
-              <span 
-                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors" 
-                style={{ transform: "translateY(-1px)" }}
+              <span
+                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors transform -translate-y-px"
                 onClick={() => setShowDesignThinkingDialog(true)}
               >
-                <SealQuestionIcon />
+                <SealExclamationIcon />
               </span>
             </h3>
           </div>
@@ -294,9 +302,9 @@ export default function OldWorkshop() {
             ))}
             
             {/* Arrow from bots to number 3 */}
-            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2" style={{ top: '0', height: "calc(100% + 10px)", zIndex: 0 }}>
+            <div className="hidden lg:flex flex-col items-center absolute left-1/2 -translate-x-1/2 top-0 h-[calc(100%+10px)] z-0">
               <div className="h-full w-2 bg-incubator-blue/70 blur-[1px]"></div>
-              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px]" style={{ transform: "translateY(20px)" }}></div>
+              <div className="absolute bottom-0 w-0 h-0 border-solid border-l-[12px] border-r-[12px] border-t-[20px] border-b-0 border-l-transparent border-r-transparent border-t-incubator-blue/70 blur-[1px] transform translate-y-5"></div>
             </div>
           </div>
         </div>
@@ -314,26 +322,44 @@ export default function OldWorkshop() {
           <h3 className="text-2xl font-bold">
                   כשתסיימו, תהפכו את הפתרון למצגת 
               <span className={clickableGradientClass} onClick={() => setShowGammaDialog(true)}> בעזרת GAMMA</span> 
-              <span 
-                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors" 
-                style={{ transform: "translateY(-1px)" }}
+              <span
+                className="inline-flex items-center align-middle mx-1 bg-primary/10 rounded-full p-1 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-colors transform -translate-y-px"
                 onClick={() => setShowGammaDialog(true)}
               >
-                <SealQuestionIcon />
+                <SealExclamationIcon />
               </span>
-              <br></br> אותה תשלחו לאליהו הנביא - השופט שיכריז על המנצחים
+              <br></br> אותה תשלחו להשופטת - השופט שיכריז על המנצחים
             </h3>
           </div>
           
-          <div className="flex justify-center mb-12">
-            <StaticBotCard
-              key={mosheBot.id}
-              name={mosheBot.name}
-              icon={mosheBot.icon}
-              subtitle={mosheBot.subtitle}
-              botId={mosheBot.id}
-            />
-          </div>
+           <div className="flex justify-center mb-12">
+             <div className="relative flex items-center">
+               <div
+                 className={cn(
+                   "glass-card p-4 flex flex-col items-center justify-start rounded-xl border border-muted/30 bg-white/50 backdrop-blur-sm w-[240px] h-[280px] relative shadow-md"
+                 )}
+               >
+                 {/* Bot name appears first (above image) */}
+                 <h3 className="text-xl text-center font-bold mb-4">{mosheBot.name}</h3>
+                 
+                 {/* Bot image */}
+                 <div className="w-24 h-24 rounded-lg overflow-hidden mb-6">
+                   <img 
+                     src={mosheBot.id ? botIcons[mosheBot.id] : "/placeholder.svg"} 
+                     alt={typeof mosheBot.name === 'string' ? `${mosheBot.name} icon` : "Bot icon"}
+                     className="w-full h-full object-cover"
+                   />
+                 </div>
+                 
+                 {/* Subtitle - centered in remaining space */}
+                 {mosheBot.subtitle && (
+                   <div className="flex-1 flex items-center justify-center">
+                     <p className="text-xs leading-relaxed text-center font-bold text-muted-foreground">{mosheBot.subtitle}</p>
+                   </div>
+                 )}
+               </div>
+             </div>
+           </div>
 
           <div className="text-center mb-10">
             <p className="text-2xl font-bold">
@@ -345,13 +371,9 @@ export default function OldWorkshop() {
           <div className="flex justify-center">
             <Button 
               size="lg" 
-              className="mx-auto px-10 py-8 rtl text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
-              style={{ 
-                background: "linear-gradient(45deg, #4285F4, #9266CC)",
-                border: "none"
-              }}
-              onClick={() => navigate("/challenge")}
-            >
+                className="mx-auto px-10 py-8 rtl text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all bg-[linear-gradient(45deg,#4285F4,#9266CC)] border-none"
+                onClick={() => navigate("/challenge")}
+              >
               להתחיל את המסע
               <ArrowLeft className="mr-3 w-8 h-8" />
             </Button>
@@ -372,10 +394,10 @@ export default function OldWorkshop() {
               </p>
               <p className="font-bold text-xl mb-4 text-right">שלבי העבודה הם:</p>
               <ul className="list-none pr-6 space-y-3 mb-2">
-                <li className={lastClickedBotId === 1 ? botGradientClasses[1] : ""}>1. בעזרת חכמה - דיוק האתגר – מציאת מקרה ספציפי שנרצה להתמקד בו</li>
-                <li className={lastClickedBotId === 2 ? botGradientClasses[2] : ""}>2. בעזרת רשע - מציאת פתרון חדשני, יצירתי וישים</li>
-                <li className={lastClickedBotId === 3 ? botGradientClasses[3] : ""}>3. MVP – בעזרת תם - בניית מוצר ראשוני לבחינה לפיילוט של הפתרון</li>
-                <li className={lastClickedBotId === 4 ? botGradientClasses[4] : ""}>4. בעזרת זו שאינה יודעת לשאול - כתיבת פיץ' – איך לספר "ולמכור" את סיפור הפתרון</li>
+                <li className={lastClickedBotId === 1 ? botGradientClasses[1] : ""}>1. בעזרת המומחית לניתוח הבעיה - דיוק האתגר – מציאת מקרה ספציפי שנרצה להתמקד בו.</li>
+                <li className={lastClickedBotId === 2 ? botGradientClasses[2] : ""}>2. בעזרת המומחה לפריצת גבולות - מציאת פתרון חדשני, יצירתי וישים.</li>
+                <li className={lastClickedBotId === 3 ? botGradientClasses[3] : ""}>3. MVP – בעזרת המומחה לניסויים וקסמים - בניית מוצר ראשוני לפיילוט של הפתרון.</li>
+                <li className={lastClickedBotId === 4 ? botGradientClasses[4] : ""}>4. בעזרת המומחית לסיפורים קצרים - כתיבת פיץ', איך לספר "ולמכור" את סיפור הפתרון.</li>
               </ul>
             </div>
           </div>
