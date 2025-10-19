@@ -1,13 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { FileDown, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { FileDown, ExternalLink, ChevronLeft, ChevronRight, Lightbulb } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import { Button } from "@/components/ui/button";
 
 // Action button type
-type ActionColor = 'purple' | 'blue';
-type CardAction = {
+export type ActionColor = 'purple' | 'blue';
+export type CardAction = {
   type: 'link' | 'download';
   label: string;
   url?: string;
@@ -16,10 +16,11 @@ type CardAction = {
 };
 
 // Sub-card for numbered instructions
-type SubCard = {
+export type SubCard = {
   id: number;
   content: string;
   actions?: CardAction[];
+  isTip?: boolean;
 };
 
 // Instruction card type
@@ -196,24 +197,37 @@ export default function InstructionCarousel({
                 {card.subCards && card.title ? (
                   <div className="space-y-3">
                     {/* Subtask Title Header */}
-                    <h3 className="text-xl font-bold text-right text-blue-600 mb-3">
+                    <h3 className="text-3xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
                       {card.title}
                     </h3>
                     
-                    {/* Sub-cards (numbered instructions) */}
+                    {/* Sub-cards (numbered instructions or tip cards) */}
                     {card.subCards.map((subCard) => (
                       <Card 
                         key={`${card.id}-${subCard.id}`}
-                        className="border border-primary/20 bg-white shadow-md overflow-hidden rounded-2xl"
+                        className={`border shadow-md overflow-hidden rounded-2xl ${
+                          subCard.isTip 
+                            ? 'border-blue-400/30' 
+                            : 'border-primary/20 bg-white'
+                        }`}
+                        style={subCard.isTip ? { background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' } : undefined}
                       >
                         <CardContent className="p-4">
                           <div className="flex items-start gap-3">
-                            <div className="w-7 h-7 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
-                              {subCard.id}
-                            </div>
+                            {subCard.isTip ? (
+                              <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center">
+                                <Lightbulb className="w-4 h-4 text-blue-600" />
+                              </div>
+                            ) : (
+                              <div className="w-7 h-7 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                                {subCard.id}
+                              </div>
+                            )}
                             <div className="flex-1">
                               <p 
-                                className="text-base rtl text-foreground font-medium whitespace-pre-wrap"
+                                className={`text-base rtl font-medium whitespace-pre-wrap ${
+                                  subCard.isTip ? 'text-white' : 'text-foreground'
+                                }`}
                                 dangerouslySetInnerHTML={{ __html: subCard.content }}
                               />
                               {renderActionButtons(subCard.actions)}
