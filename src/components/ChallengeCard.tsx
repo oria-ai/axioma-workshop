@@ -5,6 +5,7 @@ import ChallengeDialog from "./ChallengeDialog";
 
 interface ChallengeCardProps {
   title: string;
+  subtitle: string;
   description: string;
   detailedDescription: string;
   ask?: string;
@@ -26,6 +27,7 @@ interface ChallengeCardProps {
 
 export default function ChallengeCard({
   title,
+  subtitle,
   description,
   detailedDescription,
   ask,
@@ -78,7 +80,10 @@ export default function ChallengeCard({
           )}>
             {icon}
           </div>
-          <h3 className="text-xl font-bold">{title}</h3>
+          <div className="flex flex-col">
+            <h3 className="text-xl font-bold">{title}</h3>
+            <p className="text-sm text-muted-foreground">{subtitle}</p>
+          </div>
         </div>
         <p className="text-muted-foreground">{description}</p>
       </motion.div>
@@ -87,6 +92,7 @@ export default function ChallengeCard({
         isOpen={dialogOpen}
         onOpenChange={setDialogOpen}
         title={title}
+        subtitle={subtitle}
         description={description}
         detailedDescription={detailedDescription}
         ask={ask}

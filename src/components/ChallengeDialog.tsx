@@ -16,6 +16,7 @@ interface ChallengeDialogProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
+  subtitle: string;
   description: string;
   detailedDescription?: string;
   ask?: string;
@@ -40,6 +41,7 @@ export default function ChallengeDialog({
   isOpen,
   onOpenChange,
   title,
+  subtitle,
   description,
   detailedDescription,
   ask,
@@ -71,6 +73,7 @@ export default function ChallengeDialog({
       localStorage.setItem("ideaIncubatorChallenge", JSON.stringify({
         id,
         title,
+        subtitle,
         description,
         detailedDescription,
         ask,
@@ -96,6 +99,7 @@ export default function ChallengeDialog({
           </div>
           <div>
             <DialogTitle className="text-2xl text-right">{title}</DialogTitle>
+            <p className="text-sm text-muted-foreground text-right">{subtitle}</p>
             <DialogDescription className="text-md text-right">{description}</DialogDescription>
           </div>
         </DialogHeader>

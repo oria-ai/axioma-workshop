@@ -37,6 +37,7 @@ const InstructionItem = ({
 
 export default function InstructionsSection() {
   const [videoOpen, setVideoOpen] = useState(false);
+  const [showGammaDialog, setShowGammaDialog] = useState(false);
   
   return (
     <div className="glass-card bg-accent/5 p-6 mb-6 text-lg">
@@ -53,9 +54,25 @@ export default function InstructionsSection() {
         <InstructionItem 
           number={2}
           color="bg-amber-500" 
-          content={<>
-            <span className="font-bold">בלחיצת כפתור, תועברו לGAMMA,</span> הדביקו את הטקסט בחלון שייפתח.
+          content={<> 
+            <span className="font-bold">בלחיצת כפתור, תועברו ל</span>
+            <span className="font-bold bg-gradient-to-r from-incubator-purple to-incubator-blue text-transparent bg-clip-text">
+              GAMMA
+            </span>
+            <span className="font-bold">,</span> הדביקו את הטקסט בחלון שייפתח.
           </>}
+          onClick={() => setShowGammaDialog(true)}
+          icon={
+            <span
+              className="inline-flex items-center align-middle mx-2 cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowGammaDialog(true);
+              }}
+            >
+              <span className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold leading-none">!</span>
+            </span>
+          }
         />
         
         <InstructionItem 
@@ -107,6 +124,29 @@ export default function InstructionsSection() {
             >
               Your browser does not support the video tag.
             </video>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* GAMMA Dialog */}
+      <Dialog open={showGammaDialog} onOpenChange={setShowGammaDialog}>
+        <DialogContent className="w-auto max-w-2xl h-auto p-6 rtl bg-background/95 backdrop-blur-sm border-primary/20 shadow-xl mx-auto">
+          <div className="flex flex-col items-center w-full">
+            <h3 className="text-3xl font-bold my-4 text-center bg-gradient-to-r from-incubator-blue via-incubator-purple to-incubator-pink inline-block text-transparent bg-clip-text">
+              GAMMA
+            </h3>
+            <div className="glass-card p-6 bg-white/80 backdrop-blur-md border border-primary/10 shadow-lg rounded-xl w-full">
+              <p className="text-xl leading-relaxed mb-6 text-right">
+                <span className="bg-gradient-to-r from-incubator-blue via-incubator-purple to-incubator-pink inline-block text-transparent bg-clip-text font-bold">GAMMA</span> הוא כלי AI מתקדם ליצירת מצגות מקצועיות. פשוט הדביקו את הטקסט שלכם והכלי ייצור עבורכם מצגת מוכנה עם עיצוב מקצועי, גרפיקה מתאימה ופריסה אופטימלית.
+              </p>
+              <p className="font-bold text-xl mb-4 text-right">היתרונות של GAMMA:</p>
+              <ul className="list-disc pr-6 space-y-3 mb-2">
+                <li>יצירת מצגות מקצועיות תוך דקות</li>
+                <li>עיצוב אוטומטי ומותאם לתוכן</li>
+                <li>גרפיקה ואייקונים רלוונטיים</li>
+                <li>פורמטים שונים לייצוא (PDF, PowerPoint)</li>
+              </ul>
+            </div>
           </div>
         </DialogContent>
       </Dialog>

@@ -33,7 +33,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: `** פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.
+          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.
 היכנסו ל-Perplexity`,
           actions: [
             { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/' },
@@ -45,7 +45,10 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 3,
-          content: "השוו למסמך הישראלי שפורסם על ידי מערך הדיגיטל הלאומי (בקישורי ההכשרה).",
+          content: "השוו למסמך הישראלי שפורסם על ידי מערך הדיגיטל הלאומי.",
+          actions: [
+            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
+          ],
         },
       ],
     },
@@ -109,7 +112,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         {
           id: 1,
           content: `בחרו שני מסמכים רלוונטיים (מדיניות, דו"ח, נוהל מקצועי, רגולציה).
-🔒 השתמשו רק במסמכים ציבוריים או בגרסאות מנוקות.`,
+🔒 השתמשו רק במסמכים ציבוריים או בגרסאות נקיות מפרטים מזהים.`,
         },
         {
           id: 2,
@@ -140,7 +143,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: "הדביקו את התובנות ב-NotebookLM.",
+          content: "הדביקו את התובנות מהכלי בו השתמשתם ב-NotebookLM.",
           actions: [
             { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/' },
           ],
@@ -199,7 +202,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: true,
+          isTip: false,
         },
       ],
     },
@@ -220,7 +223,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: true,
+          isTip: false,
         },
       ],
     },
@@ -239,7 +242,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: true,
+          isTip: false,
         },
       ],
     },
@@ -262,7 +265,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: true,
+          isTip: false,
         },
       ],
     },
@@ -285,7 +288,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: true,
+          isTip: false,
         },
       ],
     },
@@ -468,7 +471,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
       subCards: [
         {
           id: 1,
-          content: "היכנסו לכלי AI (Claude / Gemini / ChatGPT).",
+          content: "היכנסו לכלי בינה מלאכותית (Claude / Gemini / ChatGPT).",
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
@@ -620,7 +623,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
         },
         {
           id: 4,
-          content: `קבלו את ההצעה → התאימו אותה למציאות הארגונית שלכם.
+          content: `קבלו את ההצעה ← התאימו אותה למציאות הארגונית שלכם.
 דוגמה להנחיה:
 "אני עובדת עם צוות פיתוח טכנולוגי על פרויקט משותף, אבל אין שגרה ברורה של תיאום. תבנה לי שגרה קבועה של תיאום דו-שבועי שתשמור על תנועה רציפה."`,
         },
@@ -662,6 +665,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
           ],
         },
         {
@@ -845,7 +849,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור
         },
         {
           id: 3,
-          content: "בקשו גם דגשים לסטינג מוצלח: מקום, זמן, הכנה מראש, הקשבה, פתיחה שמזמינה שיח אמפתי.",
+          content: "בקשו גם דגשים לבניית אווירה מוצלחת במפגש: מקום, זמן, הכנה מראש, הקשבה, פתיחה שמזמינה שיח אמפתי.",
         },
         {
           id: 4,
@@ -897,30 +901,30 @@ export const TASKS: Record<string, { title: string; shortTitle: string; descript
     title: "חלק ראשון - איתור מסמכים השוואה ביניהם",
     shortTitle: "איתור מסמכים השוואה ביניהם",
     description: "ניתוח השוואתי",
-    fileUrl: "/1st_task.pdf"
+    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
   },
   "2": {
     title: "חלק שני - תכנון ותעדוף תכניות עבודה",
     shortTitle: "תכנון ותעדוף תכניות עבודה",
     description: "תכניות עבודה ותקציב",
-    fileUrl: "/path-to-file.pdf"
+    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
   },
   "3": {
     title: "חלק שלישי - שיפור תקשורת כתובה",
     shortTitle: "שיפור תקשורת כתובה",
     description: "תקשורת כתובה",
-    fileUrl: "/path-to-file.pdf"
+    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
   },
   "4": {
     title: "חלק רביעי - ניהול יעיל של שגרות עבודה",
     shortTitle: "ניהול יעיל של שגרות עבודה",
     description: "שגרות עבודה",
-    fileUrl: "/4th_task.pdf"
+    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
   },
   "5": {
     title: "חלק חמישי - חוויית עובד: מיון, קליטה ומשוב",
     shortTitle: "חוויית עובד: מיון, קליטה ומשוב",
     description: "מיומנויות ניהול",
-    fileUrl: "/path-to-file.pdf"
+    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
   },
 };

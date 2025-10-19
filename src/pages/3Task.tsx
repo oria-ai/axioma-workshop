@@ -65,57 +65,14 @@ export default function Task() {
   };
 
   const handleDownload = (fileUrl: string) => {
-    let fileName = 'file.pdf';
+    // Open Google Drive folder in new tab
+    window.open(fileUrl, '_blank');
     
-    if (validTaskId === "1") {
-      fileName = 'מדיניות.pdf';
-    } else if (validTaskId === "4") {
-      fileName = 'קובץ_פרומפט.pdf';
-    }
-    
-    try {
-      fetch(fileUrl)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error(`File not found: ${fileUrl}`);
-          }
-          return response.blob();
-        })
-        .then(blob => {
-          const url = window.URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = fileName;
-          document.body.appendChild(link);
-          link.click();
-          
-          setTimeout(() => {
-            window.URL.revokeObjectURL(url);
-            document.body.removeChild(link);
-          }, 100);
-          
-          toast({
-            title: "הורדת קובץ",
-            description: "הקובץ הורד בהצלחה",
-            variant: "default",
-          });
-        })
-        .catch(error => {
-          console.error("Download failed:", error);
-          toast({
-            title: "שגיאה בהורדת הקובץ",
-            description: "לא ניתן להוריד את הקובץ. בדוק שהקובץ קיים בשרת.",
-            variant: "destructive",
-          });
-        });
-    } catch (error) {
-      console.error("Download error:", error);
-      toast({
-        title: "שגיאה בהורדת הקובץ",
-        description: "אירעה שגיאה בתהליך ההורדה",
-        variant: "destructive",
-      });
-    }
+    toast({
+      title: "פתיחת תיקייה",
+      description: "התיקייה נפתחה בטאב חדש",
+      variant: "default",
+    });
   };
 
   const getNextButtonText = () => {

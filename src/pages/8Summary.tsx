@@ -35,7 +35,9 @@ const CustomHeader = () => {
         transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
         className="mt-4 text-lg text-foreground max-w-2xl mx-auto"
       >
-        כל הכבוד! השלמתם את סדנת Design Thinking
+        כל הכבוד! השלמתם את סדנת Design Thinking.
+        <br />
+        ועכשיו נהפוך את הפיץ' למצגת מדהימה!
       </motion.p>
     </header>
   );
