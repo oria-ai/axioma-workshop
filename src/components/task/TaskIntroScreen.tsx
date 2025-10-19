@@ -51,24 +51,24 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
       <div className="space-y-6 max-w-3xl ml-auto">
         {/* Part 1: Plain text */}
         <div className="text-right">
-          <p className="text-2xl text-white font-medium leading-relaxed whitespace-pre-wrap">
+          <p className="text-lg text-white font-medium leading-relaxed whitespace-pre-wrap">
             {part1}
           </p>
         </div>
 
         {/* Part 2: Blue card with icon */}
         <div className="flex justify-start">
-          <Card className="border-none shadow-lg rounded-3xl max-w-2xl" style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}>
-            <CardContent className="p-8">
-              <div className="flex items-start gap-4 mb-4">
-                <div className="bg-white rounded-full p-3 flex-shrink-0">
-                  <Lightbulb className="h-6 w-6" style={{ color: '#5857E1' }} />
+          <Card className="border-none shadow-lg rounded-2xl max-w-xl" style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}>
+            <CardContent className="p-6">
+              <div className="flex items-start gap-3 mb-3">
+                <div className="bg-white rounded-full p-2 flex-shrink-0">
+                  <Lightbulb className="h-4 w-4" style={{ color: '#5857E1' }} />
                 </div>
-                <h3 className="text-2xl font-bold text-white text-right">
+                <h3 className="text-xl font-bold text-white text-right">
                   מה תעשו במשימות?
                 </h3>
               </div>
-              <p className="text-white text-right text-xl leading-relaxed whitespace-pre-wrap">
+              <p className="text-white text-right text-base leading-relaxed whitespace-pre-wrap">
                 {part2}
               </p>
             </CardContent>
@@ -76,10 +76,10 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
         </div>
 
         {/* Forward Button */}
-        <div className="flex justify-center mt-8">
+        <div className="flex justify-start mt-8">
           <Button
             onClick={onContinue}
-            className="bg-white text-black hover:bg-gray-100 rounded-xl px-8 py-6 text-xl font-medium shadow-md transition-all hover:scale-105"
+            className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 h-10 w-60"
           >
             קדימה, בואו נתקדם
           </Button>

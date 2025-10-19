@@ -1,0 +1,128 @@
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import TaskHeader from "@/components/task/TaskHeader";
+import SiteFooter from "@/components/SiteFooter";
+
+export default function WelcomeOverview() {
+  const navigate = useNavigate();
+
+  const handleStartTasks = () => {
+    navigate('/task/1');
+  };
+
+  return (
+    <div 
+      className="min-h-screen relative" 
+      dir="rtl"
+    >
+      {/* Background image - always full opacity */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/task.png')" }}
+      />
+      
+      <div className="relative z-10">
+        <TaskHeader />
+
+        <div className="flex overflow-x-hidden min-h-[calc(100vh-5.5rem)]">
+          <div className="flex-1 p-6 overflow-x-hidden">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="flex-grow flex flex-col items-center justify-center"
+            >
+               {/* Button and Text Section */}
+               <div className="flex items-start justify-center gap-10 mb-10 max-w-5xl mx-auto">
+                 {/* Header and Body Text */}
+                 <div className="text-right max-w-xl">
+                   <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#192846' }}>
+                     המשחק מתחיל עכשיו!
+                   </h1>
+                   <p className="text-lg leading-relaxed font-semibold" style={{ color: '#192846' }}>
+                     ברוכות וברוכים הבאים, בעוד רגע נצלול לתחרות שבה יצירתיות ומהירות הן הדרך לפסגה בעוד רגע נצלול לפעילות אינטראקטיבית וסוחפת, שתכניס אתכן ואתכם לעולם המרתק של הבינה המלאכותית (AI).
+                   </p>
+                 </div>
+
+                 {/* Call-to-Action Button */}
+                 <button
+                   onClick={handleStartTasks}
+                   className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
+                 >
+                   שנצא לדרך?
+                 </button>
+               </div>
+
+               {/* Two Cards Section */}
+               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto w-full">
+                 {/* Blue Gradient Card */}
+                 <motion.div
+                   initial={{ opacity: 0, x: -50 }}
+                   animate={{ opacity: 1, x: 0 }}
+                   transition={{ duration: 0.6, delay: 0.2 }}
+                   className="relative rounded-2xl p-6 text-white overflow-hidden"
+                   style={{
+                     background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)',
+                     borderRadius: '18px'
+                   }}
+                 >
+                   {/* Icon */}
+                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                     <img 
+                       src="/ai_icon.png" 
+                       alt="AI icon" 
+                       className="w-5 h-5"
+                     />
+                   </div>
+                   
+                   <div className="relative z-10 pt-12">
+                     <h2 className="text-xl font-bold mb-3 text-right">
+                       כולם מדברים AI
+                     </h2>
+                     <p className="text-base leading-relaxed text-right">
+                       עולם הבינה המלאכותית משתנה במהירות, וזו ההזדמנות שלכם להתנסות, לחשוב אחרת, ולהבין איך אפשר לרתום את הכלים החדשים לטובת העבודה, הניהול והיצירתיות.
+                       <br /><br />
+                       מצפה לנו מסע של אתגרים, למידה חווייתית ותחרות ידידותית – ואולי גם הפתעה שווה במיוחד למי שיגיעו לפסגה.
+                     </p>
+                   </div>
+                 </motion.div>
+
+                 {/* Green Gradient Card */}
+                 <motion.div
+                   initial={{ opacity: 0, x: 50 }}
+                   animate={{ opacity: 1, x: 0 }}
+                   transition={{ duration: 0.6, delay: 0.4 }}
+                   className="relative rounded-2xl p-6 text-white overflow-hidden"
+                   style={{
+                     background: 'linear-gradient(180deg, #49B78A 0%, #36AEAF 100%)',
+                     borderRadius: '18px'
+                   }}
+                 >
+                   {/* Icon */}
+                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                     <img 
+                       src="/hill_icon.png" 
+                       alt="Tasks icon" 
+                       className="w-5 h-5"
+                     />
+                   </div>
+                   
+                   <div className="relative z-10 pt-12">
+                     <h2 className="text-xl font-bold mb-3 text-right">
+                       משימות ואתגרים לפניך!
+                     </h2>
+                     <p className="text-base leading-relaxed text-right">
+                       התנסות חווייתית בכלי בינה מלאכותית פורצי דרך – כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.
+                     </p>
+                   </div>
+                 </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+        
+        <SiteFooter />
+      </div>
+    </div>
+  );
+}

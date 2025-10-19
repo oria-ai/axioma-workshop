@@ -179,7 +179,7 @@ export default function InstructionCarousel({
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto">
+    <div className="w-full max-w-2xl mx-auto">
       <div className="relative">
         <div 
           className="overflow-hidden rounded-lg transition-all duration-300" 
@@ -197,7 +197,7 @@ export default function InstructionCarousel({
                 {card.subCards && card.title ? (
                   <div className="space-y-3">
                     {/* Subtask Title Header */}
-                    <h3 className="text-3xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
+                    <h3 className="text-xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
                       {card.title}
                     </h3>
                     

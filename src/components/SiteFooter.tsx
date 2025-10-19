@@ -9,7 +9,6 @@ export default function SiteFooter({ className }: SiteFooterProps) {
   // Task-related timeline items
   const taskItems = [
     { label: "ראשי", path: "/" },
-    { label: "מה מחכה לנו?", path: "/mission-overview" },
     { label: "1 - עיבוד טקסט", path: "/task/1" },
     { label: "2 - תמונה קבוצתית", path: "/task/2" },
     { label: "3 - ברכה לחג", path: "/task/3" },

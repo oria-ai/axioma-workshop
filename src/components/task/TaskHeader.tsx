@@ -1,15 +1,17 @@
 interface TaskHeaderProps {
-  taskTitle: string;
+  taskTitle?: string;
 }
 
 export default function TaskHeader({ taskTitle }: TaskHeaderProps) {
   return (
-    <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-4">
-      <div className="relative flex items-center justify-center">
-        <h1 className="text-2xl font-bold text-gray-700">
-          {taskTitle}
-        </h1>
-        <div className="absolute right-0 flex items-center gap-4">
+    <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-4 h-[5.5rem]">
+      <div className="relative flex items-center justify-center h-full">
+        {taskTitle && (
+          <h1 className="text-2xl font-bold text-gray-700">
+            {taskTitle}
+          </h1>
+        )}
+        <div className="absolute right-0 flex items-center gap-4 h-full">
           <img 
             src="/maarach.png" 
             alt="המערך הדיגיטל הלאומי" 

@@ -16,6 +16,7 @@ import NotFound from "./pages/NotFound";
 import Welcome from "./pages/1Welcome";
 import Task from "./pages/3Task";
 import MissionOverview from "./pages/2Overview"; // Import the new page
+import WelcomeOverview from "./pages/WelcomeOverview"; // Import the new combined page
 
 // Create a client
 const queryClient = new QueryClient();
@@ -31,8 +32,9 @@ const App = () => (
         <AnimatePresence mode="wait">
           <Routes>
             {/* Task/Mission Flow */}
-            <Route path="/" element={<Welcome />} />
-            <Route path="/mission-overview" element={<MissionOverview />} /> {/* Add the new route */}
+            <Route path="/" element={<WelcomeOverview />} />
+            <Route path="/welcome" element={<Welcome />} />
+            <Route path="/mission-overview" element={<MissionOverview />} />
             <Route path="/task/:taskId" element={<Task />} />
             
             {/* Workshop Flow */}
