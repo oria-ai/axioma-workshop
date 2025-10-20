@@ -211,10 +211,15 @@ export default function InstructionCarousel({
                     </h3>
                     
                     {/* Sub-cards (numbered instructions or tip cards) */}
-                    {card.subCards.map((subCard) => {
+                    {card.subCards.map((subCard, subCardIndex) => {
                       const gradient = subCard.customGradient || 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)';
                       const iconColor = subCard.customGradient ? 'text-green-600' : 'text-blue-600';
                       const IconComponent = subCard.customGradient ? AlertTriangle : Lightbulb;
+                      
+                      // Calculate the display number by counting only non-tip cards before this one
+                      const displayNumber = card.subCards
+                        .slice(0, subCardIndex)
+                        .filter(sc => !sc.isTip).length + 1;
                       
                       return (
                         <Card 
@@ -231,11 +236,11 @@ export default function InstructionCarousel({
                               {subCard.isTip ? (
                                 <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center">
                                   <IconComponent className={`w-4 h-4 ${iconColor}`} />
-                    </div>
+                                </div>
                               ) : (
                                 <div className="w-7 h-7 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
-                                  {subCard.id}
-                      </div>
+                                  {displayNumber}
+                                </div>
                               )}
                               <div className="flex-1">
                                 <p 
