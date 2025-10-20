@@ -80,16 +80,27 @@ export default function TaskSidebar({
           <Button
             variant="ghost"
             className="w-full p-2.5 h-auto rounded-xl text-white shadow-md transition-all duration-300"
-            style={{ backgroundColor: '#27A9E1' }}
+            style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}
             onClick={onNavigateToIntro}
           >
-            <div className="text-center">
-              <div className="font-semibold text-xs leading-tight">
-                פתרון אתגרים ארגוניים
+            <div className="flex items-center justify-between w-full relative">
+              <img 
+                src="/work.svg" 
+                alt="Workshop icon" 
+                className="w-5 h-5 flex-shrink-0"
+                style={{ filter: 'brightness(0) invert(1)' }}
+              />
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="text-center">
+                  <div className="font-semibold text-xs leading-tight">
+                    פתרון אתגרים ארגוניים
+                  </div>
+                  <div className="font-semibold text-xs leading-tight">
+                    באמצעות בינה מלאכותית
+                  </div>
+                </div>
               </div>
-              <div className="font-semibold text-xs leading-tight">
-                באמצעות בינה מלאכותית
-              </div>
+              <div className="w-5 h-5 flex-shrink-0 invisible"></div>
             </div>
           </Button>
         </div>
