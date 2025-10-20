@@ -204,7 +204,7 @@ export default function InstructionCarousel({
                 {card.subCards && card.title ? (
                   <div className="space-y-3">
                     {/* Subtask Title Header */}
-                    <h3 className="text-xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
+                    <h3 className="text-2xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
                       {card.title}
                     </h3>
                     
