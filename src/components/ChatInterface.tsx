@@ -24,10 +24,15 @@ interface Message {
   timestamp: Date;
 }
 
+interface ChallengeData {
+  title: string;
+  description: string;
+}
+
 interface ChatInterfaceProps {
   botType: "question" | "creativity" | "decision" | "refinement";
   initialMessage?: string;
-  challenge: { title: string, description: string };
+  challenge: ChallengeData;
   onComplete?: (messages: Message[]) => void;
   className?: string;
   onNextStep?: () => void;
@@ -162,7 +167,7 @@ export default function ChatInterface({
               
               // Set UI messages (with properly converted timestamps)
               if (parsedData.messages) {
-                setMessages(parsedData.messages.map((msg: any) => ({
+                setMessages(parsedData.messages.map((msg: Message & { timestamp: string | Date }) => ({
                   ...msg,
                   timestamp: new Date(msg.timestamp)
                 })));
@@ -399,10 +404,11 @@ export default function ChatInterface({
     };
     
     loadSystemPrompt();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [botType, challenge, initialMessage]);
 
   // Save to localStorage
-  const saveToLocalStorage = (chatHistory: ChatMessage[], messages: Message[], challengeData: any = null) => {
+  const saveToLocalStorage = (chatHistory: ChatMessage[], messages: Message[], challengeData: ChallengeData | null = null) => {
     const storageKey = `ideaIncubator_${botType}_chat`;
     // Only store the non-system messages in chatHistory
     const nonSystemMessages = chatHistory.filter(msg => msg.role !== 'system');

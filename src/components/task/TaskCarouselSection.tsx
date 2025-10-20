@@ -1,12 +1,15 @@
 import { ArrowLeft } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import InstructionCarousel, { InstructionCard } from "@/components/InstructionCarousel";
+import useEmblaCarousel from "embla-carousel-react";
+
+type EmblaCarouselType = ReturnType<typeof useEmblaCarousel>[1];
 
 interface TaskCarouselSectionProps {
   taskId: string;
   carouselCards: InstructionCard[];
   currentCardIndex: number;
-  emblaApiRef: (api: any) => void;
+  emblaApiRef: (api: EmblaCarouselType) => void;
   onSlideChange: (index: number) => void;
   onDownload: (fileUrl: string) => void;
   currentTaskFileUrl?: string;
@@ -36,23 +39,21 @@ export default function TaskCarouselSection({
           currentTaskFileUrl={currentTaskFileUrl}
           showNavigation={true}
           key={`carousel-${taskId}`}
+          bottomButton={
+            currentCardIndex === carouselCards.length - 1 ? (
+              <AnimatedButton
+                onClick={onNextTask}
+                variant="primary"
+                size="md"
+                icon={<ArrowLeft size={20} />}
+                iconPosition="right"
+                className="w-60 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+              >
+                {getNextButtonText()}
+              </AnimatedButton>
+            ) : null
+          }
         />
-        
-        {/* Next Task Button */}
-        {currentCardIndex === carouselCards.length - 1 ? (
-          <div className="flex justify-start mt-8">
-            <AnimatedButton
-              onClick={onNextTask}
-              variant="primary"
-              size="md"
-              icon={<ArrowLeft size={20} />}
-              iconPosition="right"
-              className="w-60 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-            >
-              {getNextButtonText()}
-            </AnimatedButton>
-          </div>
-        ) : null}
       </div>
     </div>
   );

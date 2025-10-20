@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Lightbulb, BarChart3, Sparkles, ArrowRight, ArrowLeft, CheckCircle2, Leaf, Users, Rocket, Factory, Target } from "lucide-react";
 import Header from "@/components/Header";
@@ -66,10 +66,10 @@ export default function Process() {
   // Add state to track if the input is visible
   const [isInputVisible, setIsInputVisible] = useState(true);
   
-  const getBotParam = () => {
+  const getBotParam = useCallback(() => {
     const searchParams = new URLSearchParams(location.search);
     return searchParams.get('bot');
-  };
+  }, [location.search]);
   
   const getInitialStep = () => {
     const botParam = getBotParam();
@@ -109,6 +109,7 @@ export default function Process() {
     if (!savedChallenge) {
       navigate("/challenge");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search, navigate]);
   
   // Add useEffect to check for conclusion when bot type changes
@@ -161,6 +162,7 @@ export default function Process() {
   // Update application steps when current step or completed steps change
   useEffect(() => {
     setApplicationSteps(getApplicationSteps());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentStep, completedSteps]);
   
   const currentAppStep = 3 + currentStep;

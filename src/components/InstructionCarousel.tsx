@@ -42,6 +42,7 @@ interface InstructionCarouselProps {
   onDownload?: (fileUrl: string) => void;
   currentTaskFileUrl?: string;
   showNavigation?: boolean;
+  bottomButton?: React.ReactNode;
 }
 
 const ACTION_BUTTON_COLOR_CLASSES: Record<ActionColor, string> = {
@@ -55,7 +56,8 @@ export default function InstructionCarousel({
   emblaApiRef,
   onDownload,
   currentTaskFileUrl,
-  showNavigation = true
+  showNavigation = true,
+  bottomButton
 }: InstructionCarouselProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [containerHeight, setContainerHeight] = useState<number | 'auto'>('auto');
@@ -307,6 +309,13 @@ export default function InstructionCarousel({
               <ChevronLeft className="h-5 w-5 text-blue-600" />
             </Button>
         </div>
+        )}
+        
+        {/* Bottom Button - centered below navigation */}
+        {bottomButton && (
+          <div className="flex justify-center mt-6">
+            {bottomButton}
+          </div>
         )}
       </div>
     </div>

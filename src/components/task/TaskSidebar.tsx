@@ -30,14 +30,20 @@ export default function TaskSidebar({
             const isCompleted = completedTasks.has(id);
             
             return (
-              <div key={id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+              <div key={id} className={`bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 ${
+                isActive ? 'scale-105' : ''
+              }`}>
                 <Button
                   variant="ghost"
-                  className="w-full justify-between p-2.5 h-auto rounded-xl hover:bg-gray-50 transition-all duration-300"
+                  className={`w-full justify-between h-auto rounded-xl transition-all duration-300 ${
+                    isActive ? 'p-3' : 'p-2.5'
+                  } ${
+                    expandedTask === id ? 'hover:bg-transparent hover:opacity-100' : 'hover:bg-gray-50'
+                  }`}
                   onClick={(event) => onTaskHeaderClick(id, event)}
                 >
                   <div className="text-right flex-1">
-                    <div className={`text-xs font-semibold ${isActive ? 'text-blue-600' : 'text-gray-700'}`}>
+                    <div className={`font-semibold ${isActive ? 'text-blue-600 text-sm' : 'text-gray-700 text-xs'}`}>
                       {task.shortTitle}
                     </div>
                     {isCompleted && (
@@ -61,9 +67,19 @@ export default function TaskSidebar({
                       className={`w-full p-2 h-auto text-xs rounded-lg transition-all duration-300 ${
                         isActive 
                           ? 'text-white shadow-sm hover:text-white' 
-                          : 'hover:bg-gray-100 hover:text-gray-700'
+                          : 'hover:text-gray-700'
                       }`}
                       style={isActive ? { backgroundColor: '#27A9E1' } : {}}
+                      onMouseEnter={(e) => {
+                        if (!isActive) {
+                          e.currentTarget.style.backgroundColor = 'rgba(39, 169, 225, 0.2)';
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isActive) {
+                          e.currentTarget.style.backgroundColor = '';
+                        }
+                      }}
                       onClick={() => onTaskSelect(id)}
                     >
                       <span>{isActive ? 'בביצוע כעת' : 'כנסו למשימות'}</span>

@@ -50,7 +50,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           id: 4,
           content: "השוו למסמך הישראלי שפורסם על ידי מערך הדיגיטל הלאומי.",
           actions: [
-            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
+            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/file/d/14p1kiohS6Sebg7376RTAquNikdyoY6D7/view?usp=sharing' },
           ],
         },
       ],
@@ -517,6 +517,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1_UQc5Vh_P1Qb3DPPXxOOlfPUlbqaHYv8?usp=sharing' },
           ],
         },
         {
@@ -694,9 +695,6 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         {
           id: 2,
           content: "העלו 2–3 קורות חיים (אמיתיים או בדויים).",
-          actions: [
-            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
-          ],
         },
         {
           id: 3,
@@ -943,31 +941,26 @@ export const TASKS: Record<string, { title: string; shortTitle: string; descript
   "1": {
     title: "חלק ראשון - איתור מסמכים השוואה ביניהם",
     shortTitle: "איתור מסמכים השוואה ביניהם",
-    description: "ניתוח השוואתי",
-    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
+    description: "ניתוח השוואתי"
   },
   "2": {
     title: "חלק שני - תכנון ותעדוף תכניות עבודה",
     shortTitle: "תכנון ותעדוף תכניות עבודה",
-    description: "תכניות עבודה ותקציב",
-    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
+    description: "תכניות עבודה ותקציב"
   },
   "3": {
     title: "חלק שלישי - שיפור תקשורת כתובה",
     shortTitle: "שיפור תקשורת כתובה",
-    description: "תקשורת כתובה",
-    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
+    description: "תקשורת כתובה"
   },
   "4": {
     title: "חלק רביעי - ניהול יעיל של שגרות עבודה",
     shortTitle: "ניהול יעיל של שגרות עבודה",
-    description: "שגרות עבודה",
-    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
+    description: "שגרות עבודה"
   },
   "5": {
     title: "חלק חמישי - חוויית עובד: מיון, קליטה ומשוב",
     shortTitle: "חוויית עובד: מיון, קליטה ומשוב",
-    description: "מיומנויות ניהול",
-    fileUrl: "https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing"
+    description: "מיומנויות ניהול"
   },
 };
