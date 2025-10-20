@@ -186,7 +186,7 @@ export default function InstructionCarousel({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-2xl">
       <div className="relative">
         <div 
           className="overflow-hidden rounded-lg transition-all duration-300" 
@@ -229,11 +229,11 @@ export default function InstructionCarousel({
                               {subCard.isTip ? (
                                 <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center">
                                   <IconComponent className={`w-4 h-4 ${iconColor}`} />
-                                </div>
+                    </div>
                               ) : (
                                 <div className="w-7 h-7 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
                                   {subCard.id}
-                                </div>
+                      </div>
                               )}
                               <div className="flex-1">
                                 <p 
@@ -244,9 +244,9 @@ export default function InstructionCarousel({
                                 />
                                 {renderActionButtons(subCard.actions, true)}
                               </div>
-                            </div>
-                          </CardContent>
-                        </Card>
+                    </div>
+                  </CardContent>
+                </Card>
                       );
                     })}
                   </div>
@@ -266,7 +266,7 @@ export default function InstructionCarousel({
             ))}
           </div>
         </div>
-        
+
         {/* Horizontal Navigation Below Cards - Positioned right after content */}
         {showNavigation && (
           <div className="flex items-center justify-center gap-6 mt-4">
@@ -282,19 +282,19 @@ export default function InstructionCarousel({
             </Button>
             
             {/* Dot Indicators */}
-            <div className="flex gap-2">
-              {cards.map((_, index) => (
-                <button
-                  key={index}
-                  className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                    currentSlide === index ? "bg-primary" : "bg-primary/30"
-                  }`}
+          <div className="flex gap-2">
+            {cards.map((_, index) => (
+              <button
+                key={index}
+                className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                  currentSlide === index ? "bg-primary" : "bg-primary/30"
+                }`}
                   onClick={() => emblaApi?.scrollTo(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  aria-current={currentSlide === index ? "true" : "false"}
-                />
-              ))}
-            </div>
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={currentSlide === index ? "true" : "false"}
+              />
+            ))}
+          </div>
             
             {/* Next Arrow */}
             <Button
@@ -306,7 +306,7 @@ export default function InstructionCarousel({
             >
               <ChevronLeft className="h-5 w-5 text-blue-600" />
             </Button>
-          </div>
+        </div>
         )}
       </div>
     </div>

@@ -26,8 +26,8 @@ export default function TaskCarouselSection({
   getNextButtonText
 }: TaskCarouselSectionProps) {
   return (
-    <>
-      <div className="px-4 max-w-6xl mx-auto">
+    <div className="px-4 max-w-6xl ml-auto mr-6">
+      <div className="space-y-6 max-w-3xl ml-auto">
         <InstructionCarousel 
           cards={carouselCards}
           emblaApiRef={emblaApiRef}
@@ -37,25 +37,24 @@ export default function TaskCarouselSection({
           showNavigation={true}
           key={`carousel-${taskId}`}
         />
-      </div>
-      
-      {/* Next Task Button */}
-      <div className="flex flex-col items-center gap-4 mt-6 w-full max-w-md mx-auto px-4">
-        {/* Next task button - show on last card */}
+        
+        {/* Next Task Button */}
         {currentCardIndex === carouselCards.length - 1 ? (
-          <AnimatedButton
-            onClick={onNextTask}
-            variant="primary"
-            size="md"
-            icon={<ArrowLeft size={20} />}
-            iconPosition="right"
-            className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-          >
-            {getNextButtonText()}
-          </AnimatedButton>
+          <div className="flex justify-start mt-8">
+            <AnimatedButton
+              onClick={onNextTask}
+              variant="primary"
+              size="md"
+              icon={<ArrowLeft size={20} />}
+              iconPosition="right"
+              className="w-60 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+            >
+              {getNextButtonText()}
+            </AnimatedButton>
+          </div>
         ) : null}
       </div>
-    </>
+    </div>
   );
 }
 
