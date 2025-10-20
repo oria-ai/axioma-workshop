@@ -67,12 +67,12 @@ export default function Task() {
   const handleDownload = (fileUrl: string) => {
     // Open Google Drive folder in new tab
     window.open(fileUrl, '_blank');
-    
-    toast({
+          
+          toast({
       title: "פתיחת תיקייה",
       description: "התיקייה נפתחה בטאב חדש",
-      variant: "default",
-    });
+            variant: "default",
+          });
   };
 
   const getNextButtonText = () => {
@@ -95,7 +95,7 @@ export default function Task() {
 
   const carouselCards = taskInstructions.slice(1);
 
-  return (
+              return (
     <div 
       className="min-h-screen relative" 
       dir="rtl"
@@ -142,11 +142,11 @@ export default function Task() {
                 getNextButtonText={getNextButtonText}
               />
             )}
-          </div>
         </div>
-        
-        <SiteFooter />
       </div>
-    </div>
+      
+        <SiteFooter />
+        </div>
+      </div>
   );
 }

@@ -33,18 +33,21 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.
-היכנסו ל-Perplexity`,
+          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.`,
+        },
+        {
+          id: 2,
+          content: `היכנסו ל-Perplexity`,
           actions: [
             { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/' },
           ],
         },
         {
-          id: 2,
+          id: 3,
           content: "מצאו מסמך מדיניות רשמי ועדכני על שימוש אחראי ב-AI ממדינה באירופה (למשל גרמניה, צרפת, פינלנד או האיחוד האירופי), והורידו אותו לתיקייה",
         },
         {
-          id: 3,
+          id: 4,
           content: "השוו למסמך הישראלי שפורסם על ידי מערך הדיגיטל הלאומי.",
           actions: [
             { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
@@ -62,7 +65,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           content: `לאחר איתור המסמך האירופי – בקשו מ-Perplexity לתרגם את עיקריו לעברית (כותרות, עקרונות, המלצות).
 דוגמה: "Please summarize and translate the main points of this European AI policy document into Hebrew."`,
           actions: [
-            { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/' },
+            { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', forceBlock: true },
           ],
         },
         {
@@ -111,12 +114,17 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: `בחרו שני מסמכים רלוונטיים (מדיניות, דו"ח, נוהל מקצועי, רגולציה).
-🔒 השתמשו רק במסמכים ציבוריים או בגרסאות נקיות מפרטים מזהים.`,
+          content: `בחרו שני מסמכים רלוונטיים (מדיניות, דו"ח, נוהל מקצועי, רגולציה).`,
         },
         {
           id: 2,
-          content: "העלו את המסמכים לכלי AI (GPT / Claude / Gemini / אחר).",
+          content: `🔒 השתמשו רק במסמכים ציבוריים או בגרסאות נקיות מפרטים מזהים.`,
+          isTip: true,
+          customGradient: 'linear-gradient(180deg, #49B78A 0%, #36AEAF 100%)',
+        },
+        {
+          id: 3,
+          content: "העלו את המסמכים לכלי בינה מלאכותית (GPT / Claude / Gemini / אחר).",
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
@@ -124,14 +132,14 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           ],
         },
         {
-          id: 3,
+          id: 4,
           content: `בקשו מהכלי:
 להשוות בין הגישות של שני המסמכים.
 לנתח נקודות חוזק וחולשה בכל מסמך.
 להפיק תובנות והמלצות ליישום עתידי.`,
         },
         {
-          id: 4,
+          id: 5,
           content: "שמרו את התובנות – הן נדרשות לשלב הבא.",
         },
       ],
@@ -220,14 +228,18 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
           content: `בקשו מה-AI להציע עבור כל אחת מהמטרות שהגדרתם קודם:
 - משימות מרכזיות לביצוע 
 - לוחות זמנים כלליים
-- תלויות בין שלבים
-🛠 ניתן לבקש שיציג את זה כטבלה או תרשים גאנט בסיסי.`,
+- תלויות בין שלבים`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
           isTip: false,
+        },
+        {
+          id: 2,
+          content: `🛠 ניתן לבקש שיציג את זה כטבלה או תרשים גאנט בסיסי.`,
+          isTip: true,
         },
       ],
     },
@@ -239,14 +251,18 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         {
           id: 1,
           content: `הזינו את המשימות שזיהיתם, ובקשו מה-AI להציע אילו משאבים דרושים לביצוע (כוח אדם, תקציב, ציוד וכו').
-לאחר מכן, בקשו לבנות טיוטת תקציב בסיסית – כולל הצעת חלוקה בין סעיפים.
-💡 ניתן להוסיף הנחיה שיתחשב במגבלות תקציב (למשל "סך הכל תקציב: 1.5 מיליון ש"ח").`,
+לאחר מכן, בקשו לבנות טיוטת תקציב בסיסית – כולל הצעת חלוקה בין סעיפים.`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
           isTip: false,
+        },
+        {
+          id: 2,
+          content: `ניתן להוסיף הנחיה שיתחשב במגבלות תקציב (למשל "סך הכל תקציב: 1.5 מיליון ש"ח").`,
+          isTip: true,
         },
       ],
     },
@@ -260,15 +276,27 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
           content: `בקשו מה-AI לנתח אילו משימות הן קריטיות, ואילו ניתן לדחות או לצמצם, בהתאם לשיקולים כמו:
 - השפעה גבוהה מול מאמץ
 - מגבלות כוח אדם
-- חשיבות אסטרטגית
-📊בקשו שיבנה טבלת תעדוף (Impact vs. Effort matrix).
-בקשו מה-AI לבנות את התוכנית מחדש תחת מגבלות חדשות (למשל: תקציב קוצץ ב-30%, זמן התקצר).
-בקשו מה-AI להציע פורמט אקסל לתוכנית העבודה + תקציב`,
+- חשיבות אסטרטגית`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
+          isTip: false,
+        },
+        {
+          id: 2,
+          content: `📊בקשו שיבנה טבלת תעדוף (Impact vs. Effort matrix).`,
+          isTip: false,
+        },
+        {
+          id: 3,
+          content: `בקשו מה-AI לבנות את התוכנית מחדש תחת מגבלות חדשות (למשל: תקציב קוצץ ב-30%, זמן התקצר).`,
+          isTip: false,
+        },
+        {
+          id: 4,
+          content: `בקשו מה-AI להציע פורמט אקסל לתוכנית העבודה + תקציב`,
           isTip: false,
         },
       ],
@@ -285,12 +313,19 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
 - משימות עיקריות
 - תכנון תקציבי
 - דגשים ליישום
-- אתגרי מפתח
-🖼 ניתן לבקש מצגת ב־Google Slides (ב-Gemini) או טקסט מוכן ל־PowerPoint.`,
+- אתגרי מפתח`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+          ],
+          isTip: false,
+        },
+        {
+          id: 2,
+          content: `🖼 ניתן לבקש מצגת ב־Google Slides (ב-Gemini) או טקסט מוכן ל־PowerPoint.`,
+          actions: [
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', forceBlock: true },
           ],
           isTip: false,
         },
@@ -315,6 +350,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         {
           id: 2,
           content: `בחרו נושא לפנייה (לדוגמה: תזכורת לדו"ח, בקשת לוחות זמנים, עדכון נהלים).`,
+          isTip: true,
         },
         {
           id: 3,
@@ -322,7 +358,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 4,
-          content: `בקשו מכלי AI (Claude / Gemini / ChatGPT):
+          content: `בקשו מכלי בינה מלאכותית (Claude / Gemini / ChatGPT):
 "נסח מייל מקצועי הכולל את הנקודות הבאות…"`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
@@ -343,8 +379,8 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
       subCards: [
         {
           id: 1,
-          content: `מטרה: לתרגל התאמה של טון וסגנון לקהלים או סיטואציות שונות
- - העתיקו את המייל שיצרתם במשימה הקודמת ובקשו מה-AI לנסח אותו מחדש באחד הסגנונות:
+          content: `מטרה: לתרגל התאמה של טון וסגנון לקהלים או סיטואציות שונות.
+העתיקו את המייל שיצרתם במשימה הקודמת ובקשו מהבינה המלכותית לנסח אותו מחדש באחד הסגנונות:
 יותר מעודד
 פחות פורמלי
 יותר סמכותי
@@ -357,7 +393,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 2,
-          content: " - בחרו סגנון שמתאים לאופי הארגון או למקבל ההודעה.",
+          content: "בחרו סגנון שמתאים לאופי הארגון או למקבל ההודעה.",
         },
       ],
     },
@@ -376,9 +412,9 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 3,
-          content: `בקשו מכלי AI (Claude / Gemini / ChatGPT) לנסח תגובה הכוללת:
+          content: `בקשו מכלי בינה מלאכותית (Claude / Gemini / ChatGPT) לנסח תגובה הכוללת:
 - התנצלות על אי הנוחות
-= הסבר תמציתי למצב
+- הסבר תמציתי למצב
 - הפניה לגורם רלוונטי או קישור להמשך טיפול`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
@@ -411,7 +447,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 4,
-          content: `בקשו מכלי AI (Claude / Gemini / ChatGPT):
+          content: `בקשו מכלי בינה מלאכותית (Claude / Gemini / ChatGPT):
 "נסח מייל ארגוני מקצועי, ברור ולא מתנשא, הכולל את הנקודות הבאות…"`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
@@ -436,7 +472,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 2,
-          content: `הדביקו את הטקסט בכלי AI (Claude / Gemini / ChatGPT) ובקשו:
+          content: `הדביקו את הטקסט בכלי בינה מלאכותית (Claude / Gemini / ChatGPT) ובקשו:
 - ניתוח בהירות ואפקטיביות המסר.
 - זיהוי נקודות שעלולות להיות מבלבלות/מאיימות.
 - הצעה לניסוח מחדש לפי הקהל והפורמט (הנחיה, מדיניות, תזכיר).`,
@@ -519,7 +555,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 3,
-          content: `תארו אותה לכלי AI (Claude / Gemini / ChatGPT) עם הקשיים בה, ובקשו: "אל תציע לי פתרונות עדיין. עזור לי להבין מה צריך לבדוק, לשאול או לאבחן כדי לשפר את השגרה הזו."`,
+          content: `תארו אותה לכלי בינה מלאכותית (Claude / Gemini / ChatGPT) עם הקשיים בה, ובקשו: "אל תציע לי פתרונות עדיין. עזור לי להבין מה צריך לבדוק, לשאול או לאבחן כדי לשפר את השגרה הזו."`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
@@ -547,7 +583,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 2,
-          content: `הזינו לכלי AI (Claude / Gemini / ChatGPT) מידע רלוונטי:
+          content: `הזינו לכלי הבינה המלאכותית (Claude / Gemini / ChatGPT) מידע רלוונטי:
 - עובדים חדשים או ותיקים
 - נושאים שנוטים "לברוח" מהפגישה (משוב, תמיכה, עומסים)`,
           actions: [
@@ -582,7 +618,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 2,
-          content: `הזינו לכלי AI (Claude / Gemini / ChatGPT) את הצורך ובקשו שגרה שבועית קצרה (10–20 דקות) שמתאימה לו.
+          content: `הזינו לכלי הבינה המלאכותית (Claude / Gemini / ChatGPT) את הצורך ובקשו שגרה שבועית קצרה (10–20 דקות) שמתאימה לו.
 דוגמה: "אני מרגישה שאני עונה לאנשים כל השבוע בלי לתעדף. תעזור לי לבנות שגרת ניהול שבועית שתעזור לי להבין מה לעצור ומה להעביר לאחרים."`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
@@ -615,7 +651,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 3,
-          content: `בקשו מה-AI (Claude / Gemini / ChatGPT) לבנות שגרה קבועה הכוללת:
+          content: `בקשו מהבינה המלאכותית (Claude / Gemini / ChatGPT) לבנות שגרה קבועה הכוללת:
 📅 פורמט לפגישת תיאום תקופתית
 ✅ מעקב סטטוס משימות/החלטות
 📌 סיכום עם חלוקת אחריות ברורה`,
@@ -657,6 +693,9 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         {
           id: 2,
           content: "העלו 2–3 קורות חיים (אמיתיים או בדויים).",
+          actions: [
+            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
+          ],
         },
         {
           id: 3,
@@ -669,7 +708,6 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
-            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1ywm3YKKPwj9WniuGy54ysc7X0AzbsuN3?usp=sharing' },
           ],
         },
         {

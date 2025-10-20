@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { FileDown, ExternalLink, ChevronLeft, ChevronRight, Lightbulb } from "lucide-react";
+import { FileDown, ExternalLink, ChevronLeft, ChevronRight, Lightbulb, AlertTriangle } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +13,7 @@ export type CardAction = {
   url?: string;
   fileUrl?: string;
   color?: ActionColor;
+  forceBlock?: boolean; // Force button to be on new line even if it's the only button
 };
 
 // Sub-card for numbered instructions
@@ -21,6 +22,7 @@ export type SubCard = {
   content: string;
   actions?: CardAction[];
   isTip?: boolean;
+  customGradient?: string; // Custom gradient for special tip cards
 };
 
 // Instruction card type
@@ -133,11 +135,16 @@ export default function InstructionCarousel({
   }, [slideRefs, currentSlide, cards]);
 
   // Helper to render action buttons
-  const renderActionButtons = (actions?: CardAction[]) => {
+  const renderActionButtons = (actions?: CardAction[], isInline?: boolean) => {
     if (!actions || actions.length === 0) return null;
 
+    // Check if any button has forceBlock
+    const hasForceBlock = actions.some(action => action.forceBlock);
+    // If only one button and isInline is true and no forceBlock, render inline
+    const shouldBeInline = isInline && actions.length === 1 && !hasForceBlock;
+
     return (
-      <div className="flex gap-2 justify-start mt-2 flex-wrap">
+      <div className={shouldBeInline ? "flex gap-2 float-left ml-2" : "flex gap-2 justify-start mt-2 flex-wrap"}>
         {actions.map((action, actionIndex) => {
           const defaultColor: ActionColor = action.type === 'link' ? 'purple' : 'blue';
           const colorClass = ACTION_BUTTON_COLOR_CLASSES[action.color ?? defaultColor];
@@ -202,50 +209,56 @@ export default function InstructionCarousel({
                     </h3>
                     
                     {/* Sub-cards (numbered instructions or tip cards) */}
-                    {card.subCards.map((subCard) => (
-                      <Card 
-                        key={`${card.id}-${subCard.id}`}
-                        className={`border shadow-md overflow-hidden rounded-2xl ${
-                          subCard.isTip 
-                            ? 'border-blue-400/30' 
-                            : 'border-primary/20 bg-white'
-                        }`}
-                        style={subCard.isTip ? { background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' } : undefined}
-                      >
-                        <CardContent className="p-4">
-                          <div className="flex items-start gap-3">
-                            {subCard.isTip ? (
-                              <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center">
-                                <Lightbulb className="w-4 h-4 text-blue-600" />
+                    {card.subCards.map((subCard) => {
+                      const gradient = subCard.customGradient || 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)';
+                      const iconColor = subCard.customGradient ? 'text-green-600' : 'text-blue-600';
+                      const IconComponent = subCard.customGradient ? AlertTriangle : Lightbulb;
+                      
+                      return (
+                        <Card 
+                          key={`${card.id}-${subCard.id}`}
+                          className={`border shadow-md overflow-hidden rounded-2xl ${
+                            subCard.isTip 
+                              ? 'border-blue-400/30' 
+                              : 'border-primary/20 bg-white'
+                          }`}
+                          style={subCard.isTip ? { background: gradient } : undefined}
+                        >
+                          <CardContent className="p-4">
+                            <div className="flex items-start gap-3">
+                              {subCard.isTip ? (
+                                <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center">
+                                  <IconComponent className={`w-4 h-4 ${iconColor}`} />
+                                </div>
+                              ) : (
+                                <div className="w-7 h-7 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                                  {subCard.id}
+                                </div>
+                              )}
+                              <div className="flex-1">
+                                <p 
+                                  className={`text-base rtl font-medium whitespace-pre-wrap inline ${
+                                    subCard.isTip ? 'text-white' : 'text-foreground'
+                                  }`}
+                                  dangerouslySetInnerHTML={{ __html: subCard.content }}
+                                />
+                                {renderActionButtons(subCard.actions, true)}
                               </div>
-                            ) : (
-                              <div className="w-7 h-7 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
-                                {subCard.id}
-                              </div>
-                            )}
-                            <div className="flex-1">
-                              <p 
-                                className={`text-base rtl font-medium whitespace-pre-wrap ${
-                                  subCard.isTip ? 'text-white' : 'text-foreground'
-                                }`}
-                                dangerouslySetInnerHTML={{ __html: subCard.content }}
-                              />
-                              {renderActionButtons(subCard.actions)}
                             </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
                   </div>
                 ) : (
                   /* Regular card (intro card with just content) */
                   <Card className="border border-primary/20 bg-white shadow-md overflow-hidden rounded-2xl">
                     <CardContent className="p-5">
                       <p 
-                        className="text-base rtl text-foreground font-medium whitespace-pre-wrap"
+                        className="text-base rtl text-foreground font-medium whitespace-pre-wrap inline"
                         dangerouslySetInnerHTML={{ __html: card.content || '' }}
                       />
-                      {renderActionButtons(card.actions)}
+                      {renderActionButtons(card.actions, true)}
                     </CardContent>
                   </Card>
                 )}
