@@ -32,7 +32,16 @@ export default function SiteFooter({ className }: SiteFooterProps) {
     <footer className={cn("mt-auto py-6 border-t border-primary/10", className)}>
       <div className="container">
         <div className="flex flex-col space-y-4">
-          <div className="flex items-center justify-center rtl">
+          <div className="flex items-center justify-between rtl">
+            {/* Logo on the left */}
+            <div className="flex items-center">
+              <img 
+                src="/axio_logo.png" 
+                alt="Axioma Logo" 
+                className="h-16 w-auto"
+              />
+            </div>
+            
             {/* Timeline container - centered */}
             <div className="flex flex-col gap-3 z-10 flex-1">
               {/* Tasks timeline - centered */}
