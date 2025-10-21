@@ -198,7 +198,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
 - סוג התוכנית (שנתית / פרויקט / שיפור ממשקים / הטמעת מערכת ועוד)
 - אילוצים עיקריים (כוח אדם, תקציב, רגולציה)
 - יעדים כלליים שחשובים לכם (למשל: שיפור שירות, חדשנות, ביצועים)
-דייקו את המטרות והיעדים שיתיאמו תכנית העבודה שלכם`,
+דייקו את המטרות והיעדים שיתיאמו לתכנית העבודה שלכם`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
@@ -228,7 +228,7 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
           content: `בקשו מה-AI להציע עבור כל אחת מהמטרות שהגדרתם קודם:
 - משימות מרכזיות לביצוע 
 - לוחות זמנים כלליים
-- תלויות בין שלבים`,
+- בקשו שיבחן אם יש תלות בין השלבים השונים ובקשו שיצביע על כך`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
@@ -517,7 +517,6 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
-            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/drive/folders/1_UQc5Vh_P1Qb3DPPXxOOlfPUlbqaHYv8?usp=sharing' },
           ],
         },
         {
@@ -695,6 +694,9 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         {
           id: 2,
           content: "העלו 2–3 קורות חיים (אמיתיים או בדויים).",
+          actions: [
+            { type: 'download', label: 'קבצי קורות חיים פיקטיביים לתרגול', fileUrl: 'https://drive.google.com/drive/folders/1_UQc5Vh_P1Qb3DPPXxOOlfPUlbqaHYv8?usp=sharing' },
+          ],
         },
         {
           id: 3,
