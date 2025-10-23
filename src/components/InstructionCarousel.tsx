@@ -203,12 +203,14 @@ export default function InstructionCarousel({
                 ref={(el) => (slideRefs[index] = el)}
               >
                 {/* Card with subCards (title + numbered mini-cards) */}
-                {card.subCards && card.title ? (
+                {card.subCards ? (
                   <div className="space-y-3">
-                    {/* Subtask Title Header */}
-                    <h3 className="text-2xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
-                      {card.title}
-                    </h3>
+                    {/* Subtask Title Header - only render if title exists */}
+                    {card.title && (
+                      <h3 className="text-2xl font-bold text-right mb-3" style={{ color: '#00A1FF' }}>
+                        {card.title}
+                      </h3>
+                    )}
                     
                     {/* Sub-cards (numbered instructions or tip cards) */}
                     {card.subCards.map((subCard, subCardIndex) => {
