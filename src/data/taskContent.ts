@@ -118,7 +118,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 2,
-          content: `🔒 השתמשו רק במסמכים ציבוריים או בגרסאות נקיות מפרטים מזהים.`,
+          content: `🔒 שימו לב! השתמשו רק במסמכים ציבוריים או בגרסאות נקיות מפרטים מזהים.`,
           isTip: true,
           customGradient: 'linear-gradient(180deg, #49B78A 0%, #36AEAF 100%)',
         },
@@ -941,8 +941,8 @@ export const TASK_INSTRUCTIONS: Record<string, InstructionCard[]> = Object.fromE
 
 export const TASKS: Record<string, { title: string; shortTitle: string; description: string; fileUrl?: string }> = {
   "1": {
-    title: "חלק ראשון - איתור מסמכים השוואה ביניהם",
-    shortTitle: "איתור מסמכים השוואה ביניהם",
+    title: "חלק ראשון - איתור מסמכים והשוואה ביניהם",
+    shortTitle: "איתור מסמכים והשוואה ביניהם",
     description: "ניתוח השוואתי"
   },
   "2": {
