@@ -84,7 +84,7 @@ export default function TaskCarouselSection({
   };
 
   return (
-    <div className="px-4 max-w-6xl ml-auto">
+    <div className="w-full max-w-5xl ml-auto px-4">
       {/* Full-width Title Header */}
       {currentCardTitle && (
         <h3 className="text-2xl font-bold text-right mb-6 text-[#00A1FF]">
@@ -94,7 +94,7 @@ export default function TaskCarouselSection({
       
       <div className="flex gap-4 items-start">
         {/* Main Carousel */}
-        <div className="flex-1 max-w-3xl ml-auto">
+        <div className="flex-1 min-w-0">
           <InstructionCarousel 
             cards={carouselCardsWithoutTips}
             emblaApiRef={emblaApiRef}
@@ -122,7 +122,7 @@ export default function TaskCarouselSection({
 
         {/* Tips Section - appears to the left visually (after in HTML for RTL) */}
         {currentTipCards.length > 0 && (
-          <div className="w-56 flex-shrink-0 space-y-2.5 ml-6">
+          <div className="w-56 lg:w-64 flex-shrink-0 space-y-2.5">
             {currentTipCards.map(renderTipCard)}
           </div>
         )}

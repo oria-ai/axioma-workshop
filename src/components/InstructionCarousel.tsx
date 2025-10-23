@@ -188,7 +188,7 @@ export default function InstructionCarousel({
   };
 
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full">
       <div className="relative">
         <div 
           className="overflow-hidden rounded-lg transition-all duration-300" 
