@@ -84,7 +84,7 @@ export default function TaskCarouselSection({
   };
 
   return (
-    <div className="w-full max-w-5xl ml-auto px-4">
+    <div className="w-full px-4">
       {/* Full-width Title Header */}
       {currentCardTitle && (
         <h3 className="text-2xl font-bold text-right mb-6 text-[#00A1FF]">
