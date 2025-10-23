@@ -121,11 +121,9 @@ export default function TaskCarouselSection({
         </div>
 
         {/* Tips Section - appears to the left visually (after in HTML for RTL) */}
-        {currentTipCards.length > 0 && (
-          <div className="w-56 lg:w-64 flex-shrink-0 space-y-2.5">
-            {currentTipCards.map(renderTipCard)}
-          </div>
-        )}
+        <div className="w-56 lg:w-64 flex-shrink-0 space-y-2.5">
+          {currentTipCards.length > 0 && currentTipCards.map(renderTipCard)}
+        </div>
       </div>
     </div>
   );
