@@ -16,6 +16,43 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
   bgColor: string; 
   actions?: CardAction[];
 }>> = {
+  "0": [
+    {
+      id: 1,
+      content: `כדי לפתוח את ההתנסות ברוח יצירתית ושיתופית, תעצבו יחד דמות חזותית של הצוות המנצח שלכם ותוסיפו לה נופך אישי והומוריסטי בעזרת כלי בינה מלאכותית.
+
+תמונה אחת שווה אלף מילים, ובטח כשהיא של צוות מנצח!
+מטרה: התנסות חוויתית עםאחת מיכולות כלי הבינה המלאכותית היוצרת (GEN AI) - יצירת תמונה ועיבודה.`,
+      bgColor: "bg-blue-100",
+    },
+    {
+      id: 2,
+      title: "יצירת תמונת צוות עם AI",
+      bgColor: "bg-blue-100",
+      subCards: [
+        {
+          id: 2,
+          content: "צלמו את כל חברי הצוות ושימרו את התמונה בתיקייה שפתחתם במיוחד לטובת התנסות זו.",
+        },
+        {
+          id: 3,
+          content: "העלו את התמונה לאתר nano banana (או כל אתר אחר שאתם מכירים לעיבוד תמונה).",
+          actions: [
+            { type: 'link', label: 'Nano Banana', url: 'https://nanobanana.ai/he' },
+          ],
+        },
+        {
+          id: 4,
+          content: "שנו את הרקע של התמונה לבחירתכם, על ידי כיתוב בשורת הפרומט את מה שאתם מבקשים לשנות.",
+        },
+        {
+          id: 5,
+          content: "ננו בננה (Nano Banana) הוא שם נוסף שבו השתמשו למודל ליצירה ועריכת תמונות, שנקרא כעת Gemini 2.5 Flash Image.",
+          isTip: true,
+        },
+      ],
+    },
+  ],
   "1": [
     {
       id: 1,
@@ -182,7 +219,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
     "2": [
     {
       id: 1,
-      content: `במהלך סדרת המשימות תתנסו בכלי בינה מלאכותית שיאפשרו לכם להפוך מידע ותכנים מקצועיים לתובנות ברורות ולתכנית עבודה מעשית. תגדירו מטרות, תזהו משימות, תנתחו משאבים ותעדפו פעולות – ובסיום תפיקו דוח או מצגת מוכנה שמאפשרת יישום מהיר ומבוסס מידע.`,
+      content: `במסגרת סדרת המשימות תתנסו בשימוש בכלי AI ככלי תומך בקבלת החלטות ניהוליות שוטפות – ובפרט בתהליך בניית תכנית עבודה ותקציב. תעברו תהליך מדורג, שיסייע לכם לחדד מטרות, לתרגם אותן למשימות, לאמוד משאבים ולבצע תיעדוף – עד ליצירת תוצר יישומי שניתן להציג או להוציא לפועל.`,
       bgColor: "bg-blue-100",
     },
     {
@@ -193,28 +230,30 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         {
           id: 1,
           content: `בקשו מכלי ה-AI לעזור לכם לנסח מטרות ויעדים לתוכנית העבודה הבאה, לפי תחום האחריות שלכם.
-הזינו נתונים כלליים או מצגות / טיוטות קיימות במידה ויש. אם אין, כתבו: 
+הזינו נתונים כלליים או מצגות / טיוטות קיימות במידה ויש: 
 - תחום עיסוק היחידה
 - סוג התוכנית (שנתית / פרויקט / שיפור ממשקים / הטמעת מערכת ועוד)
 - אילוצים עיקריים (כוח אדם, תקציב, רגולציה)
-- יעדים כלליים שחשובים לכם (למשל: שיפור שירות, חדשנות, ביצועים)
-דייקו את המטרות והיעדים שיתיאמו לתכנית העבודה שלכם`,
+- יעדים כלליים שחשובים לכם (למשל: שיפור שירות, חדשנות, ביצועים)`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: false,
         },
         {
           id: 2,
           content: `🧠 טיפ: בקשו גם ניסוחים בסטנדרטים של SMART:
-Specific - S: מטרה ברורה וממוקדת, לא כללית או עמומה
-Measurable - M: ניתן למדוד הצלחה באופן כמותי או איכותי
-Achievable - A: המטרה אפשרית לביצוע, ריאלית
-Relevant - R: המטרה רלוונטית לתחום הפעולה או ליעדים הארגוניים
-Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
+S – Specific: מטרה ברורה וממוקדת, לא כללית או עמומה
+M – Measurable: ניתן למדוד הצלחה באופן כמותי או איכותי
+A – Achievable: המטרה אפשרית לביצוע, ריאלית
+R – Relevant: המטרה רלוונטית לתחום הפעולה או ליעדים הארגוניים
+T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           isTip: true,
+        },
+        {
+          id: 3,
+          content: `דייקו את המטרות והיעדים שיתיאמו לתכנית העבודה שלכם`,
         },
       ],
     },
@@ -226,15 +265,14 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
         {
           id: 1,
           content: `בקשו מה-AI להציע עבור כל אחת מהמטרות שהגדרתם קודם:
-- משימות מרכזיות לביצוע 
+- משימות מרכזיות לביצוע
 - לוחות זמנים כלליים
-- בקשו שיבחן אם יש תלות בין השלבים השונים ובקשו שיצביע על כך`,
+- תלויות בין שלבים`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: false,
         },
         {
           id: 2,
@@ -257,58 +295,22 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: false,
         },
         {
           id: 2,
-          content: `ניתן להוסיף הנחיה שיתחשב במגבלות תקציב (למשל "סך הכל תקציב: 1.5 מיליון ש"ח").`,
+          content: `💡 ניתן להוסיף הנחיה שיתחשב במגבלות תקציב (למשל "סך הכל תקציב: 1.5 מיליון ש"ח").`,
           isTip: true,
         },
       ],
     },
     {
       id: 5,
-      title: "סיוע בקבלת החלטות – מה נכנס ומה נדחה?",
+      title: "סיכום ויצירת מצגת / דוח הנהלה",
       bgColor: "bg-blue-100",
       subCards: [
         {
           id: 1,
-          content: `בקשו מה-AI לנתח אילו משימות הן קריטיות, ואילו ניתן לדחות או לצמצם, בהתאם לשיקולים כמו:
-- השפעה גבוהה מול מאמץ
-- מגבלות כוח אדם
-- חשיבות אסטרטגית`,
-          actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
-          ],
-          isTip: false,
-        },
-        {
-          id: 2,
-          content: `📊בקשו שיבנה טבלת תעדוף (Impact vs. Effort matrix).`,
-          isTip: false,
-        },
-        {
-          id: 3,
-          content: `בקשו מה-AI לבנות את התוכנית מחדש תחת מגבלות חדשות (למשל: תקציב קוצץ ב-30%, זמן התקצר).`,
-          isTip: false,
-        },
-        {
-          id: 4,
-          content: `בקשו מה-AI להציע פורמט אקסל לתוכנית העבודה + תקציב`,
-          isTip: false,
-        },
-      ],
-    },
-    {
-      id: 6,
-      title: "סיכום ויצירת מצגת/דוח הנהלה",
-      bgColor: "bg-blue-100",
-      subCards: [
-        {
-          id: 1,
-          content: `בקשו מכלי ה-AI לנסח דוח מנהלים / טיוטת מצגת שכוללת:
+          content: `בקשו מכלי ה-AI לנסח עבורכם מצגת לתכנית העבודה שכוללת:
 - מטרות
 - משימות עיקריות
 - תכנון תקציבי
@@ -319,15 +321,37 @@ Time-bound - T: תחומה בזמן, עם מועד יעד ברור`,
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
           ],
-          isTip: false,
+        },
+      ],
+    },
+    {
+      id: 6,
+      title: "עיצוב מצגת",
+      bgColor: "bg-blue-100",
+      subCards: [
+        {
+          id: 1,
+          content: `לאחר שסיכמתם את התכנים עם כלי ה-AI, עברו ל-Gamma או ל-Genspark AI כדי לעצב מצגת מסודרת וברורה לתכנית העבודה שלכם.
+הזינו את תקציר התכנית, רשימת המשימות או התקציב – והמערכת תיצור עבורכם שקפים אוטומטיים עם עיצוב נקי ומודרני.`,
+          actions: [
+            { type: 'link', label: 'GAMMA', url: 'https://gamma.app/' },
+            { type: 'link', label: 'Genspark AI', url: 'https://www.genspark.ai/' },
+          ],
         },
         {
           id: 2,
-          content: `🖼 ניתן לבקש מצגת ב־Google Slides (ב-Gemini) או טקסט מוכן ל־PowerPoint.`,
-          actions: [
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', forceBlock: true },
-          ],
-          isTip: false,
+          content: `מה לבקש מה-AI של Gamma:
+- יצירת מצגת בת 5–8 שקפים
+- הדגשת מטרות, יעדים ומשימות עיקריות
+- שימוש באייקונים וגרפים בסיסיים להצגת נתונים
+- התאמת הפורמט למצגת הנהלה`,
+        },
+        {
+          id: 3,
+          content: `💡 טיפ לעיצוב:
+בחרו תבנית צבעים אחידה והימנעו מעומס טקסט.
+בכל שקף – משפט מפתח אחד או תרשים אחד בלבד.`,
+          isTip: true,
         },
       ],
     },
@@ -940,6 +964,11 @@ export const TASK_INSTRUCTIONS: Record<string, InstructionCard[]> = Object.fromE
 // (Removed) Padlet URLs and related button code
 
 export const TASKS: Record<string, { title: string; shortTitle: string; description: string; fileUrl?: string }> = {
+  "0": {
+    title: "משימת פתיחה",
+    shortTitle: "משימת פתיחה",
+    description: "יצירת תמונת צוות עם AI"
+  },
   "1": {
     title: "חלק ראשון - איתור מסמכים והשוואה ביניהם",
     shortTitle: "איתור מסמכים והשוואה ביניהם",

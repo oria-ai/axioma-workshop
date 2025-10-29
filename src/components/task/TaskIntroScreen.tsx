@@ -17,8 +17,9 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
     
     // Define split points - last words before the blue card for each task
     const splitMarkers: Record<string, string> = {
+      "0": "בעזרת כלי בינה מלאכותית.",
       "1": "ממסמכים מקצועיים.",
-      "2": "עבודה מעשית.",
+      "2": "תכנית עבודה ותקציב.",
       "3": "התקשורת הכתובה שלכם.",
       "4": "שגרות ניהול קיימות.",
       "5": "ושיחות משוב."

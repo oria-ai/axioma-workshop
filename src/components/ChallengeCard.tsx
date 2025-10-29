@@ -42,18 +42,18 @@ export default function ChallengeCard({
 }: ChallengeCardProps) {
   const [dialogOpen, setDialogOpen] = useState(false);
   
-  const colorClasses = {
-    blue: "from-incubator-blue/20 to-incubator-blue/5 hover:from-incubator-blue/30 hover:to-incubator-blue/10 border-incubator-blue/30",
-    purple: "from-incubator-purple/20 to-incubator-purple/5 hover:from-incubator-purple/30 hover:to-incubator-purple/10 border-incubator-purple/30",
-    orange: "from-incubator-orange/20 to-incubator-orange/5 hover:from-incubator-orange/30 hover:to-incubator-orange/10 border-incubator-orange/30",
-    teal: "from-incubator-teal/20 to-incubator-teal/5 hover:from-incubator-teal/30 hover:to-incubator-teal/10 border-incubator-teal/30",
+  const gradientColors = {
+    blue: { from: "#27A9E1", to: "#2191C2" },
+    purple: { from: "#5857E1", to: "#3E74D4" },
+    orange: { from: "#D3D82F", to: "#90C042" },
+    teal: { from: "#49B78A", to: "#36AEAF" },
   };
 
-  const iconColorClasses = {
-    blue: "bg-incubator-blue text-white",
-    purple: "bg-incubator-purple text-white",
-    orange: "bg-incubator-orange text-white",
-    teal: "bg-incubator-teal text-white",
+  const iconGradientColors = {
+    blue: { from: "#27A9E1", to: "#2191C2" },
+    purple: { from: "#5857E1", to: "#3E74D4" },
+    orange: { from: "#D3D82F", to: "#90C042" },
+    teal: { from: "#49B78A", to: "#36AEAF" },
   };
   
   const handleCardClick = () => {
@@ -67,25 +67,30 @@ export default function ChallengeCard({
         whileTap={{ scale: 0.98 }}
         transition={{ type: "spring", stiffness: 500, damping: 15 }}
         className={cn(
-          "glass-card border p-6 rtl cursor-pointer bg-gradient-to-b shadow-lg rounded-xl",
-          colorClasses[color],
+          "border p-6 rtl cursor-pointer shadow-lg rounded-2xl text-white",
           className
         )}
+        style={{
+          background: `linear-gradient(180deg, ${gradientColors[color].from} 0%, ${gradientColors[color].to} 100%)`,
+          borderRadius: '18px'
+        }}
         onClick={handleCardClick}
       >
-        <div className="flex items-center gap-4 mb-4">
-          <div className={cn(
-            "w-12 h-12 rounded-xl flex items-center justify-center",
-            iconColorClasses[color]
-          )}>
+        {/* Card layout: icon centered at top, then title, then subtitle */}
+        <div className="flex flex-col items-center text-center">
+          {/* Icon */}
+          <div 
+            className="w-12 h-12 rounded-full flex items-center justify-center mb-4 bg-white text-gray-700"
+          >
             {icon}
           </div>
-          <div className="flex flex-col">
-            <h3 className="text-xl font-bold">{title}</h3>
-            <p className="text-sm text-muted-foreground">{subtitle}</p>
-          </div>
+          {/* Title */}
+          <h3 className="text-xl font-bold mb-2">{title}</h3>
+          {/* Subtitle */}
+          <p className="text-base mb-3">{subtitle}</p>
+          {/* Description */}
+          <p className="text-sm leading-relaxed">{description}</p>
         </div>
-        <p className="text-muted-foreground">{description}</p>
       </motion.div>
       
       <ChallengeDialog
