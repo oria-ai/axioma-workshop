@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
-  Rocket, Server, Zap, ChevronsUp, Lightbulb
+  Rocket, Zap, ChevronsUp, Lightbulb
 } from "lucide-react";
-import Header from "@/components/Header";
-import BlobBackground from "@/components/BlobBackground";
-import SiteHeader, { Step } from "@/components/SiteHeader";
+import TaskHeader from "@/components/task/TaskHeader";
+import SiteFooter from "@/components/SiteFooter";
 import ChallengeCard from "@/components/ChallengeCard";
-import { ReactNode } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
@@ -30,27 +28,10 @@ interface Challenge {
   };
 }
 
-// Extend the Step interface to include the icon property
-interface ExtendedStep extends Step {
-  icon?: ReactNode;
-  visited?: boolean;
-}
-
 export default function Challenge() {
   const navigate = useNavigate();
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [pendingChallenge, setPendingChallenge] = useState<Challenge | null>(null);
-  
-  // Define the application steps for the workshop flow
-  const steps: ExtendedStep[] = [
-    { id: 1, name: "הסבר", path: "/workshop", visited: true },
-    { id: 2, name: "האתגר", path: "/challenge", visited: true },
-    { id: 3, name: "ניתוח הבעיה", path: "/process", icon: <img src="/1.png" alt="חכם" className="w-10 h-10 rounded-full object-cover" />, visited: false },
-    { id: 4, name: "פריצת גבולות", path: "/process?bot=creativity", icon: <img src="/2.png" alt="פריצת גבולות" className="w-10 h-10 rounded-full object-cover" />, visited: false },
-    { id: 5, name: "ניסויים וקסמים", path: "/process?bot=decision", icon: <img src="/3.png" alt="ניסויים וקסמים" className="w-10 h-10 rounded-full object-cover" />, visited: false },
-    { id: 6, name: "סיפורים קצרים", path: "/process?bot=refinement", icon: <img src="/4.png" alt="סיפורים קצרים" className="w-10 h-10 rounded-full object-cover" />, visited: false },
-    { id: 7, name: "שופטת", path: "/summary", icon: <img src="/5.png" alt="סיפורים קצרים" className="w-10 h-10 rounded-full object-cover" />, visited: false },    ];
-  
   // Real challenge data with use cases and solution examples
   const challengeExamples: Challenge[] = [
     {
@@ -191,41 +172,55 @@ export default function Challenge() {
   };
   
   return (
-    <BlobBackground>
-      <SiteHeader steps={steps} currentStepId={2} />
+    <div 
+      className="min-h-screen relative" 
+      dir="rtl"
+    >
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/bg2.png')" }}
+      />
       
-      <div className="container min-h-screen px-4 py-2 flex flex-col rtl">
-        <Header 
-          title="הגדירו אתגר" 
-          subtitle={[
-            "לחצו על שמות נושאי האתגרים למידע נוסף ולתחילת התהליך",
-            "שימו לב - אתגר ולא פתרון. הגדירו את הבעיה ולא את הדרך לפתרון.",
-            'לדוגמא - "שיפור שיתופי פעולה בין אגפים" ולא "בניית פורטל לשיתוף מידע".'
-          ]}
-          className="py-4"
-        />
-        
-        <div className="flex-1 py-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {challengeExamples.map((challenge) => (
-              <ChallengeCard
-                key={challenge.id}
-                id={challenge.id}
-                title={challenge.title}
-                subtitle={challenge.subtitle}
-                description={challenge.description}
-                detailedDescription={challenge.detailedDescription}
-                ask={challenge.ask}
-                icon={challenge.icon}
-                color={challenge.color}
-                onClick={() => handleChallengeSelect(challenge)}
-                useCase={challenge.useCase}
-                solutionExample={challenge.solutionExample}
-                isOpenChallenge={challenge.id === "open-challenge"}
-              />
-            ))}
+      <div className="relative z-10">
+        <TaskHeader />
+
+        <div className="container min-h-[calc(100vh-5.5rem)] px-4 py-2 flex flex-col">
+          <div className="text-center py-4">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#192846' }}>
+              הגדירו אתגר
+            </h1>
+            <div className="text-lg leading-relaxed font-semibold max-w-3xl mx-auto" style={{ color: '#192846' }}>
+              <p className="mb-1">לחצו על שמות נושאי האתגרים למידע נוסף ולתחילת התהליך</p>
+              <p className="mb-1">שימו לב - אתגר ולא פתרון. הגדירו את הבעיה ולא את הדרך לפתרון.</p>
+              <p>לדוגמא - "שיפור שיתופי פעולה בין אגפים" ולא "בניית פורטל לשיתוף מידע".</p>
+            </div>
+          </div>
+          
+          <div className="flex-1 py-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {challengeExamples.map((challenge) => (
+                <ChallengeCard
+                  key={challenge.id}
+                  id={challenge.id}
+                  title={challenge.title}
+                  subtitle={challenge.subtitle}
+                  description={challenge.description}
+                  detailedDescription={challenge.detailedDescription}
+                  ask={challenge.ask}
+                  icon={challenge.icon}
+                  color={challenge.color}
+                  onClick={() => handleChallengeSelect(challenge)}
+                  useCase={challenge.useCase}
+                  solutionExample={challenge.solutionExample}
+                  isOpenChallenge={challenge.id === "open-challenge"}
+                />
+              ))}
+            </div>
           </div>
         </div>
+
+        <SiteFooter />
       </div>
 
       {/* Challenge Change Confirmation Dialog */}
@@ -248,6 +243,6 @@ export default function Challenge() {
           </div>
         </DialogContent>
       </Dialog>
-    </BlobBackground>
+    </div>
   );
 }

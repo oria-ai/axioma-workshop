@@ -88,13 +88,15 @@ export default function OldWorkshop() {
           <img 
             src="/maarach.png" 
               alt="המערך הדיגיטל הלאומי" 
-              className="h-12 w-auto"
+              className="h-12 w-auto cursor-pointer"
+              onClick={() => navigate('/')}
           />
             <div className="h-8 w-px bg-gray-300" />
           <img 
             src="/isra_ractangle.png" 
             alt="ישראל דיגיטלית" 
-              className="h-12 w-auto"
+              className="h-12 w-auto cursor-pointer"
+              onClick={() => navigate('/')}
             />
           </div>
         </div>
@@ -166,11 +168,14 @@ export default function OldWorkshop() {
           <div className="flex justify-center gap-6 flex-wrap max-w-6xl mx-auto mb-8">
             {botCards.slice(0, 4).map((bot) => (
               <div key={bot.id} className="w-[240px]">
-                <div className="relative bg-white rounded-xl shadow-lg overflow-hidden h-full min-h-[380px] flex flex-col">
-                  {/* Number badge - top right */}
+                <div className="relative bg-white shadow-lg overflow-hidden h-full min-h-[380px] flex flex-col">
+                  {/* Number badge - top right corner, square with bottom-left radius */}
                   <div 
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm z-10"
-                    style={{ backgroundColor: '#3EB29F' }}
+                    className="absolute top-0 right-0 w-6 h-6 flex items-center justify-center font-bold text-sm z-10 bg-white"
+                    style={{ 
+                      color: '#3EB29F',
+                      borderBottomLeftRadius: '7px'
+                    }}
                   >
                     {bot.id}
                   </div>
@@ -243,17 +248,11 @@ export default function OldWorkshop() {
         
         {/* Section 4: Judge and Timer */}
         <div className="mb-8">
-          <div className="flex justify-center items-start gap-8 flex-wrap mb-12">
+          <div className="flex justify-center items-center gap-8 flex-wrap mb-12">
             {/* Judge Card - 5th Bot */}
             <div className="w-[240px]">
-              <div className="relative bg-white rounded-xl shadow-lg overflow-hidden h-full min-h-[380px] flex flex-col">
-                {/* Number badge - top right */}
-                <div 
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm z-10"
-                  style={{ backgroundColor: '#3EB29F' }}
-                >
-                  {botCards[4].id}
-                </div>
+              <div className="relative bg-white shadow-lg overflow-hidden h-full min-h-[380px] flex flex-col">
+                {/* No number badge for 5th bot */}
                 
                 {/* Bot Image - Full width top part */}
                 <div className="w-full h-52 relative overflow-hidden bg-gray-50 flex items-center justify-center">

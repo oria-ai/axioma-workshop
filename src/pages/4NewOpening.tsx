@@ -40,13 +40,15 @@ export default function NewOpening() {
               <img 
                 src="/maarach.png" 
                 alt="המערך הדיגיטל הלאומי" 
-                className="h-12 w-auto"
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
               />
               <div className="h-8 w-px bg-gray-300" />
               <img 
                 src="/isra_ractangle.png" 
                 alt="ישראל דיגיטלית" 
-                className="h-12 w-auto"
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
               />
             </div>
           </div>

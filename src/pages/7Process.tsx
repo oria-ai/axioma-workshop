@@ -7,9 +7,9 @@ import Bot2Background from "@/components/Bot2Background";
 import AnimatedButton from "@/components/AnimatedButton";
 import ChallengeSummary from "@/components/ChallengeSummary";
 import ChatInterface from "@/components/ChatInterface";
-import SiteHeader, { Step } from "@/components/SiteHeader";
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
+import SiteFooter from "@/components/SiteFooter";
 
 interface Message {
   content: string;
@@ -44,11 +44,6 @@ interface ChatInterfaceProps {
   className?: string;
 }
 
-// Extend the Step interface to include the icon property
-interface ExtendedStep extends Step {
-  icon?: ReactNode;
-  visited?: boolean;
-}
 
 export default function Process() {
   const navigate = useNavigate();
@@ -84,19 +79,13 @@ export default function Process() {
   const [currentStep, setCurrentStep] = useState(getInitialStep());
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   
-  // Determine which steps have been visited
-  const getApplicationSteps = () => {
-    return [
-      { id: 1, name: "הסבר", path: "/intro", visited: true },
-      { id: 2, name: "האתגר", path: "/challenge", visited: true },
-      { id: 3, name: "ניתוח הבעיה", path: "/process", icon: <img src="/1.png" alt="חכם" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 0 || completedSteps.includes(0) },
-      { id: 4, name: "פריצת גבולות", path: "/process?bot=creativity", icon: <img src="/2.png" alt="פריצת גבולות" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 1 || completedSteps.includes(1) },
-      { id: 5, name: "ניסויים וקסמים", path: "/process?bot=decision", icon: <img src="/3.png" alt="ניסויים וקסמים" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 2 || completedSteps.includes(2) },
-      { id: 6, name: "סיפורים קצרים", path: "/process?bot=refinement", icon: <img src="/4.png" alt="סיפורים קצרים" className="w-10 h-10 rounded-full object-cover" />, visited: currentStep >= 3 || completedSteps.includes(3) },
-      { id: 7, name: "שופטת", path: "/summary", icon: <img src="/5.png" alt="סיפורים קצרים" className="w-10 h-10 rounded-full object-cover" />, visited: false },    ];
-  };
-  
-  const [applicationSteps, setApplicationSteps] = useState<ExtendedStep[]>(getApplicationSteps());
+  const botSteps = [
+    { id: 0, name: "ניתוח הבעיה", path: "/process", image: "/1.png" },
+    { id: 1, name: "פריצת גבולות", path: "/process?bot=creativity", image: "/2.png" },
+    { id: 2, name: "ניסויים וקסמים", path: "/process?bot=decision", image: "/3.png" },
+    { id: 3, name: "סיפורים קצרים", path: "/process?bot=refinement", image: "/4.png" },
+    { id: 4, name: "שופטת", path: "/summary", image: "/5.png" }
+  ];
   
   useEffect(() => {
     const newStep = getInitialStep();
@@ -159,13 +148,6 @@ export default function Process() {
     };
   }, [getBotParam]);
   
-  // Update application steps when current step or completed steps change
-  useEffect(() => {
-    setApplicationSteps(getApplicationSteps());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStep, completedSteps]);
-  
-  const currentAppStep = 3 + currentStep;
   
   useEffect(() => {
     const savedChallenge = localStorage.getItem("ideaIncubatorChallenge");
@@ -183,7 +165,7 @@ export default function Process() {
       header: "ניתוח הבעיה",
       description: "אני מומחית לאפיון וזיהוי בעיות שורש ארגוניות. אני כאן כדי לעזור לכם לזהות ולזקק את האתגר שאתם רוצים לטפל בו ולהגיע לשורש של הבעיה",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/1.png" alt="חכם" className="w-full h-full object-cover rounded-full" />
+              <img src="/m1.png" alt="חכם" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "question" as const,
       initialMessage: `מוכנים לצאת לדרך? אני כאן כדי לעזור לכם לזהות את הבעיה, לפרק אותה לחלקים קטנים ולהגיע לשורש שלה. בואו נתחיל לדבר על האתגר שבחרתם. יחד נפרק אותו לגורמים, נזהה את השורש האמיתי ונכין את הקרקע לפתרון. 
@@ -198,7 +180,7 @@ export default function Process() {
       header: "המומחה לפריצת גבולות",
       description: "אין מכשול שאני לא יכול לעקוף, אין בעיה שאין לה פתרון. אני מסתגל לכל מצב, חושב אחרת, ומוצא דרכים חכמות וישימות גם כשנראה שאין דרך.",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/2.png" alt="המומחה לפריצת גבולות" className="w-full h-full object-cover rounded-full" />
+              <img src="/m2.png" alt="המומחה לפריצת גבולות" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "creativity" as const,
       initialMessage: `זה הרגע לשבור מוסכמות ולפתוח את הראש. אין מגבלות ואין חוקים – כל רעיון, אפילו הכי פרוע, יכול להוביל לפתרון מבריק. בואו ניתן לדמיון להשתולל!
@@ -215,7 +197,7 @@ export default function Process() {
       description: "אומנם אני נראה תמים, אבל כשזה מגיע לפיילוט המשנה משתנה. אני בונה גרסה ראשונית לבחינת הפתרונות, בודק, משפר, ומתקדם צעד אחר צעד עד שייצאו מים מן הסלע.",
       additionalInfo: "תוצר סופי - MVP",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/3.png" alt="המומחה לניסויים וקסמים" className="w-full h-full object-cover rounded-full" />
+              <img src="/m3.png" alt="המומחה לניסויים וקסמים" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "decision" as const,
       initialMessage: `עכשיו מגיע החלק הכיפי – הופכים רעיונות למשהו מוחשי. לא צריך משהו מושלם, רק מודל קטן ומהיר שימחיש איך הפתרון שלכם עובד - נהפוך את הרעיון לשרטוט, סיפור מצחיק או כל דבר שיוכל להראות איך הוא עובד. 
@@ -232,7 +214,7 @@ export default function Process() {
       description: "אני לא שואלת הרבה, אבל מספרת סיפורים מעולה, אני כאן לבנות סטוריטלינג שיהפוך את הרעיון שלכם למסע שמשאיר חותם ורתם כל שותף וממשק בדרך.",
       additionalInfo: "תוצר סופי - סיכום מוכן לעריכת מצגת בGAMMA",
       icon: <div className="w-full h-full flex items-center justify-center">
-              <img src="/4.png" alt="המומחית לסיפורים קצרים" className="w-full h-full object-cover rounded-full" />
+              <img src="/m4.png" alt="המומחית לסיפורים קצרים" className="w-full h-full object-cover rounded-full" />
             </div>,
       botType: "refinement" as const,
       initialMessage: `הפתרון שלכם מדהים. בואו נבנה יחד נאום מנצח שיספר את הסיפור כולו בכמה שניות. תחשבו שאתם מדברים עם מישהו, ונותנים לו בדיוק את מה שהוא צריך כדי להבין הכל.
@@ -423,15 +405,83 @@ export default function Process() {
   const BackgroundComponent = DiagonalBackground;
   
   return (
-    <BackgroundComponent 
-      useBlobStyle={true}
-      primaryColor={currentStepData.primaryColor} 
-      secondaryColor="#ffffff" 
-      backgroundImage={currentStepData.backgroundImage}
-    >
-      <SiteHeader steps={applicationSteps} currentStepId={currentAppStep} />
+    <div className="min-h-screen relative" dir="rtl">
+      {/* Background image - always full opacity */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/bg2.png')" }}
+      />
       
-      <div className="container min-h-[calc(100vh-64px)] flex flex-col rtl">
+      <div className="relative z-10">
+        {/* Header with bot navigation */}
+        <header 
+          className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-3"
+        >
+        <div className="flex items-center justify-between h-full gap-8 ltr">
+          {/* Empty space on the left for balance */}
+          <div className="w-[200px]"></div>
+
+          {/* Bot navigation in the center */}
+          <div className="hidden md:flex items-center gap-4 absolute left-1/2 transform -translate-x-1/2">
+            {/* 5th bot - Conclusion/Summary */}
+            <div className="flex flex-col items-center gap-1">
+              <div className="w-10 h-10 rounded-full overflow-hidden">
+                <img 
+                  src="/5.png" 
+                  alt="שופטת"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-[10px] font-medium text-gray-700 whitespace-nowrap">שופטת</span>
+            </div>
+
+            {/* Separator */}
+            <div className="h-10 w-px bg-gray-300 mx-1" />
+            
+            {/* First 4 bots in reverse order for RTL display */}
+            {[...botSteps.slice(0, 4)].reverse().map((bot) => (
+              <div
+                key={bot.id}
+                className={`flex flex-col items-center gap-1 transition-all ${
+                  currentStep === bot.id
+                    ? 'opacity-100'
+                    : 'opacity-70'
+                }`}
+              >
+                <div className={`w-10 h-10 rounded-full overflow-hidden ${currentStep === bot.id ? 'ring-2 ring-[#3EB29F] ring-offset-1' : ''}`}>
+                  <img 
+                    src={bot.image} 
+                    alt={bot.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="text-[10px] font-medium text-gray-700 whitespace-nowrap">{bot.name}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Logos on the right */}
+          <div className="flex items-center gap-4">
+            <img 
+              src="/maarach.png" 
+              alt="המערך הדיגיטל הלאומי" 
+              className="h-12 w-auto cursor-pointer"
+              onClick={() => navigate('/')}
+            />
+            <div className="h-8 w-px bg-gray-300" />
+            <img 
+              src="/isra_ractangle.png" 
+              alt="ישראל דיגיטלית" 
+              className="h-12 w-auto cursor-pointer"
+              onClick={() => navigate('/')}
+            />
+          </div>
+        </div>
+      </header>
+      
+      <div className="flex overflow-x-hidden min-h-[calc(100vh-5.5rem)]">
+        <div className="flex-1 p-6 overflow-x-hidden">
+      <div className="container flex flex-col rtl">
         <div className="flex flex-col md:flex-row gap-8 pt">
           {/* Right side content */}
           <div className="md:w-1/4">
@@ -499,6 +549,11 @@ export default function Process() {
           </div>
         </div>
       </div>
-    </BackgroundComponent>
+        </div>
+      </div>
+      
+      <SiteFooter />
+      </div>
+    </div>
   );
 }
