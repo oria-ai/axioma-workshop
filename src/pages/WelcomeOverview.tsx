@@ -66,14 +66,14 @@ export default function WelcomeOverview() {
                      borderRadius: '18px'
                    }}
                  >
-                   {/* Icon */}
-                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                     <img 
-                       src="/ai_icon.png" 
-                       alt="AI icon" 
-                       className="w-5 h-5"
-                     />
-                   </div>
+                  {/* Icon */}
+                  <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <img 
+                      src="/gamma.svg" 
+                      alt="AI icon" 
+                      className="w-5 h-5"
+                    />
+                  </div>
                    
                    <div className="relative z-10 pt-12">
                      <h2 className="text-xl font-bold mb-3 text-right">
@@ -98,14 +98,14 @@ export default function WelcomeOverview() {
                      borderRadius: '18px'
                    }}
                  >
-                   {/* Icon */}
-                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                     <img 
-                       src="/hill_icon.png" 
-                       alt="Tasks icon" 
-                       className="w-5 h-5"
-                     />
-                   </div>
+                  {/* Icon */}
+                  <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <img 
+                      src="/hill.svg" 
+                      alt="Tasks icon" 
+                      className="w-5 h-5"
+                    />
+                  </div>
                    
                    <div className="relative z-10 pt-12">
                      <h2 className="text-xl font-bold mb-3 text-right">

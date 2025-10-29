@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Lightbulb, Zap, Rocket, ChevronsUp, ArrowLeft, ArrowDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import SiteFooter from "@/components/SiteFooter";
 
 
 const challenges = [
@@ -28,7 +29,7 @@ const challenges = [
   {
     title: "אתגר פתוח",
     subtitle: "זיהוי אתגר מערכתי",
-    icon: <Lightbulb size={24} />,
+    icon: <img src="/tip.svg" alt="tip" className="w-6 h-6" />,
     gradient: { from: "#27A9E1", to: "#2191C2" }
   }
 ];
@@ -37,7 +38,7 @@ const challenges = [
 const botCards = [
   { 
     id: 1, 
-    name: "המומחה לניתוח הבעיה", 
+    name: "המומחית לניתוח הבעיה", 
     subtitle: "אני מומחית לאפיון וזיהוי בעיות שורש ארגוניות. אני כאן כדי לעזור לכם לזהות ולזקק את האתגר שאתם רוצים לטפל בו ולהגיע לשורש של הבעיה"
   },
   { 
@@ -52,7 +53,7 @@ const botCards = [
   },
   { 
     id: 4, 
-    name: "המומחה לסיפורים קצרים", 
+    name: "המומחית לסיפורים קצרים", 
     subtitle: "אני לא שואלת הרבה, אבל מספרת סיפורים מעולה, אני כאן לבנות סטוריטלינג שיהפוך את הרעיון שלכם למסע שמשאיר חותם ורתם כל שותף וממשק בדרך."
   },
   { 
@@ -66,6 +67,26 @@ export default function OldWorkshop() {
   const navigate = useNavigate();
   const [showGammaDialog, setShowGammaDialog] = useState(false);
   const [showDesignThinkingDialog, setShowDesignThinkingDialog] = useState(false);
+  
+  // Refs for each section
+  const section1Ref = useRef<HTMLDivElement>(null);
+  const section2Ref = useRef<HTMLDivElement>(null);
+  const section3Ref = useRef<HTMLDivElement>(null);
+  const section4Ref = useRef<HTMLDivElement>(null);
+  
+  // Scroll to section function
+  const scrollToSection = (ref: React.RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      const headerOffset = 50; // Smaller offset = scroll more
+      const elementPosition = ref.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
   
   // Bot image placeholders mapped by ID
   const botIcons: Record<number, string> = {
@@ -104,7 +125,7 @@ export default function OldWorkshop() {
       
       <div className="container min-h-screen rtl relative p-0 m-0 max-w-none z-10 py-8">
         {/* Section 1: Find the Challenge */}
-        <div className="mb-8">
+        <div ref={section1Ref} className="mb-8">
           <div className="text-center mb-6">
             <h2 className="text-3xl font-bold mb-4 text-[#555AE0]">
               מצאו את האתגר
@@ -140,7 +161,10 @@ export default function OldWorkshop() {
           
           {/* Longer Minimal Arrow */}
           <div className="flex justify-center mb-12">
-            <div className="flex flex-col items-center">
+            <div 
+              className="flex flex-col items-center cursor-pointer hover:opacity-70 transition-opacity"
+              onClick={() => scrollToSection(section2Ref)}
+            >
               <div className="w-[2px] h-20 bg-black"></div>
               <ArrowDown className="w-6 h-6 text-black -mt-2" strokeWidth={1.5} />
             </div>
@@ -148,7 +172,7 @@ export default function OldWorkshop() {
         </div>
         
         {/* Section 2: AI Bots */}
-        <div className="mb-8">
+        <div ref={section2Ref} className="mb-8">
           <div className="text-center mb-6">
             <h2 className="text-3xl font-bold mb-4 text-[#555AE0]">
               נעים מאוד! סוכני AI
@@ -212,7 +236,10 @@ export default function OldWorkshop() {
           
           {/* Longer Minimal Arrow */}
           <div className="flex justify-center mb-12">
-            <div className="flex flex-col items-center">
+            <div 
+              className="flex flex-col items-center cursor-pointer hover:opacity-70 transition-opacity"
+              onClick={() => scrollToSection(section3Ref)}
+            >
               <div className="w-[2px] h-20 bg-black"></div>
               <ArrowDown className="w-6 h-6 text-black -mt-2" strokeWidth={1.5} />
             </div>
@@ -220,34 +247,34 @@ export default function OldWorkshop() {
         </div>
         
         {/* Section 3: Great Work */}
-        <div className="mb-8">
+        <div ref={section3Ref} className="mb-8">
           <div className="text-center mb-6">
             <h2 className="text-3xl font-bold mb-4 text-[#555AE0]">
               עבודה טובה חברים!
             </h2>
-            <p className="text-xl text-black">
-              אם סיימתם זה הזמן להפוך את הפיתרון שלכם למצגת. תוכלו להיעזר ב-{' '}
-              <span
-                className="font-bold cursor-pointer hover:opacity-80 transition-opacity text-[#555AE0]"
-                onClick={() => setShowGammaDialog(true)}
-              >
-                GAMMA
-              </span>
-              {' '}לבנות אותה בקלות
-            </p>
-          </div>
-          
-          {/* Longer Minimal Arrow */}
-           <div className="flex justify-center mb-12">
-            <div className="flex flex-col items-center">
-              <div className="w-[2px] h-20 bg-black"></div>
-              <ArrowDown className="w-6 h-6 text-black -mt-2" strokeWidth={1.5} />
+            <div className="text-xl text-black space-y-2">
+              <p className="font-bold">
+                אם סיימתם זה הזמן להפוך את הפיתרון שלכם למצגת.
+              </p>
+              <p className="font-bold">
+                תוכלו להיעזר ב-{' '}
+                <span
+                  className="cursor-pointer hover:opacity-80 transition-opacity text-[#555AE0]"
+                  onClick={() => setShowGammaDialog(true)}
+                >
+                  GAMMA
+                </span>
+                {' '}לבנות אותה בקלות.
+              </p>
+              <p>
+                כשתסיימו, שלחו את המצגת לשיפוט להכרזת המנצחים!
+              </p>
             </div>
           </div>
         </div>
         
         {/* Section 4: Judge and Timer */}
-        <div className="mb-8">
+        <div ref={section4Ref} className="mb-8">
           <div className="flex justify-center items-center gap-8 flex-wrap mb-12">
             {/* Judge Card - 5th Bot */}
             <div className="w-[240px]">
@@ -309,6 +336,8 @@ export default function OldWorkshop() {
           </div>
         </div>
       </div>
+
+      <SiteFooter />
 
       {/* Design Thinking Dialog */}
       <Dialog open={showDesignThinkingDialog} onOpenChange={setShowDesignThinkingDialog}>

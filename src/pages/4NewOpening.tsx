@@ -100,7 +100,7 @@ export default function NewOpening() {
                   {/* Icon - centered at top */}
                   <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4">
                     <img 
-                      src="/ai_icon.png" 
+                      src="/gamma.svg" 
                       alt="AI icon" 
                       className="w-7 h-7"
                     />
@@ -131,7 +131,7 @@ export default function NewOpening() {
                   {/* Icon - centered at top */}
                   <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4">
                     <img 
-                      src="/hill_icon.png" 
+                      src="/hill.svg" 
                       alt="Tasks icon" 
                       className="w-7 h-7"
                     />
