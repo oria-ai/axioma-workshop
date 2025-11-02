@@ -86,66 +86,64 @@ export default function NewOpening() {
 
               {/* Two Cards Section */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto w-full">
-                {/* Blue Gradient Card - קדימה במלוא העוצמה */}
+                {/* Blue Gradient Card */}
                 <motion.div
                   initial={{ opacity: 0, x: -50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.2 }}
-                  className="relative rounded-2xl p-6 text-white overflow-hidden flex flex-col items-center text-center"
+                  className="relative rounded-2xl p-6 text-white overflow-hidden"
                   style={{
                     background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)',
                     borderRadius: '18px'
                   }}
                 >
-                  {/* Icon - centered at top */}
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4">
+                  {/* Icon */}
+                  <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
                     <img 
                       src="/gamma.svg" 
                       alt="AI icon" 
-                      className="w-7 h-7"
+                      className="w-5 h-5"
                     />
                   </div>
                   
-                  {/* Title */}
-                  <h2 className="text-xl font-bold mb-2">
-                    קדימה במלוא העוצמה
-                  </h2>
-                  
-                  {/* Subtitle */}
-                  <p className="text-sm leading-relaxed">
-                    זה עוזר דיגיטלי שתוכנת במיוחד למשימה שלפניכם. הוא לא מבזבז זמן על הקדמות מיותרות. הוא מומחה אמיתי שמחכה שתתחילו להתייעץ איתו כדי להתניע את התהליך.
-                  </p>
+                  <div className="relative z-10 pt-12">
+                    <h2 className="text-xl font-bold mb-3 text-right">
+                      אז מה זה סוכן AI?
+                    </h2>
+                    <p className="text-base leading-relaxed text-right">
+                      זה עוזר דיגיטלי שתוכנת במיוחד למשימה שלפניכם. הוא לא מבזבז זמן על הקדמות מיותרות. הוא מומחה אמיתי שמחכה שתתחילו להתייעץ איתו כדי להתניע את התהליך.
+                    </p>
+                  </div>
                 </motion.div>
 
-                {/* Green Gradient Card - פרודוקטיביות 2.0 */}
+                {/* Green Gradient Card */}
                 <motion.div
                   initial={{ opacity: 0, x: 50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="relative rounded-2xl p-6 text-white overflow-hidden flex flex-col items-center text-center"
+                  className="relative rounded-2xl p-6 text-white overflow-hidden"
                   style={{
                     background: 'linear-gradient(180deg, #49B78A 0%, #36AEAF 100%)',
                     borderRadius: '18px'
                   }}
                 >
-                  {/* Icon - centered at top */}
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4">
+                  {/* Icon */}
+                  <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
                     <img 
                       src="/hill.svg" 
                       alt="Tasks icon" 
-                      className="w-7 h-7"
+                      className="w-5 h-5"
                     />
                   </div>
                   
-                  {/* Title */}
-                  <h2 className="text-xl font-bold mb-2">
-                    פרודוקטיביות 2.0
-                  </h2>
-                  
-                  {/* Subtitle */}
-                  <p className="text-sm leading-relaxed">
-                    במסע הזה נשתמש בתהליך שנקרא <span onClick={() => setShowDesignThinkingDialog(true)} className="font-bold cursor-pointer hover:opacity-80 transition-opacity underline">Design Thinking</span>, שכולו סביב יצירה של פתרונות חדשניים לאתגרי יום-יום. אנחנו נתקדם ביחד בארבעה שלבים, שבכל אחד מהם יחכה לכם סוכן מיוחד שיעזור לכם לפצח את האתגר.
-                  </p>
+                  <div className="relative z-10 pt-12">
+                    <h2 className="text-xl font-bold mb-3 text-right">
+                      המסע מתחיל!
+                    </h2>
+                    <p className="text-base leading-relaxed text-right">
+                      במסע הזה נשתמש בתהליך שנקרא <span onClick={() => setShowDesignThinkingDialog(true)} className="font-bold cursor-pointer hover:opacity-80 transition-opacity underline">Design Thinking</span>, שכולו סביב יצירה של פתרונות חדשניים לאתגרי יום-יום. אנחנו נתקדם ביחד בארבעה שלבים, שבכל אחד מהם יחכה לכם סוכן מיוחד שיעזור לכם לפצח את האתגר.
+                    </p>
+                  </div>
                 </motion.div>
               </div>
             </motion.div>
