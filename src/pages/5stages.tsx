@@ -11,19 +11,19 @@ const challenges = [
   {
     title: "קדימה במלוא העוצמה",
     subtitle: "שדרוג שירותים לתושבים",
-    icon: <Zap size={24} />,
+    icon: <img src="/fast.svg" alt="fast" className="w-5 h-7" />,
     gradient: { from: "#5857E1", to: "#3E74D4" }
   },
   {
     title: "פרודוקטיביות 2.0",
     subtitle: "שיפור תהליכים פנים - ארגוניים",
-    icon: <ChevronsUp size={24} />,
+    icon: <img src="/up.svg" alt="up" className="w-5 h-5" />,
     gradient: { from: "#49B78A", to: "#36AEAF" }
   },
   {
     title: "develop the delivery",
     subtitle: "פיתוח פתרונות ויישום חכם",
-    icon: <Rocket size={24} />,
+    icon: <img src="/rocket.svg" alt="rocket" className="w-6 h-6" />,
     gradient: { from: "#D3D82F", to: "#90C042" }
   },
   {
@@ -147,7 +147,7 @@ export default function OldWorkshop() {
                   }}
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-white text-gray-700 flex items-center justify-center flex-shrink-0 mb-2">
+                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mb-2">
                       {challenge.icon}
                   </div>
                   {/* Title */}

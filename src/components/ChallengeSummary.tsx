@@ -31,6 +31,7 @@ export default function ChallengeSummary({
   const [detailedDescription, setDetailedDescription] = useState<string>("");
   const [ask, setAsk] = useState<string>("");
   const [challengeId, setChallengeId] = useState<string>("");
+  const [subtitle, setSubtitle] = useState<string>("");
   const [useCase, setUseCase] = useState<UseCase | undefined>(undefined);
   const [solutionExample, setSolutionExample] = useState<SolutionExample | undefined>(undefined);
   
@@ -43,6 +44,7 @@ export default function ChallengeSummary({
           detailedDescription: storedDescription, 
           ask: storedAsk, 
           id: storedId,
+          subtitle: storedSubtitle,
           useCase: storedUseCase,
           solutionExample: storedSolutionExample
         } = JSON.parse(challengeData);
@@ -55,6 +57,9 @@ export default function ChallengeSummary({
         }
         if (storedId) {
           setChallengeId(storedId);
+        }
+        if (storedSubtitle) {
+          setSubtitle(storedSubtitle);
         }
         if (storedUseCase) {
           setUseCase(storedUseCase);
@@ -72,11 +77,13 @@ export default function ChallengeSummary({
   const getChallengeIcon = (): ReactNode => {
     // If we have a challenge ID, use it to determine the icon
     if (challengeId === "productivity") {
-      return <ChevronsUp size={24} />;
+      return <img src="/up.svg" alt="up" className="w-5 h-5" />;
     } else if (challengeId === "fast-forward") {
-      return <Zap size={24} />;
+      return <img src="/fast.svg" alt="fast" className="w-5 h-7" />;
     } else if (challengeId === "develop-delivery") {
-      return <Rocket size={24} />;
+      return <img src="/rocket.svg" alt="rocket" className="w-6 h-6" />;
+    } else if (challengeId === "open-challenge") {
+      return <img src="/tip.svg" alt="tip" className="w-6 h-6" />;
     } else if (challengeId === "cloud") {
       return <Server size={24} />;
     }
@@ -89,17 +96,19 @@ export default function ChallengeSummary({
     } else if (titleLower.includes("לקוח")) {
       return <Users size={24} />;
     } else if (titleLower.includes("חדשנות") || titleLower.includes("מוצרים")) {
-      return <Rocket size={24} />;
-    } else if (titleLower.includes("fast forward")) {
-      return <Zap size={24} />;
+      return <img src="/rocket.svg" alt="rocket" className="w-6 h-6" />;
+    } else if (titleLower.includes("fast forward") || titleLower.includes("קדימה במלוא העוצמה")) {
+      return <img src="/fast.svg" alt="fast" className="w-5 h-7" />;
     } else if (titleLower.includes("delivery") || titleLower.includes("develop")) {
-      return <Rocket size={24} />;
+      return <img src="/rocket.svg" alt="rocket" className="w-6 h-6" />;
     } else if (titleLower.includes("ענן") || titleLower.includes("cloud")) {
       return <Server size={24} />;
     } else if (titleLower.includes("פרודקטיביות") || titleLower.includes("productivity")) {
-      return <ChevronsUp size={24} />;
+      return <img src="/up.svg" alt="up" className="w-5 h-5" />;
     } else if (titleLower.includes("ייצור") || titleLower.includes("תהליכי")) {
       return <Factory size={24} />;
+    } else if (titleLower.includes("אתגר פתוח")) {
+      return <img src="/tip.svg" alt="tip" className="w-6 h-6" />;
     } else {
       return <Target size={24} />;
     }
@@ -113,6 +122,8 @@ export default function ChallengeSummary({
       return "purple";
     } else if (challengeId === "develop-delivery") {
       return "orange";
+    } else if (challengeId === "open-challenge") {
+      return "blue";
     } else if (challengeId === "cloud") {
       return "blue";
     }
@@ -136,9 +147,20 @@ export default function ChallengeSummary({
       return "purple";
     } else if (titleLower.includes("ייצור") || titleLower.includes("תהליכי")) {
       return "orange";
+    } else if (titleLower.includes("אתגר פתוח")) {
+      return "blue";
     }
     return "blue";
   };
+
+  const gradientColors = {
+    blue: { from: "#27A9E1", to: "#2191C2" },
+    purple: { from: "#5857E1", to: "#3E74D4" },
+    orange: { from: "#D3D82F", to: "#90C042" },
+    teal: { from: "#49B78A", to: "#36AEAF" },
+  };
+  
+  const currentColor = getChallengeColor();
 
   return (
     <>
@@ -150,10 +172,15 @@ export default function ChallengeSummary({
         onClick={() => setDialogOpen(true)}
       >
         <div className="flex items-center gap-4 mb-4">
-          <div className={cn(
-            "w-12 h-12 rounded-xl flex items-center justify-center",
-            `bg-incubator-${getChallengeColor()} text-white`
-          )}>
+          <div 
+            className="w-12 h-12 flex-shrink-0 rounded-full flex items-center justify-center bg-white"
+            style={{
+              border: `3px solid transparent`,
+              backgroundImage: `linear-gradient(white, white), linear-gradient(180deg, ${gradientColors[currentColor].from} 0%, ${gradientColors[currentColor].to} 100%)`,
+              backgroundOrigin: 'border-box',
+              backgroundClip: 'padding-box, border-box'
+            }}
+          >
             {getChallengeIcon()}
           </div>
           <h2 className={cn("text-xl font-bold", titleClassName)}>{title}</h2>
@@ -165,6 +192,7 @@ export default function ChallengeSummary({
         isOpen={dialogOpen}
         onOpenChange={setDialogOpen}
         title={title}
+        subtitle={subtitle}
         description={description}
         detailedDescription={detailedDescription}
         icon={getChallengeIcon()}
@@ -174,6 +202,7 @@ export default function ChallengeSummary({
         useCase={useCase}
         solutionExample={solutionExample}
         id={challengeId || "default-id"}
+        isOpenChallenge={challengeId === "open-challenge"}
       />
     </>
   );

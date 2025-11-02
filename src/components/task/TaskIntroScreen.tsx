@@ -66,7 +66,7 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
                   <Lightbulb className="h-4 w-4" style={{ color: '#5857E1' }} />
                 </div>
                 <h3 className="text-xl font-bold text-white text-right">
-                  מה תעשו במשימות?
+                  {taskId === "0" ? "מה תעשו במשימה?" : "מה תעשו במשימות?"}
                 </h3>
               </div>
               <p className="text-white text-right text-base leading-relaxed whitespace-pre-wrap">

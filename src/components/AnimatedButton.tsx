@@ -1,5 +1,5 @@
 
-import { ButtonHTMLAttributes, ReactNode } from "react";
+import { ButtonHTMLAttributes, ReactNode, forwardRef } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,7 @@ interface AnimatedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconPosition?: "left" | "right";
 }
 
-export default function AnimatedButton({
+const AnimatedButton = forwardRef<HTMLButtonElement, AnimatedButtonProps>(({
   children,
   variant = "primary",
   size = "md",
@@ -19,7 +19,7 @@ export default function AnimatedButton({
   iconPosition = "left",
   className,
   ...props
-}: AnimatedButtonProps) {
+}, ref) => {
   const baseClass = {
     primary: "btn-primary",
     secondary: "btn-secondary",
@@ -34,6 +34,7 @@ export default function AnimatedButton({
 
   return (
     <motion.button
+      ref={ref}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       className={cn(baseClass, sizeClass, "rtl flex items-center justify-center gap-2", className)}
@@ -49,4 +50,8 @@ export default function AnimatedButton({
       )}
     </motion.button>
   );
-}
+});
+
+AnimatedButton.displayName = "AnimatedButton";
+
+export default AnimatedButton;

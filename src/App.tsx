@@ -7,16 +7,14 @@ import { AnimatePresence } from "framer-motion";
 import ScrollToTop from "./components/ScrollToTop";
 
 // Pages
-import OldWorkshop from "./pages/5stages"; // Import OldWorkshop
-import NewOpening from "./pages/4NewOpening"; // Import NewOpening
+import OldWorkshop from "./pages/5stages";
+import NewOpening from "./pages/4NewOpening";
 import Challenge from "./pages/6Challenge";
 import Process from "./pages/7Process";
 import Summary from "./pages/8Summary";
 import NotFound from "./pages/NotFound";
-import Welcome from "./pages/1Welcome";
 import Task from "./pages/3Task";
-import MissionOverview from "./pages/2Overview"; // Import the new page
-import WelcomeOverview from "./pages/WelcomeOverview"; // Import the new combined page
+import WelcomeOverview from "./pages/1Welcome";
 
 // Create a client
 const queryClient = new QueryClient();
@@ -33,8 +31,6 @@ const App = () => (
           <Routes>
             {/* Task/Mission Flow */}
             <Route path="/" element={<WelcomeOverview />} />
-            <Route path="/welcome" element={<Welcome />} />
-            <Route path="/mission-overview" element={<MissionOverview />} />
             <Route path="/task/:taskId" element={<Task />} />
             
             {/* Workshop Flow */}

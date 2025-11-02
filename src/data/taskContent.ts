@@ -7,6 +7,18 @@ export const newlineToBr = (s: string) =>
     .replace(/\n{2,}/g, "<br><br>")
     .replace(/\n/g, "<br>");
 
+// Centralized tooltips for AI tools
+export const TOOL_TOOLTIPS: Record<string, string> = {
+  'perplexity': 'מנוע חיפוש חכם שמחזיר תשובות קצרות וברורות עם מקורות אמינים, חוסך זמן בחיפוש מידע.',
+  'chatgpt': 'כלי גמיש ורב־שימושי, מתאים גם לשיחה יומיומית וגם ליצירת תוצרים פרקטיים (מסמכים, סיכומים, טבלאות) במהירות.',
+  'claude': '"עוזר אישי" רגיש וברור, מצטיין בניתוח והבנה של מסמכים ארוכים ומורכבים, ויודע להסביר בצורה "אנושית".',
+  'gemini': 'כלי של גוגל, משתלב היטב עם Gmail, Docs וDrive, ומאפשר עבודה נוחה עם מידע, טקסטים ותמונות במקום אחד.',
+  'notebooklm': 'כלי מחקר ולמידה, מאפשר להעלות חומרים קיימים (מצגות, מסמכים) ולהפיק מהם תובנות, סיכומים או אפילו תסריט לפודקאסט.',
+  'gamma': 'כלי ליצירת מצגות באמצעות AI, מאפשר להעלות תוכן וליצור מצגות בצורה אוטומטית ומהירה.',
+  'genspark': 'כלי יצירה חכם למצגות.',
+  'nano-banana': 'כלי ליצירת תמונות מצחיקות ויצירתיות בעזרת בינה מלאכותית.',
+};
+
 // Instructions (parsed from tasks-new.csv)
 export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{ 
   id: number; 
@@ -31,6 +43,10 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       bgColor: "bg-blue-100",
       subCards: [
         {
+          id: 1,
+          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.`,
+        },
+        {
           id: 2,
           content: "צלמו את כל חברי הצוות ושימרו את התמונה בתיקייה שפתחתם במיוחד לטובת התנסות זו.",
         },
@@ -38,7 +54,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           id: 3,
           content: "העלו את התמונה לאתר nano banana (או כל אתר אחר שאתם מכירים לעיבוד תמונה).",
           actions: [
-            { type: 'link', label: 'Nano Banana', url: 'https://nanobanana.ai/he' },
+            { type: 'link', label: 'Nano Banana', url: 'https://aistudio.google.com/prompts/new_chat?model=gemini-2.5-flash-image&prompt=Generate%20an%20image%20of%20a%20banana%20wearing%20a%20costume', tooltipKey: 'nano-banana' },
           ],
         },
         {
@@ -47,6 +63,13 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 5,
+          content: "העלו את התמונה לפאדלט",
+          actions: [
+            { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
+          ],
+        },
+        {
+          id: 6,
           content: "ננו בננה (Nano Banana) הוא שם נוסף שבו השתמשו למודל ליצירה ועריכת תמונות, שנקרא כעת Gemini 2.5 Flash Image.",
           isTip: true,
         },
@@ -70,21 +93,17 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.`,
-        },
-        {
-          id: 2,
           content: `היכנסו ל-Perplexity`,
           actions: [
-            { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/' },
+            { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', tooltipKey: 'perplexity' },
           ],
         },
         {
-          id: 3,
+          id: 2,
           content: "מצאו מסמך מדיניות רשמי ועדכני על שימוש אחראי ב-AI ממדינה באירופה (למשל גרמניה, צרפת, פינלנד או האיחוד האירופי), והורידו אותו לתיקייה",
         },
         {
-          id: 4,
+          id: 3,
           content: "השוו למסמך הישראלי שפורסם על ידי מערך הדיגיטל הלאומי.",
           actions: [
             { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/file/d/14p1kiohS6Sebg7376RTAquNikdyoY6D7/view?usp=sharing' },
@@ -102,7 +121,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           content: `לאחר איתור המסמך האירופי – בקשו מ-Perplexity לתרגם את עיקריו לעברית (כותרות, עקרונות, המלצות).
 דוגמה: "Please summarize and translate the main points of this European AI policy document into Hebrew."`,
           actions: [
-            { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', forceBlock: true },
+            { type: 'link', label: 'Perplexity', url: 'https://www.perplexity.ai/', forceBlock: true, tooltipKey: 'perplexity' },
           ],
         },
         {
@@ -129,7 +148,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           id: 1,
           content: "היכנסו ל-ChatGPT.",
           actions: [
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -163,9 +182,9 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           id: 3,
           content: "העלו את המסמכים לכלי בינה מלאכותית (GPT / Claude / Gemini / אחר).",
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -177,7 +196,10 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 5,
-          content: "שמרו את התובנות – הן נדרשות לשלב הבא.",
+          content: "שמרו את התובנות, והעלו אותן לפאדלט – הן נדרשות לשלב הבא.",
+          actions: [
+            { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
+          ],
         },
       ],
     },
@@ -190,7 +212,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           id: 1,
           content: "הדביקו את התובנות מהכלי בו השתמשתם ב-NotebookLM.",
           actions: [
-            { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/' },
+            { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/', tooltipKey: 'notebooklm' },
           ],
         },
         {
@@ -236,9 +258,9 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
 - אילוצים עיקריים (כוח אדם, תקציב, רגולציה)
 - יעדים כלליים שחשובים לכם (למשל: שיפור שירות, חדשנות, ביצועים)`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -269,9 +291,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 - לוחות זמנים כלליים
 - תלויות בין שלבים`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -291,9 +313,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `הזינו את המשימות שזיהיתם, ובקשו מה-AI להציע אילו משאבים דרושים לביצוע (כוח אדם, תקציב, ציוד וכו').
 לאחר מכן, בקשו לבנות טיוטת תקציב בסיסית – כולל הצעת חלוקה בין סעיפים.`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -317,9 +339,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 - דגשים ליישום
 - אתגרי מפתח`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
       ],
@@ -334,8 +356,8 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `לאחר שסיכמתם את התכנים עם כלי ה-AI, עברו ל-Gamma או ל-Genspark AI כדי לעצב מצגת מסודרת וברורה לתכנית העבודה שלכם.
 הזינו את תקציר התכנית, רשימת המשימות או התקציב – והמערכת תיצור עבורכם שקפים אוטומטיים עם עיצוב נקי ומודרני.`,
           actions: [
-            { type: 'link', label: 'GAMMA', url: 'https://gamma.app/' },
-            { type: 'link', label: 'Genspark AI', url: 'https://www.genspark.ai/' },
+            { type: 'link', label: 'GAMMA', url: 'https://gamma.app/', tooltipKey: 'gamma' },
+            { type: 'link', label: 'Genspark AI', url: 'https://www.genspark.ai/', tooltipKey: 'genspark' },
           ],
         },
         {
@@ -348,6 +370,13 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
         },
         {
           id: 3,
+          content: "שמרו את המצגת בפאדלט.",
+          actions: [
+            { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
+          ],
+        },
+        {
+          id: 4,
           content: `💡 טיפ לעיצוב:
 בחרו תבנית צבעים אחידה והימנעו מעומס טקסט.
 בכל שקף – משפט מפתח אחד או תרשים אחד בלבד.`,
@@ -385,9 +414,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `בקשו מכלי בינה מלאכותית (Claude / Gemini / ChatGPT):
 "נסח מייל מקצועי הכולל את הנקודות הבאות…"`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -410,9 +439,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 יותר סמכותי
 טון שירותי או ניהולי ברור`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -442,9 +471,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 - הסבר תמציתי למצב
 - הפניה לגורם רלוונטי או קישור להמשך טיפול`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -475,9 +504,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `בקשו מכלי בינה מלאכותית (Claude / Gemini / ChatGPT):
 "נסח מייל ארגוני מקצועי, ברור ולא מתנשא, הכולל את הנקודות הבאות…"`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -502,9 +531,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 - זיהוי נקודות שעלולות להיות מבלבלות/מאיימות.
 - הצעה לניסוח מחדש לפי הקהל והפורמט (הנחיה, מדיניות, תזכיר).`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -538,9 +567,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           id: 1,
           content: "היכנסו לכלי בינה מלאכותית (Claude / Gemini / ChatGPT).",
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -582,9 +611,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           id: 3,
           content: `תארו אותה לכלי בינה מלאכותית (Claude / Gemini / ChatGPT) עם הקשיים בה, ובקשו: "אל תציע לי פתרונות עדיין. עזור לי להבין מה צריך לבדוק, לשאול או לאבחן כדי לשפר את השגרה הזו."`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -612,9 +641,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 - עובדים חדשים או ותיקים
 - נושאים שנוטים "לברוח" מהפגישה (משוב, תמיכה, עומסים)`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -646,9 +675,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `הזינו לכלי בינה מלאכותית (Claude / Gemini / ChatGPT) את הצורך ובקשו שגרה שבועית קצרה (10–20 דקות) שמתאימה לו.
 דוגמה: "אני מרגישה שאני עונה לאנשים כל השבוע בלי לתעדף. תעזור לי לבנות שגרת ניהול שבועית שתעזור לי להבין מה לעצור ומה להעביר לאחרים."`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -681,9 +710,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 ✅ מעקב סטטוס משימות/החלטות
 📌 סיכום עם חלוקת אחריות ברורה`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -730,9 +759,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 📊 סיכום השוואתי קצר בין המועמדים
 דוגמה: "הנה תיאור תפקיד + קורות חיים של שלושה מועמדים. תנתח מי הכי מתאים, מהם היתרונות והחסרונות של כל אחד, ואיפה יש פערים."`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -764,9 +793,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           id: 2,
           content: `פנו לבינה המלאכותית (Claude / Gemini / ChatGPT) ובקשו תחילה שאלות מיקוד (לא פתרונות): "אני רוצה לבנות תהליך קליטה לעובד חדש בתפקיד X. אל תציע פתרונות עדיין – תעזור לי לחשוב אילו שאלות אני צריך לשאול את עצמי כדי לוודא שהתהליך יתאים לצוות ולתפקיד."`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -809,9 +838,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `פנו לכלי בינה מלאכותית (Claude / Gemini / ChatGPT) ובקשו:
 "אל תציע פתרון עדיין – שאל אותי שאלות שיעזרו להבין מה לכלול בתהליך החניכה. חשוב לי להבין גם את רמת הידע, הסביבה והעדפות הלמידה."`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -863,9 +892,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           content: `פנו לכלי בינה מלאכותית (Claude / Gemini / ChatGPT) ובקשו:
 "אני מתכננת שיחת משוב עם עובד. אל תציע ניסוחים עדיין – תעזור לי לחשוב אילו שאלות כדאי לי לשאול את עצמי כדי לדייק את המסר, האווירה והכוונה של השיחה."`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {
@@ -909,9 +938,9 @@ T – Time-bound: תחומה בזמן, עם מועד יעד ברור`,
 🎯 תכנית פעולה להמשך
 🔄 אופציה לשילוב משוב 360°`,
           actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com' },
+            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
+            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
+            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
           ],
         },
         {

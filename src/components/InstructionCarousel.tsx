@@ -4,6 +4,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { FileDown, ExternalLink, ChevronLeft, ChevronRight, Lightbulb, AlertTriangle } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
+import { TOOL_TOOLTIPS, newlineToBr } from "@/data/taskContent";
 
 // Action button type
 export type ActionColor = 'purple' | 'blue';
@@ -14,6 +16,7 @@ export type CardAction = {
   fileUrl?: string;
   color?: ActionColor;
   forceBlock?: boolean; // Force button to be on new line even if it's the only button
+  tooltipKey?: string; // Key to lookup tooltip text from TOOL_TOOLTIPS
 };
 
 // Sub-card for numbered instructions
@@ -145,45 +148,94 @@ export default function InstructionCarousel({
     // If only one button and isInline is true and no forceBlock, render inline
     const shouldBeInline = isInline && actions.length === 1 && !hasForceBlock;
 
+    // Helper to wrap button with tooltip if tooltipKey exists
+    const wrapWithTooltip = (button: React.ReactNode, tooltipKey?: string) => {
+      if (!tooltipKey || !TOOL_TOOLTIPS[tooltipKey]) {
+        return button;
+      }
+      
+      // Process tooltip text: convert newlines to <br> and add LTR marks for English words
+      const processTooltipText = (text: string) => {
+        // First convert newlines to <br> tags
+        const withBreaks = newlineToBr(text);
+        // Wrap English words/phrases with LTR marks to fix direction issues
+        // This regex matches English words, numbers, and common punctuation
+        return withBreaks.replace(/([A-Za-z0-9\-_]+(?:\s+[A-Za-z0-9\-_]+)*)/g, '\u202A$1\u202C');
+      };
+      
+      return (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            {button}
+          </TooltipTrigger>
+          <TooltipContent 
+            side="top" 
+            className="bg-black text-white z-[9999] max-w-none rounded-2xl shadow-lg border-0 px-4 py-3"
+            sideOffset={12}
+            avoidCollisions={true}
+          >
+            <TooltipArrow className="fill-black" width={12} height={6} />
+            <div 
+              className="max-w-xs text-right leading-relaxed"
+              dir="rtl"
+              dangerouslySetInnerHTML={{ __html: processTooltipText(TOOL_TOOLTIPS[tooltipKey]) }}
+            />
+          </TooltipContent>
+        </Tooltip>
+      );
+    };
+
     return (
-      <div className={shouldBeInline ? "flex gap-2 float-left ml-2" : "flex gap-2 justify-start mt-2 flex-wrap"}>
-        {actions.map((action, actionIndex) => {
-          const defaultColor: ActionColor = action.type === 'link' ? 'purple' : 'blue';
-          const colorClass = ACTION_BUTTON_COLOR_CLASSES[action.color ?? defaultColor];
-          
-          if (action.type === 'link' && action.url) {
-            return (
-              <AnimatedButton
-                key={`action-${actionIndex}`}
-                size="sm"
-                onClick={() => window.open(action.url!, '_blank')}
-                icon={<ExternalLink size={16} />}
-                className={colorClass}
-              >
-                {action.label}
-              </AnimatedButton>
-            );
-          }
-          
-          if (action.type === 'download' && onDownload) {
-            const fileUrlToUse = action.fileUrl ?? currentTaskFileUrl;
-            if (!fileUrlToUse) return null;
-            return (
-              <AnimatedButton
-                key={`action-${actionIndex}`}
-                size="sm"
-                onClick={() => onDownload(fileUrlToUse)}
-                icon={<FileDown size={16} />}
-                className={colorClass}
-              >
-                {action.label}
-              </AnimatedButton>
-            );
-          }
-          
-          return null;
-        })}
-      </div>
+      <TooltipProvider delayDuration={200} skipDelayDuration={0}>
+        <div className={shouldBeInline ? "flex gap-2 float-left ml-2 mt-2 mb-2" : "flex gap-2 justify-start mt-2 mb-2 flex-wrap"}>
+          {actions.map((action, actionIndex) => {
+            const defaultColor: ActionColor = action.type === 'link' ? 'purple' : 'blue';
+            const colorClass = ACTION_BUTTON_COLOR_CLASSES[action.color ?? defaultColor];
+            
+            if (action.type === 'link' && action.url) {
+              const button = (
+                <AnimatedButton
+                  key={`action-${actionIndex}`}
+                  size="sm"
+                  onClick={() => window.open(action.url!, '_blank')}
+                  icon={<ExternalLink size={16} />}
+                  className={colorClass}
+                >
+                  {action.label}
+                </AnimatedButton>
+              );
+              return (
+                <div key={`action-${actionIndex}`}>
+                  {wrapWithTooltip(button, action.tooltipKey)}
+                </div>
+              );
+            }
+            
+            if (action.type === 'download' && onDownload) {
+              const fileUrlToUse = action.fileUrl ?? currentTaskFileUrl;
+              if (!fileUrlToUse) return null;
+              const button = (
+                <AnimatedButton
+                  key={`action-${actionIndex}`}
+                  size="sm"
+                  onClick={() => onDownload(fileUrlToUse)}
+                  icon={<FileDown size={16} />}
+                  className={colorClass}
+                >
+                  {action.label}
+                </AnimatedButton>
+              );
+              return (
+                <div key={`action-${actionIndex}`}>
+                  {wrapWithTooltip(button, action.tooltipKey)}
+                </div>
+              );
+            }
+            
+            return null;
+          })}
+        </div>
+      </TooltipProvider>
     );
   };
 

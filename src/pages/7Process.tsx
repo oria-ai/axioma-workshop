@@ -507,7 +507,7 @@ export default function Process() {
           <div className="md:w-3/4 flex flex-col">
             <Header 
               title={currentStepData.title} 
-              className="py-3 [&>h1]:text-2xl [&>h1]:md:text-3xl" 
+              className="py-3 [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:text-[#555AE0]" 
             />
             
             <div className="flex justify-center mb-4">

@@ -58,11 +58,11 @@ export default function ChallengeDialog({
   const navigate = useNavigate();
   const [showUseCase, setShowUseCase] = useState(false);
   
-  const iconColorClasses = {
-    blue: "bg-incubator-blue text-white",
-    purple: "bg-incubator-purple text-white",
-    orange: "bg-incubator-orange text-white",
-    teal: "bg-incubator-teal text-white",
+  const gradientColors = {
+    blue: { from: "#27A9E1", to: "#2191C2" },
+    purple: { from: "#5857E1", to: "#3E74D4" },
+    orange: { from: "#D3D82F", to: "#90C042" },
+    teal: { from: "#49B78A", to: "#36AEAF" },
   };
   
   const handleProceed = () => {
@@ -91,10 +91,15 @@ export default function ChallengeDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className={cn("glass-card max-w-4xl w-[90vw] rtl", className)}>
         <DialogHeader className="flex flex-row items-center gap-4 text-right">
-          <div className={cn(
-            "w-12 h-12 rounded-xl flex items-center justify-center",
-            iconColorClasses[color]
-          )}>
+          <div 
+            className="w-12 h-12 flex-shrink-0 rounded-full flex items-center justify-center bg-white"
+            style={{
+              border: `3px solid transparent`,
+              backgroundImage: `linear-gradient(white, white), linear-gradient(180deg, ${gradientColors[color].from} 0%, ${gradientColors[color].to} 100%)`,
+              backgroundOrigin: 'border-box',
+              backgroundClip: 'padding-box, border-box'
+            }}
+          >
             {icon}
           </div>
           <div>

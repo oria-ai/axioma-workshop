@@ -80,7 +80,7 @@ export default function ChallengeCard({
         <div className="flex flex-col items-center text-center">
           {/* Icon */}
           <div 
-            className="w-12 h-12 rounded-full flex items-center justify-center mb-4 bg-white text-gray-700"
+            className="w-12 h-12 rounded-full flex items-center justify-center mb-4 bg-white"
           >
             {icon}
           </div>
