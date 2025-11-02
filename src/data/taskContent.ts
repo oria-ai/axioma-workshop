@@ -194,13 +194,6 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
 לנתח נקודות חוזק וחולשה בכל מסמך.
 להפיק תובנות והמלצות ליישום עתידי.`,
         },
-        {
-          id: 5,
-          content: "שמרו את התובנות, והעלו אותן לפאדלט – הן נדרשות לשלב הבא.",
-          actions: [
-            { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
-          ],
-        },
       ],
     },
     {
@@ -234,7 +227,10 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 5,
-          content: "שמרו את התסריט/הפודקאסט לשיתוף בהמשך.",
+          content: "שמרו את התסריט/הפודקאסט והעלו אותו לפאדלט.",
+          actions: [
+            { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
+          ],
         },
       ],
     }],

@@ -101,7 +101,7 @@ export default function TaskCarouselSection({
             onSlideChange={onSlideChange}
             onDownload={onDownload}
             currentTaskFileUrl={currentTaskFileUrl}
-            showNavigation={true}
+            showNavigation={taskId !== "0"}
             key={`carousel-${taskId}`}
             bottomButton={
               currentCardIndex === carouselCards.length - 1 ? (

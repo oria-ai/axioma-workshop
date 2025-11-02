@@ -988,7 +988,7 @@ export default function ChatInterface({
               onClick={handleNextStep}
               icon={isLastBotType ? <CheckCircle2 size={20} /> : <ArrowLeft size={20} />}
               iconPosition="right"
-              className="text-base font-medium px-6 py-3 h-12"
+              className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all px-6 py-3 h-12"
             >
               {isLastBotType ? "לסיכום" : "לסוכן הבא"}
             </AnimatedButton>

@@ -532,6 +532,7 @@ export default function Process() {
                 variant="secondary"
                 onClick={handleBack}
                 icon={<ArrowRight size={18} />}
+                className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all"
               >
                 חזרה
               </AnimatedButton>
@@ -541,6 +542,7 @@ export default function Process() {
                   onClick={handleNext}
                   icon={currentStep === steps.length - 1 ? <CheckCircle2 size={18} /> : <ArrowLeft size={18} />}
                   iconPosition="right"
+                  className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all"
                 >
                   {currentStep === steps.length - 1 ? "לסיכום" : "השלב הבא"}
                 </AnimatedButton>
