@@ -21,7 +21,7 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
       "1": "ממסמכים מקצועיים.",
       "2": "תכנית עבודה ותקציב.",
       "3": "התקשורת הכתובה שלכם.",
-      "4": "שגרות ניהול קיימות.",
+      "4": "ומה פחות.",
       "5": "ושיחות משוב."
     };
     

@@ -22,7 +22,7 @@ export default function WelcomeOverview() {
       />
       
       <div className="relative z-10">
-        <TaskHeader />
+        <TaskHeader taskTitle="My Desk AI" />
 
         <div className="flex overflow-x-hidden min-h-[calc(100vh-5.5rem)]">
           <div className="flex-1 p-6 overflow-x-hidden">
