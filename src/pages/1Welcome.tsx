@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import TaskHeader from "@/components/task/TaskHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export default function WelcomeOverview() {
@@ -22,7 +21,28 @@ export default function WelcomeOverview() {
       />
       
       <div className="relative z-10">
-        <TaskHeader taskTitle="My Desk AI" />
+        <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-4 h-[5.5rem]">
+          <div className="relative flex items-center justify-center h-full">
+            <h1 className="text-4xl font-bold text-gray-700">
+              My Desk AI
+            </h1>
+            <div className="absolute right-0 flex items-center gap-4 h-full">
+              <img 
+                src="/maarach.png" 
+                alt="המערך הדיגיטל הלאומי" 
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+              <div className="h-8 w-px bg-gray-300" />
+              <img 
+                src="/isra_ractangle.png" 
+                alt="ישראל דיגיטלית" 
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+            </div>
+          </div>
+        </header>
 
         <div className="flex overflow-x-hidden min-h-[calc(100vh-5.5rem)]">
           <div className="flex-1 p-6 overflow-x-hidden">
@@ -36,10 +56,7 @@ export default function WelcomeOverview() {
                <div className="flex items-start justify-center gap-10 mb-10 max-w-5xl mx-auto">
                  {/* Header and Body Text */}
                  <div className="text-right max-w-xl">
-                   <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#192846' }}>
-                     המשחק מתחיל עכשיו!
-                   </h1>
-                   <p className="text-lg leading-relaxed font-semibold" style={{ color: '#192846' }}>
+                   <p className="text-xl md:text-2xl leading-relaxed font-semibold" style={{ color: '#192846' }}>
                      ברוכות וברוכים הבאים, בעוד רגע נצלול לפעילות אינטראקטיבית וסוחפת, שתכניס אתכן ואתכם לעולם המרתק של הבינה המלאכותית (AI).
                    </p>
                  </div>
@@ -116,6 +133,16 @@ export default function WelcomeOverview() {
                      </p>
                    </div>
                  </motion.div>
+              </div>
+
+              {/* Center Button Below Cards */}
+              <div className="flex justify-center mt-10">
+                <button
+                  onClick={handleStartTasks}
+                  className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 h-10 w-60"
+                >
+                  שנצא לדרך?
+                </button>
               </div>
             </motion.div>
           </div>
