@@ -19,14 +19,14 @@ export default function TaskHeader({ taskTitle }: TaskHeaderProps) {
           <img 
             src="/maarach.png" 
             alt="המערך הדיגיטל הלאומי" 
-            className="h-8 md:h-12 w-auto cursor-pointer"
+            className="h-10 md:h-12 w-auto cursor-pointer"
             onClick={() => navigate('/')}
           />
-          <div className="h-6 md:h-8 w-px bg-gray-300" />
+          <div className="h-8 md:h-8 w-px bg-gray-300" />
           <img 
             src="/isra_ractangle.png" 
             alt="ישראל דיגיטלית" 
-            className="h-8 md:h-12 w-auto cursor-pointer"
+            className="h-10 md:h-12 w-auto cursor-pointer"
             onClick={() => navigate('/')}
           />
         </div>

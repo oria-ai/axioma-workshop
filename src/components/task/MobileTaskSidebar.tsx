@@ -5,6 +5,8 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
+  SheetOverlay,
+  SheetPortal,
 } from "@/components/ui/sheet";
 import TaskSidebar from "./TaskSidebar";
 
@@ -36,21 +38,22 @@ export default function MobileTaskSidebar(props: MobileTaskSidebarProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="fixed right-4 top-24 z-40 h-10 w-10 rounded-full bg-white shadow-md hover:bg-gray-50 md:hidden"
+          className="fixed right-1 top-24 z-40 h-10 w-10 rounded-full bg-white shadow-md hover:bg-gray-50 md:hidden"
           aria-label="תפריט משימות"
         >
           <Menu className="h-6 w-6" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[300px] p-0 overflow-y-auto">
-        <div className="pt-6">
+      <SheetPortal>
+        <SheetOverlay className="bg-transparent" />
+        <SheetContent side="right" className="w-auto p-0">
           <TaskSidebar
             {...props}
             onTaskSelect={handleTaskSelect}
             onNavigateToIntro={handleNavigateToIntro}
           />
-        </div>
-      </SheetContent>
+        </SheetContent>
+      </SheetPortal>
     </Sheet>
   );
 }

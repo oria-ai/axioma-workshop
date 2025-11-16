@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import SiteFooter from "@/components/SiteFooter";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 
 const challenges = [
@@ -65,6 +66,7 @@ const botCards = [
 
 export default function OldWorkshop() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [showGammaDialog, setShowGammaDialog] = useState(false);
   const [showDesignThinkingDialog, setShowDesignThinkingDialog] = useState(false);
   
@@ -99,27 +101,46 @@ export default function OldWorkshop() {
 
   return (
     <div className="min-h-screen relative bg-cover bg-center" dir="rtl" style={{ backgroundImage: "url('/bg2.png')" }}>
-      {/* Header like TaskHeader */}
-      <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-4 h-[5.5rem]">
-        <div className="relative flex items-center justify-center h-full">
-          <h1 className="text-2xl font-bold text-gray-700">
-            המסע שלכם
-          </h1>
-          <div className="absolute right-0 flex items-center gap-4 h-full">
-          <img 
-            src="/maarach.png" 
+      {/* Header with responsive logos */}
+      <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-4 md:px-6 py-3 md:py-4 h-[5.5rem]">
+        <div className={`flex items-center ${isMobile ? 'justify-between' : 'justify-center relative'} h-full`}>
+          {isMobile && (
+            <img 
+              src="/maarach.png" 
               alt="המערך הדיגיטל הלאומי" 
-              className="h-12 w-auto cursor-pointer"
-              onClick={() => navigate('/')}
-          />
-            <div className="h-8 w-px bg-gray-300" />
-          <img 
-            src="/isra_ractangle.png" 
-            alt="ישראל דיגיטלית" 
-              className="h-12 w-auto cursor-pointer"
+              className="h-10 w-auto cursor-pointer order-first"
               onClick={() => navigate('/')}
             />
-          </div>
+          )}
+          
+          <h1 className={`${isMobile ? 'text-xl' : 'text-2xl'} font-bold text-gray-700`}>
+            המסע שלכם
+          </h1>
+          
+          {isMobile ? (
+            <img 
+              src="/isra_ractangle.png" 
+              alt="ישראל דיגיטלית" 
+              className="h-10 w-auto cursor-pointer"
+              onClick={() => navigate('/')}
+            />
+          ) : (
+            <div className="absolute right-0 flex items-center gap-4 h-full">
+              <img 
+                src="/maarach.png" 
+                alt="המערך הדיגיטל הלאומי" 
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+              <div className="h-8 w-px bg-gray-300" />
+              <img 
+                src="/isra_ractangle.png" 
+                alt="ישראל דיגיטלית" 
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+            </div>
+          )}
         </div>
       </header>
       

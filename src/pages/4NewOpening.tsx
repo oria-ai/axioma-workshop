@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import TipsSection from "@/components/workshop/TipsSection";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import SiteFooter from "@/components/SiteFooter";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function NewOpening() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [showTipsDialog, setShowTipsDialog] = useState(false);
   const [showDesignThinkingDialog, setShowDesignThinkingDialog] = useState(false);
   
@@ -31,26 +33,45 @@ export default function NewOpening() {
       
       <div className="relative z-10">
         {/* Header with logos - similar to Task page */}
-        <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-4 h-[5.5rem]">
-          <div className="relative flex items-center justify-center h-full">
-            <h1 className="text-2xl font-bold text-gray-700">
-              פתרון אתגרים ארגוניים באמצעות בינה מלאכותית
-            </h1>
-            <div className="absolute right-0 flex items-center gap-4 h-full">
+        <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-4 md:px-6 py-3 md:py-4 h-[5.5rem]">
+          <div className={`flex items-center ${isMobile ? 'justify-between' : 'justify-center relative'} h-full`}>
+            {isMobile && (
               <img 
                 src="/maarach.png" 
                 alt="המערך הדיגיטל הלאומי" 
-                className="h-12 w-auto cursor-pointer"
+                className="h-10 w-auto cursor-pointer order-first"
                 onClick={() => navigate('/')}
               />
-              <div className="h-8 w-px bg-gray-300" />
+            )}
+            
+            <h1 className={`${isMobile ? 'text-xl' : 'text-2xl'} font-bold text-gray-700`}>
+              המסע לפתרון אתגרים
+            </h1>
+            
+            {isMobile ? (
               <img 
                 src="/isra_ractangle.png" 
                 alt="ישראל דיגיטלית" 
-                className="h-12 w-auto cursor-pointer"
+                className="h-10 w-auto cursor-pointer"
                 onClick={() => navigate('/')}
               />
-            </div>
+            ) : (
+              <div className="absolute right-0 flex items-center gap-4 h-full">
+                <img 
+                  src="/maarach.png" 
+                  alt="המערך הדיגיטל הלאומי" 
+                  className="h-12 w-auto cursor-pointer"
+                  onClick={() => navigate('/')}
+                />
+                <div className="h-8 w-px bg-gray-300" />
+                <img 
+                  src="/isra_ractangle.png" 
+                  alt="ישראל דיגיטלית" 
+                  className="h-12 w-auto cursor-pointer"
+                  onClick={() => navigate('/')}
+                />
+              </div>
+            )}
           </div>
         </header>
 
@@ -64,7 +85,7 @@ export default function NewOpening() {
               className="flex-grow flex flex-col items-center justify-center"
             >
               {/* Button and Text Section */}
-              <div className="flex items-start justify-center gap-10 mb-10 max-w-5xl mx-auto">
+              <div className={`flex ${isMobile ? 'flex-col items-center' : 'items-start justify-center gap-10'} mb-10 max-w-5xl mx-auto`}>
                 {/* Header and Body Text */}
                 <div className="text-right max-w-xl">
                   <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#192846' }}>
@@ -75,13 +96,15 @@ export default function NewOpening() {
                   </p>
                 </div>
 
-                {/* Call-to-Action Button */}
-                <button
-                  onClick={() => navigate("/workshop")}
-                  className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
-                >
-                  לשלבי התהליך
-                </button>
+                {/* Call-to-Action Button - Hidden on mobile */}
+                {!isMobile && (
+                  <button
+                    onClick={() => navigate("/workshop")}
+                    className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
+                  >
+                    לשלבי התהליך
+                  </button>
+                )}
               </div>
 
               {/* Two Cards Section */}
@@ -146,6 +169,18 @@ export default function NewOpening() {
                   </div>
                 </motion.div>
               </div>
+
+              {/* Center Button Below Cards - Mobile Only */}
+              {isMobile && (
+                <div className="flex justify-center mt-10">
+                  <button
+                    onClick={() => navigate("/workshop")}
+                    className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 h-10 w-60"
+                  >
+                    לשלבי התהליך
+                  </button>
+                </div>
+              )}
             </motion.div>
           </div>
         </div>

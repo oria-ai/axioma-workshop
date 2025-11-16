@@ -146,7 +146,7 @@ export default function Task() {
             />
           )}
       
-          <div className="flex-1 p-6 overflow-x-hidden">
+          <div className={`flex-1 p-6 overflow-x-hidden ${isMobile ? 'pt-16' : ''}`}>
             {screenStage === 'bridge' ? (
               <AiPartnerScreen 
                 onContinue={() => navigate('/task/2')} 

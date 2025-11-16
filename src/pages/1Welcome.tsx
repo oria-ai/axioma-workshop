@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import SiteFooter from "@/components/SiteFooter";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function WelcomeOverview() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const handleStartTasks = () => {
     navigate('/task/0');
@@ -21,26 +23,45 @@ export default function WelcomeOverview() {
       />
       
       <div className="relative z-10">
-        <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-4 h-[5.5rem]">
-          <div className="relative flex items-center justify-center h-full">
-            <h1 className="text-4xl font-bold text-gray-700">
-              My Desk AI
-            </h1>
-            <div className="absolute right-0 flex items-center gap-4 h-full">
+        <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-4 md:px-6 py-3 md:py-4 h-[5.5rem]">
+          <div className={`flex items-center ${isMobile ? 'justify-between' : 'justify-center relative'} h-full`}>
+            {isMobile && (
               <img 
                 src="/maarach.png" 
                 alt="המערך הדיגיטל הלאומי" 
-                className="h-12 w-auto cursor-pointer"
+                className="h-10 w-auto cursor-pointer order-first"
                 onClick={() => navigate('/')}
               />
-              <div className="h-8 w-px bg-gray-300" />
+            )}
+            
+            <h1 className={`${isMobile ? 'text-2xl' : 'text-4xl'} font-bold text-gray-700`}>
+              My Desk AI
+            </h1>
+            
+            {isMobile ? (
               <img 
                 src="/isra_ractangle.png" 
                 alt="ישראל דיגיטלית" 
-                className="h-12 w-auto cursor-pointer"
+                className="h-10 w-auto cursor-pointer"
                 onClick={() => navigate('/')}
               />
-            </div>
+            ) : (
+              <div className="absolute right-0 flex items-center gap-4 h-full">
+                <img 
+                  src="/maarach.png" 
+                  alt="המערך הדיגיטל הלאומי" 
+                  className="h-12 w-auto cursor-pointer"
+                  onClick={() => navigate('/')}
+                />
+                <div className="h-8 w-px bg-gray-300" />
+                <img 
+                  src="/isra_ractangle.png" 
+                  alt="ישראל דיגיטלית" 
+                  className="h-12 w-auto cursor-pointer"
+                  onClick={() => navigate('/')}
+                />
+              </div>
+            )}
           </div>
         </header>
 
@@ -53,7 +74,7 @@ export default function WelcomeOverview() {
               className="flex-grow flex flex-col items-center justify-center"
             >
                {/* Button and Text Section */}
-               <div className="flex items-start justify-center gap-10 mb-10 max-w-5xl mx-auto">
+               <div className={`flex ${isMobile ? 'flex-col items-center' : 'items-start justify-center gap-10'} mb-10 max-w-5xl mx-auto`}>
                  {/* Header and Body Text */}
                  <div className="text-right max-w-xl">
                    <p className="text-xl md:text-2xl leading-relaxed font-semibold" style={{ color: '#192846' }}>
@@ -61,13 +82,15 @@ export default function WelcomeOverview() {
                    </p>
                  </div>
 
-                 {/* Call-to-Action Button */}
-                 <button
-                   onClick={handleStartTasks}
-                   className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
-                 >
-                   שנצא לדרך?
-                 </button>
+                 {/* Call-to-Action Button - Hidden on mobile */}
+                 {!isMobile && (
+                   <button
+                     onClick={handleStartTasks}
+                     className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
+                   >
+                     שנצא לדרך?
+                   </button>
+                 )}
                </div>
 
                {/* Two Cards Section */}

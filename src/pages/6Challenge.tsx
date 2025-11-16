@@ -3,11 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { 
   Rocket, Zap, ChevronsUp, Lightbulb
 } from "lucide-react";
-import TaskHeader from "@/components/task/TaskHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ChallengeCard from "@/components/ChallengeCard";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Challenge {
   id: string;
@@ -30,6 +30,7 @@ interface Challenge {
 
 export default function Challenge() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [pendingChallenge, setPendingChallenge] = useState<Challenge | null>(null);
   // Real challenge data with use cases and solution examples
@@ -183,13 +184,51 @@ export default function Challenge() {
       />
       
       <div className="relative z-10">
-        <TaskHeader />
+        {/* Header with responsive logos */}
+        <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-4 md:px-6 py-3 md:py-4 h-[5.5rem]">
+          <div className={`flex items-center ${isMobile ? 'justify-between' : 'justify-center relative'} h-full`}>
+            {isMobile && (
+              <img 
+                src="/maarach.png" 
+                alt="המערך הדיגיטל הלאומי" 
+                className="h-10 w-auto cursor-pointer order-first"
+                onClick={() => navigate('/')}
+              />
+            )}
+            
+            <h1 className={`${isMobile ? 'text-xl' : 'text-2xl'} font-bold text-gray-700`}>
+              הגדירו אתגר
+            </h1>
+            
+            {isMobile ? (
+              <img 
+                src="/isra_ractangle.png" 
+                alt="ישראל דיגיטלית" 
+                className="h-10 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+            ) : (
+              <div className="absolute right-0 flex items-center gap-4 h-full">
+                <img 
+                  src="/maarach.png" 
+                  alt="המערך הדיגיטל הלאומי" 
+                  className="h-12 w-auto cursor-pointer"
+                  onClick={() => navigate('/')}
+                />
+                <div className="h-8 w-px bg-gray-300" />
+                <img 
+                  src="/isra_ractangle.png" 
+                  alt="ישראל דיגיטלית" 
+                  className="h-12 w-auto cursor-pointer"
+                  onClick={() => navigate('/')}
+                />
+              </div>
+            )}
+          </div>
+        </header>
 
         <div className="container min-h-[calc(100vh-5.5rem)] px-4 py-2 flex flex-col">
           <div className="text-center py-4">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#192846' }}>
-              הגדירו אתגר
-            </h1>
             <div className="text-lg leading-relaxed font-semibold max-w-3xl mx-auto" style={{ color: '#192846' }}>
               <p className="mb-1">לחצו על שמות נושאי האתגרים למידע נוסף ולתחילת התהליך</p>
               <p className="mb-1">שימו לב - אתגר ולא פתרון. הגדירו את הבעיה ולא את הדרך לפתרון.</p>

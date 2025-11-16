@@ -10,7 +10,7 @@ export default function MobileTaskHeader() {
         <img 
           src="/maarach.png" 
           alt="המערך הדיגיטל הלאומי" 
-          className="h-8 w-auto cursor-pointer"
+          className="h-10 w-auto cursor-pointer"
           onClick={() => navigate('/')}
         />
         
@@ -23,7 +23,7 @@ export default function MobileTaskHeader() {
         <img 
           src="/isra_ractangle.png" 
           alt="ישראל דיגיטלית" 
-          className="h-8 w-auto cursor-pointer"
+          className="h-10 w-auto cursor-pointer"
           onClick={() => navigate('/')}
         />
       </div>
