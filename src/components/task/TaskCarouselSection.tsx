@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useMemo } from "react";
 import { TOOL_TOOLTIPS, newlineToBr } from "@/data/taskContent";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type EmblaCarouselType = ReturnType<typeof useEmblaCarousel>[1];
 
@@ -31,6 +32,7 @@ export default function TaskCarouselSection({
   onNextTask,
   getNextButtonText
 }: TaskCarouselSectionProps) {
+  const isMobile = useIsMobile();
   // Extract tip cards from current card
   const currentTipCards = useMemo(() => {
     const currentCard = carouselCards[currentCardIndex];
@@ -211,14 +213,16 @@ export default function TaskCarouselSection({
           />
         </div>
 
-        {/* Tips Section - appears to the left visually (after in HTML for RTL) */}
-        <div className="w-56 lg:w-64 flex-shrink-0 space-y-2.5">
-          {currentTipCards.length > 0 && currentTipCards.map(renderTipCard)}
-          {currentTipCards.length > 0 && currentTooltipTipCards.length > 0 && (
-            <div className="border-t border-blue-300/30 my-2"></div>
-          )}
-          {currentTooltipTipCards.length > 0 && currentTooltipTipCards.map(renderTipCard)}
-        </div>
+        {/* Tips Section - appears to the left visually (after in HTML for RTL) - hidden on mobile */}
+        {!isMobile && (
+          <div className="w-56 lg:w-64 flex-shrink-0 space-y-2.5">
+            {currentTipCards.length > 0 && currentTipCards.map(renderTipCard)}
+            {currentTipCards.length > 0 && currentTooltipTipCards.length > 0 && (
+              <div className="border-t border-blue-300/30 my-2"></div>
+            )}
+            {currentTooltipTipCards.length > 0 && currentTooltipTipCards.map(renderTipCard)}
+          </div>
+        )}
       </div>
     </div>
   );

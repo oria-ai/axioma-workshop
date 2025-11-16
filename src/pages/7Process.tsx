@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Lightbulb, BarChart3, Sparkles, ArrowRight, ArrowLeft, CheckCircle2, Leaf, Users, Rocket, Factory, Target } from "lucide-react";
+import { Lightbulb, BarChart3, Sparkles, ArrowRight, ArrowLeft, CheckCircle2, Leaf, Users, Rocket, Factory, Target, Menu } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import Header from "@/components/Header";
 import DiagonalBackground from "@/components/DiagonalBackground";
 import Bot2Background from "@/components/Bot2Background";
@@ -10,6 +11,12 @@ import ChatInterface from "@/components/ChatInterface";
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
 import SiteFooter from "@/components/SiteFooter";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 interface Message {
   content: string;
@@ -48,6 +55,8 @@ interface ChatInterfaceProps {
 export default function Process() {
   const navigate = useNavigate();
   const location = useLocation();
+  const isMobile = useIsMobile();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   const [challenge, setChallenge] = useState({
     title: "הגדירו את האתגר",
@@ -415,13 +424,65 @@ export default function Process() {
       <div className="relative z-10">
         {/* Header with bot navigation */}
         <header 
-          className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-6 py-3"
+          className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 px-4 md:px-6 py-3"
         >
-        <div className="flex items-center justify-between h-full gap-8 ltr">
-          {/* Empty space on the left for balance */}
-          <div className="w-[200px]"></div>
+        <div className="flex items-center justify-between h-full gap-4 md:gap-8 ltr">
+          {/* Mobile burger menu on the left */}
+          {isMobile && (
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-10 w-10 md:hidden"
+                  aria-label="תפריט בוטים"
+                >
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] p-6 overflow-y-auto">
+                <h3 className="text-lg font-bold mb-6">בוטים למסע החדשנות</h3>
+                <div className="space-y-4">
+                  {botSteps.map((bot) => (
+                    <button
+                      key={bot.id}
+                      onClick={() => {
+                        if (bot.id === 4) {
+                          navigate(bot.path);
+                        } else if (bot.id === 0) {
+                          navigate("/process");
+                        } else {
+                          navigate(`/process?bot=${['creativity', 'decision', 'refinement'][bot.id - 1]}`);
+                        }
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all ${
+                        currentStep === bot.id
+                          ? 'bg-[#3EB29F]/10 border-2 border-[#3EB29F]'
+                          : 'hover:bg-gray-50'
+                      }`}
+                    >
+                      <div className={`w-12 h-12 rounded-full overflow-hidden ${currentStep === bot.id ? 'ring-2 ring-[#3EB29F] ring-offset-2' : ''}`}>
+                        <img 
+                          src={bot.image} 
+                          alt={bot.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span className={`font-medium ${currentStep === bot.id ? 'text-[#3EB29F]' : 'text-gray-700'}`}>
+                        {bot.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
+          )}
 
-          {/* Bot navigation in the center */}
+          {/* Empty space on desktop, nothing on mobile */}
+          {!isMobile && <div className="w-[200px]"></div>}
+
+          {/* Bot navigation in the center - desktop only */}
           <div className="hidden md:flex items-center gap-4 absolute left-1/2 transform -translate-x-1/2">
             {/* 5th bot - Conclusion/Summary */}
             <div className="flex flex-col items-center gap-1">
@@ -460,22 +521,41 @@ export default function Process() {
             ))}
           </div>
 
-          {/* Logos on the right */}
-          <div className="flex items-center gap-4">
-            <img 
-              src="/maarach.png" 
-              alt="המערך הדיגיטל הלאומי" 
-              className="h-12 w-auto cursor-pointer"
-              onClick={() => navigate('/')}
-            />
-            <div className="h-8 w-px bg-gray-300" />
-            <img 
-              src="/isra_ractangle.png" 
-              alt="ישראל דיגיטלית" 
-              className="h-12 w-auto cursor-pointer"
-              onClick={() => navigate('/')}
-            />
-          </div>
+          {/* Logos - responsive positioning */}
+          {isMobile ? (
+            <>
+              {/* Mobile: Split logos to opposite sides */}
+              <img 
+                src="/maarach.png" 
+                alt="המערך הדיגיטל הלאומי" 
+                className="h-8 w-auto cursor-pointer md:hidden order-first"
+                onClick={() => navigate('/')}
+              />
+              <img 
+                src="/isra_ractangle.png" 
+                alt="ישראל דיגיטלית" 
+                className="h-8 w-auto cursor-pointer md:hidden"
+                onClick={() => navigate('/')}
+              />
+            </>
+          ) : (
+            /* Desktop: Both logos on the right */
+            <div className="flex items-center gap-4">
+              <img 
+                src="/maarach.png" 
+                alt="המערך הדיגיטל הלאומי" 
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+              <div className="h-8 w-px bg-gray-300" />
+              <img 
+                src="/isra_ractangle.png" 
+                alt="ישראל דיגיטלית" 
+                className="h-12 w-auto cursor-pointer"
+                onClick={() => navigate('/')}
+              />
+            </div>
+          )}
         </div>
       </header>
       

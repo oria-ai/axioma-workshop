@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { useIsMobile } from "@/hooks/use-mobile";
 import SiteFooter from "@/components/SiteFooter";
 import useEmblaCarousel from "embla-carousel-react";
-import { TaskHeader, TaskSidebar, TaskIntroScreen, TaskCarouselSection, AiPartnerScreen } from "@/components/task";
+import { TaskHeader, TaskSidebar, TaskIntroScreen, TaskCarouselSection, AiPartnerScreen, MobileTaskSidebar, MobileTaskHeader } from "@/components/task";
 import { TASKS, TASK_INSTRUCTIONS } from "@/data/taskContent";
 
 type ScreenStage = 'bridge' | 'intro' | 'carousel';
@@ -15,6 +16,7 @@ const getInitialStage = (taskId: string): ScreenStage => (
 export default function Task() {
   const navigate = useNavigate();
   const { taskId } = useParams();
+  const isMobile = useIsMobile();
   const validTaskId = taskId && TASKS[taskId] ? taskId : "1";
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [expandedTask, setExpandedTask] = useState<string>("");
@@ -117,17 +119,32 @@ export default function Task() {
       )}
       
       <div className="relative z-10">
-        <TaskHeader taskTitle={screenStage === 'bridge' ? "MyDeskAI" : currentTask.title} />
+        {isMobile ? (
+          <MobileTaskHeader />
+        ) : (
+          <TaskHeader taskTitle={screenStage === 'bridge' ? "MyDeskAI" : currentTask.title} />
+        )}
 
         <div className="flex overflow-x-hidden min-h-[calc(100vh-5.5rem)]">
-          <TaskSidebar
-            validTaskId={validTaskId}
-            expandedTask={expandedTask}
-            completedTasks={completedTasks}
-            onTaskHeaderClick={handleTaskHeaderClick}
-            onTaskSelect={handleTaskSelect}
-            onNavigateToIntro={() => navigate('/intro')}
-          />
+          {isMobile ? (
+            <MobileTaskSidebar
+              validTaskId={validTaskId}
+              expandedTask={expandedTask}
+              completedTasks={completedTasks}
+              onTaskHeaderClick={handleTaskHeaderClick}
+              onTaskSelect={handleTaskSelect}
+              onNavigateToIntro={() => navigate('/intro')}
+            />
+          ) : (
+            <TaskSidebar
+              validTaskId={validTaskId}
+              expandedTask={expandedTask}
+              completedTasks={completedTasks}
+              onTaskHeaderClick={handleTaskHeaderClick}
+              onTaskSelect={handleTaskSelect}
+              onNavigateToIntro={() => navigate('/intro')}
+            />
+          )}
       
           <div className="flex-1 p-6 overflow-x-hidden">
             {screenStage === 'bridge' ? (
