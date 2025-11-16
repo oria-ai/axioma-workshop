@@ -29,16 +29,16 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
               <CardContent className="p-6">
                 <div className="flex flex-col items-center justify-between gap-5 h-full min-h-[250px]">
                   <p className="text-xs font-semibold text-right leading-relaxed text-[#192846]">
-                   1.	סרקו את ה QR באחד הפלאפונים של חברי הקבוצה, או היכנסו ל
+                   1.	סרקו את ה QR באחד הפלאפונים של חברי הקבוצה, או{' '}
                    <a
                      href="https://gemini.google.com/gem/e14c3940a116?usp=sharing"
                      target="_blank"
                      rel="noopener noreferrer"
-                     className="text-blue-600 underline font-semibold mx-1"
+                     className="text-blue-600 underline font-semibold"
                    >
-                     קישור
+                     היכנסו לקישור
                    </a>
-                   (אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
+                   {' '}(אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
                   </p>
                   <img 
                     src="/qr1.png" 
@@ -57,7 +57,7 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
               <CardContent className="p-6">
                 <div className="flex flex-col items-center justify-between gap-5 h-full min-h-[250px]">
                   <p className="text-xs font-semibold text-right leading-relaxed whitespace-pre-wrap text-[#192846]">
-                    {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך ה־QR או ה־`}
+                    {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך ה־QR או `}
                     <a
                       href="https://padlet.com/axiomedu25/mydeskai-wdvtssyf6gtx72ab"
                       target="_blank"
@@ -89,21 +89,21 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
             <div className="grid grid-cols-2 gap-12">
               <div className="flex justify-center px-6">
                 <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
-                  1.	סרקו את ה QR באחד הפלאפונים של חברי הקבוצה, או היכנסו ל
+                  1.	סרקו את ה QR באחד הפלאפונים של חברי הקבוצה, או{' '}
                   <a
                     href="https://gemini.google.com/gem/e14c3940a116?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 underline font-semibold mx-1"
+                    className="text-blue-600 underline font-semibold"
                   >
-                    קישור
+                    היכנסו לקישור
                   </a>
-                  (אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
+                  {' '}(אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
                 </p>
               </div>
               <div className="flex justify-center px-6">
                 <p className="text-xs md:text-sm font-semibold text-right leading-relaxed whitespace-pre-wrap text-[#192846]">
-                  {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך ה־QR או ה־`}
+                  {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך ה־QR או `}
                   <a
                     href="https://padlet.com/axiomedu25/mydeskai-wdvtssyf6gtx72ab"
                     target="_blank"
