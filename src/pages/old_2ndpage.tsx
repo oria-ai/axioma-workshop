@@ -51,7 +51,7 @@ export default function MissionOverview() {
             <div className="text-xl font-medium text-foreground mb-12 max-w-3xl mx-auto p-6 rounded-xl bg-gradient-to-r from-incubator-blue/20 to-incubator-purple/20 backdrop-blur-md shadow-lg border border-white/30 mt-12">
               <h2 className="text-2xl font-bold mb-6 text-center">משימות מאתגרות לפניכם:</h2>
               <div className="text-xl mb-4 px-4 text-right">
-                <p className="mb-4"><span className="font-bold">התנסות חווייתית בכלי בינה מלאכותית פורצי דרך</span> – כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.</p>
+                <p className="mb-4"><span className="font-bold">התנסות חווייתית בכלי בינה מלאכותית פורצי דרך</span> - כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.</p>
               </div>
             </div>
 

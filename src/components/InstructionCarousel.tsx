@@ -186,7 +186,7 @@ export default function InstructionCarousel({
     };
 
     return (
-      <TooltipProvider delayDuration={200} skipDelayDuration={0}>
+      <TooltipProvider delayDuration={50} skipDelayDuration={0}>
         <div className={shouldBeInline ? "flex gap-2 float-left ml-2 mt-2 mb-2" : "flex gap-2 justify-start mt-2 mb-2 flex-wrap"}>
           {actions.map((action, actionIndex) => {
             const defaultColor: ActionColor = action.type === 'link' ? 'purple' : 'blue';
