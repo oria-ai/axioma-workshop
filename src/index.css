@@ -242,6 +242,15 @@
     animation: none !important;
     transition: opacity 0.3s, transform 0.3s !important;
   }
+
+  /* Utility: hide scrollbar but preserve scrolling (for specific elements) */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
 }
 
 /* Custom timeline styles */

@@ -3,28 +3,34 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import SiteFooter from "@/components/SiteFooter";
 import useEmblaCarousel from "embla-carousel-react";
-import { TaskHeader, TaskSidebar, TaskIntroScreen, TaskCarouselSection } from "@/components/task";
+import { TaskHeader, TaskSidebar, TaskIntroScreen, TaskCarouselSection, AiPartnerScreen } from "@/components/task";
 import { TASKS, TASK_INSTRUCTIONS } from "@/data/taskContent";
+
+type ScreenStage = 'bridge' | 'intro' | 'carousel';
+
+const getInitialStage = (taskId: string): ScreenStage => (
+  taskId === "1" ? 'bridge' : 'intro'
+);
 
 export default function Task() {
   const navigate = useNavigate();
   const { taskId } = useParams();
+  const validTaskId = taskId && TASKS[taskId] ? taskId : "1";
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [expandedTask, setExpandedTask] = useState<string>("");
   const [emblaApi, setEmblaApi] = useState<ReturnType<typeof useEmblaCarousel>[1]>(undefined);
-  const [showIntro, setShowIntro] = useState(true);
+  const [screenStage, setScreenStage] = useState<ScreenStage>(() => getInitialStage(validTaskId));
   const [completedTasks, setCompletedTasks] = useState<Set<string>>(() => {
     const saved = localStorage.getItem('completedTasks');
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
-  
-  const validTaskId = taskId && TASKS[taskId] ? taskId : "1";
+
   const { toast } = useToast();
   const currentTask = TASKS[validTaskId];
-  const taskInstructions = TASK_INSTRUCTIONS[validTaskId];
+  const taskInstructions = TASK_INSTRUCTIONS[validTaskId] || TASK_INSTRUCTIONS["1"];
   
   useEffect(() => {
-    setShowIntro(true);
+    setScreenStage(getInitialStage(validTaskId));
     setCurrentCardIndex(0);
   }, [validTaskId]);
   
@@ -57,7 +63,7 @@ export default function Task() {
     });
     
     const nextTask = Number(validTaskId) + 1;
-    if (nextTask <= 5) {
+    if (nextTask <= 6) {
       navigate(`/task/${nextTask}`);
     } else {
       navigate('/intro');
@@ -77,7 +83,7 @@ export default function Task() {
 
   const getNextButtonText = () => {
     const numTaskId = Number(validTaskId);
-    if (numTaskId >= 5) {
+    if (numTaskId >= 6) {
       return "למסע פיצוח האתגרים";
     }
     return "למשימה הבאה";
@@ -95,7 +101,7 @@ export default function Task() {
 
   const carouselCards = taskInstructions.slice(1);
 
-              return (
+  return (
     <div 
       className="min-h-screen relative" 
       dir="rtl"
@@ -105,13 +111,13 @@ export default function Task() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/task.png')" }}
       />
-      {/* White overlay for carousel only - makes bg brighter without changing opacity */}
-      {!showIntro && (
+      {/* White overlay for bridge and carousel - makes bg brighter without changing opacity */}
+      {(screenStage === 'bridge' || screenStage === 'carousel') && (
         <div className="absolute inset-0 bg-white/75 transition-opacity duration-300" />
       )}
       
       <div className="relative z-10">
-        <TaskHeader taskTitle={currentTask.title} />
+        <TaskHeader taskTitle={screenStage === 'bridge' ? "MyDeskAI" : currentTask.title} />
 
         <div className="flex overflow-x-hidden min-h-[calc(100vh-5.5rem)]">
           <TaskSidebar
@@ -124,10 +130,15 @@ export default function Task() {
           />
       
           <div className="flex-1 p-6 overflow-x-hidden">
-            {showIntro ? (
+            {screenStage === 'bridge' ? (
+              <AiPartnerScreen 
+                onContinue={() => navigate('/task/2')} 
+                nextButtonText={getNextButtonText()}
+              />
+            ) : screenStage === 'intro' ? (
               <TaskIntroScreen
                 taskId={validTaskId}
-                onContinue={() => setShowIntro(false)}
+                onContinue={() => setScreenStage('carousel')}
               />
             ) : (
               <TaskCarouselSection

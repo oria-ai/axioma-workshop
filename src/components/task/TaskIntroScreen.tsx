@@ -10,19 +10,36 @@ interface TaskIntroScreenProps {
 
 export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenProps) {
   const getIntroContent = () => {
-    const firstCard = RAW_TASK_INSTRUCTIONS[taskId][0];
-    if (!firstCard || !firstCard.content) return { part1: '', part2: '' };
+    const firstCard = RAW_TASK_INSTRUCTIONS[taskId][0] as {
+      content?: string;
+      introPart1?: string;
+      introPart2?: string;
+    };
+    if (!firstCard) return { part1: '', part2: '' };
+    
+    // Prefer explicit split if provided in taskContent
+    const explicitPart1 = firstCard.introPart1;
+    const explicitPart2 = firstCard.introPart2;
+    if (explicitPart1 || explicitPart2) {
+      return {
+        part1: explicitPart1 ?? '',
+        part2: explicitPart2 ?? ''
+      };
+    }
+    
+    if (!firstCard.content) return { part1: '', part2: '' };
     
     const content = firstCard.content;
     
     // Define split points - last words before the blue card for each task
     const splitMarkers: Record<string, string> = {
       "0": "בעזרת כלי בינה מלאכותית.",
-      "1": "ממסמכים מקצועיים.",
-      "2": "תכנית עבודה ותקציב.",
-      "3": "התקשורת הכתובה שלכם.",
-      "4": "ומה פחות.",
-      "5": "ושיחות משוב."
+      // After renumbering: 1 is the AI partner bridge (not used here)
+      "2": "ממסמכים מקצועיים.",
+      "3": "תכנית עבודה ותקציב.",
+      "4": "התקשורת הכתובה שלכם.",
+      "5": "ומה פחות.",
+      "6": "ושיחות משוב."
     };
     
     const marker = splitMarkers[taskId];

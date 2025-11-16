@@ -20,7 +20,7 @@ export default function TaskSidebar({
   onNavigateToIntro
 }: TaskSidebarProps) {
   return (
-    <div className="w-72 bg-white/95 backdrop-blur-sm border-l border-gray-200 p-3 shadow-lg flex-shrink-0 overflow-y-auto max-h-[calc(100vh-5.5rem)] rounded-bl-3xl h-fit">
+    <div className="w-72 bg-white/95 backdrop-blur-sm border-l border-gray-200 p-3 shadow-lg flex-shrink-0 overflow-y-auto max-h-[calc(100vh-5.5rem)] rounded-bl-3xl h-fit no-scrollbar">
       <div className="space-y-3">
         {/* Tasks List */}
         <div className="space-y-2">
@@ -82,7 +82,11 @@ export default function TaskSidebar({
                       }}
                       onClick={() => onTaskSelect(id)}
                     >
-                      <span>{isActive ? 'בביצוע כעת' : 'כנסו למשימות'}</span>
+                      <span>
+                        {(id === '0' || id === '1') 
+                          ? 'כנסו למשימה' 
+                          : (isActive ? 'בביצוע כעת' : 'כנסו למשימות')}
+                      </span>
                     </Button>
                   </div>
                 )}
