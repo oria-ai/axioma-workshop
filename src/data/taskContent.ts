@@ -987,8 +987,8 @@ export const TASKS: Record<string, { title: string; shortTitle: string; descript
     description: "ניתוח השוואתי"
   },
   "3": {
-    title: "חלק שני - תכנון ותעדוף תכניות עבודה",
-    shortTitle: "תכנון ותעדוף תכניות עבודה",
+    title: "חלק שני - תוכניות עבודה - תכנון ותיעדוף",
+    shortTitle: "תוכניות עבודה - תכנון ותיעדוף",
     description: "תכניות עבודה ותקציב"
   },
   "4": {
