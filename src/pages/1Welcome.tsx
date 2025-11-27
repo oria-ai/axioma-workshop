@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import SiteFooter from "@/components/SiteFooter";
@@ -6,9 +7,16 @@ import { useIsMobile } from "@/hooks/use-mobile";
 export default function WelcomeOverview() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
+  const [showSecondScreen, setShowSecondScreen] = useState(false);
 
-  const handleStartTasks = () => {
-    navigate('/task/0');
+  const handleNext = () => {
+    if (!showSecondScreen) {
+      // First click: show second screen
+      setShowSecondScreen(true);
+    } else {
+      // Second click: navigate to tasks
+      navigate('/task/0');
+    }
   };
 
   return (
@@ -85,10 +93,10 @@ export default function WelcomeOverview() {
                  {/* Call-to-Action Button - Hidden on mobile */}
                  {!isMobile && (
                    <button
-                     onClick={handleStartTasks}
+                     onClick={handleNext}
                      className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
                    >
-                     שנצא לדרך?
+                     {showSecondScreen ? 'שנצא לדרך?' : 'הכנות אחרונות ומתחילים'}
                    </button>
                  )}
                </div>
@@ -109,21 +117,29 @@ export default function WelcomeOverview() {
                   {/* Icon */}
                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
                     <img 
-                      src="/gamma.svg" 
+                      src={showSecondScreen ? "/pdf.svg" : "/gamma.svg"} 
                       alt="AI icon" 
                       className="w-5 h-5"
                     />
                   </div>
                    
                    <div className="relative z-10 pt-12">
-                     <h2 className="text-xl font-bold mb-3 text-right">
-                       כולם מדברים AI
-                     </h2>
-                     <p className="text-base leading-relaxed text-right">
-                       עולם הבינה המלאכותית משתנה במהירות, וזו ההזדמנות שלכם להתנסות, לחשוב אחרת, ולהבין איך אפשר לרתום את הכלים החדשים לטובת העבודה, הניהול והיצירתיות.
-                       <br /><br />
-                       מצפה לנו מסע של אתגרים, למידה חווייתית ותחרות ידידותית - ואולי גם הפתעה שווה במיוחד למי שיגיעו לפסגה.
-                     </p>
+                     {showSecondScreen ? (
+                       <p className="text-base leading-relaxed text-right">
+                         פתחו תיקייה על שולחן העבודה שתשמש אתכם לשמירת חומרים ותוצרים
+                       </p>
+                     ) : (
+                       <>
+                         <h2 className="text-xl font-bold mb-3 text-right">
+                           כולם מדברים AI
+                         </h2>
+                         <p className="text-base leading-relaxed text-right">
+                           עולם הבינה המלאכותית משתנה במהירות, וזו ההזדמנות שלכם להתנסות, לחשוב אחרת, ולהבין איך אפשר לרתום את הכלים החדשים לטובת העבודה, הניהול והיצירתיות.
+                           <br /><br />
+                           מצפה לנו מסע של אתגרים, למידה חווייתית ותחרות ידידותית - ואולי גם הפתעה שווה במיוחד למי שיגיעו לפסגה.
+                         </p>
+                       </>
+                     )}
                    </div>
                  </motion.div>
 
@@ -141,19 +157,27 @@ export default function WelcomeOverview() {
                   {/* Icon */}
                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
                     <img 
-                      src="/hill.svg" 
+                      src={showSecondScreen ? "/tip.svg" : "/hill.svg"} 
                       alt="Tasks icon" 
                       className="w-5 h-5"
                     />
                   </div>
                    
                    <div className="relative z-10 pt-12">
-                     <h2 className="text-xl font-bold mb-3 text-right">
-                       משימות ואתגרים לפניך!
-                     </h2>
-                     <p className="text-base leading-relaxed text-right">
-                       התנסות חווייתית בכלי בינה מלאכותית פורצי דרך - כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.
-                     </p>
+                     {showSecondScreen ? (
+                       <p className="text-base leading-relaxed text-right">
+                         הרישום לכל ממשק עימו תעבדו הוא דרך חשבון ה Gmail שלכם (שם משתמש וסיסמא)
+                       </p>
+                     ) : (
+                       <>
+                         <h2 className="text-xl font-bold mb-3 text-right">
+                           משימות ואתגרים לפניך!
+                         </h2>
+                         <p className="text-base leading-relaxed text-right">
+                           התנסות חווייתית בכלי בינה מלאכותית פורצי דרך - כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.
+                         </p>
+                       </>
+                     )}
                    </div>
                  </motion.div>
               </div>
@@ -161,10 +185,10 @@ export default function WelcomeOverview() {
               {/* Center Button Below Cards */}
               <div className="flex justify-center mt-10">
                 <button
-                  onClick={handleStartTasks}
+                  onClick={handleNext}
                   className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 h-10 w-60"
                 >
-                  שנצא לדרך?
+                  {showSecondScreen ? 'שנצא לדרך?' : 'הכנות אחרונות ומתחילים'}
                 </button>
               </div>
             </motion.div>
