@@ -40,19 +40,21 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
 
         {/* Cards container */}
         <div 
-          className="flex justify-start gap-4 max-w-xl"
-          style={{ 
-            flexDirection: cardCount === 1 ? 'column' : 'row'
-          }}
+          className={cardCount === 4 
+            ? "flex justify-start gap-4 max-w-5xl w-full" 
+            : cardCount === 1 
+            ? "flex flex-col gap-4 max-w-xl"
+            : "flex justify-start gap-4 max-w-xl"
+          }
         >
           {cards.map((cardText, index) => (
             <Card 
               key={index}
-              className="border-none shadow-lg rounded-2xl flex-1 min-w-0" 
+              className="border-none shadow-lg rounded-2xl flex-1 min-w-0 flex flex-col" 
               style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}
             >
-              <CardContent className="p-5 h-full flex items-center">
-                <p className="text-white text-right text-base leading-relaxed">
+              <CardContent className="px-5 py-3 flex-1 flex items-center justify-center">
+                <p className="text-white text-center text-base leading-relaxed whitespace-pre-wrap">
                   {cardText}
                 </p>
               </CardContent>

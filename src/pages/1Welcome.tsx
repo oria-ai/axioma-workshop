@@ -89,16 +89,6 @@ export default function WelcomeOverview() {
                      ברוכות וברוכים הבאים, בעוד רגע נצלול לפעילות אינטראקטיבית וסוחפת, שתכניס אתכן ואתכם לעולם המרתק של הבינה המלאכותית (AI).
                    </p>
                  </div>
-
-                 {/* Call-to-Action Button - Hidden on mobile */}
-                 {!isMobile && (
-                   <button
-                     onClick={handleNext}
-                     className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 flex-shrink-0 mt-28 h-10 w-60"
-                   >
-                     {showSecondScreen ? 'שנצא לדרך?' : 'הכנות אחרונות ומתחילים'}
-                   </button>
-                 )}
                </div>
 
                {/* Two Cards Section */}
