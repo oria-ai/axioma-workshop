@@ -39,28 +39,41 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
         </div>
 
         {/* Cards container */}
-        <div 
-          className={cardCount === 4 
-            ? "flex justify-start gap-4 max-w-5xl w-full" 
-            : cardCount === 1 
-            ? "flex flex-col gap-4 max-w-xl"
-            : "flex justify-start gap-4 max-w-xl"
-          }
-        >
-          {cards.map((cardText, index) => (
+        {taskId === "0" ? (
+          <div className="flex justify-start">
             <Card 
-              key={index}
-              className="border-none shadow-lg rounded-2xl flex-1 min-w-0 flex flex-col" 
+              className="border-none shadow-lg rounded-2xl max-w-xl" 
               style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}
             >
-              <CardContent className={`px-5 py-3 flex-1 flex items-center ${taskId === "0" ? "justify-end" : "justify-center"}`}>
-                <p className={`text-white text-base leading-relaxed whitespace-pre-wrap ${taskId === "0" ? "text-right" : "text-center"}`}>
-                  {cardText}
+              <CardContent className="p-6">
+                <p className="text-white text-right text-base leading-relaxed whitespace-pre-wrap">
+                  {cards[0]}
                 </p>
               </CardContent>
             </Card>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <div 
+            className={cardCount === 4 
+              ? "flex justify-start gap-4 max-w-5xl w-full" 
+              : "flex justify-start gap-4 max-w-xl"
+            }
+          >
+            {cards.map((cardText, index) => (
+              <Card 
+                key={index}
+                className="border-none shadow-lg rounded-2xl flex-1 min-w-0 flex flex-col" 
+                style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}
+              >
+                <CardContent className="px-5 py-3 flex-1 flex items-center justify-center">
+                  <p className="text-white text-center text-base leading-relaxed whitespace-pre-wrap">
+                    {cardText}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
 
         {/* Forward Button */}
         <div className="flex justify-start mt-8">
