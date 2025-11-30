@@ -1,18 +1,32 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import SiteFooter from "@/components/SiteFooter";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function WelcomeOverview() {
   const navigate = useNavigate();
+  const location = useLocation();
   const isMobile = useIsMobile();
-  const [showSecondScreen, setShowSecondScreen] = useState(false);
+  
+  // Get screen state from URL params
+  const getScreenFromUrl = () => {
+    const searchParams = new URLSearchParams(location.search);
+    return searchParams.get('screen') === '2';
+  };
+  
+  const [showSecondScreen, setShowSecondScreen] = useState(getScreenFromUrl());
+  
+  // Update state when URL changes
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    setShowSecondScreen(searchParams.get('screen') === '2');
+  }, [location.search]);
 
   const handleNext = () => {
     if (!showSecondScreen) {
-      // First click: show second screen
-      setShowSecondScreen(true);
+      // First click: show second screen via URL
+      navigate('/?screen=2', { replace: true });
     } else {
       // Second click: navigate to tasks
       navigate('/task/0');
@@ -81,15 +95,17 @@ export default function WelcomeOverview() {
               transition={{ duration: 0.5 }}
               className="flex-grow flex flex-col items-center justify-center"
             >
-               {/* Button and Text Section */}
-               <div className={`flex ${isMobile ? 'flex-col items-center' : 'items-start justify-center gap-10'} mb-10 max-w-5xl mx-auto`}>
-                 {/* Header and Body Text */}
-                 <div className="text-right max-w-xl">
-                   <p className="text-xl md:text-2xl leading-relaxed font-semibold" style={{ color: '#192846' }}>
-                     ברוכות וברוכים הבאים, בעוד רגע נצלול לפעילות אינטראקטיבית וסוחפת, שתכניס אתכן ואתכם לעולם המרתק של הבינה המלאכותית (AI).
-                   </p>
+               {/* Button and Text Section - Only show on first screen */}
+               {!showSecondScreen && (
+                 <div className={`flex ${isMobile ? 'flex-col items-center' : 'items-start justify-center gap-10'} mb-10 max-w-5xl mx-auto`}>
+                   {/* Header and Body Text */}
+                   <div className="text-right max-w-xl">
+                     <p className="text-xl md:text-2xl leading-relaxed font-semibold" style={{ color: '#192846' }}>
+                       ברוכות וברוכים הבאים, בעוד רגע נצלול לפעילות אינטראקטיבית וסוחפת, שתכניס אתכן ואתכם לעולם המרתק של הבינה המלאכותית (AI).
+                     </p>
+                   </div>
                  </div>
-               </div>
+               )}
 
                {/* Two Cards Section */}
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto w-full">
