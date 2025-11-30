@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import SiteFooter from "@/components/SiteFooter";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -96,7 +96,11 @@ export default function WelcomeOverview() {
                  {/* Blue Gradient Card */}
                  <motion.div
                    initial={{ opacity: 0, x: -50 }}
-                   animate={{ opacity: 1, x: 0 }}
+                   animate={{ 
+                     opacity: 1, 
+                     x: 0,
+                     scale: showSecondScreen ? 0.98 : 1
+                   }}
                    transition={{ duration: 0.6, delay: 0.2 }}
                    className="relative rounded-2xl p-6 text-white overflow-hidden"
                    style={{
@@ -106,37 +110,63 @@ export default function WelcomeOverview() {
                  >
                   {/* Icon */}
                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                    <img 
-                      src={showSecondScreen ? "/pdf.svg" : "/gamma.svg"} 
-                      alt="AI icon" 
-                      className="w-5 h-5"
-                    />
+                    <AnimatePresence mode="wait">
+                      <motion.img 
+                        key={showSecondScreen ? "pdf" : "gamma"}
+                        src={showSecondScreen ? "/pdf.svg" : "/gamma.svg"} 
+                        alt="AI icon" 
+                        className="w-5 h-5"
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </AnimatePresence>
                   </div>
                    
                    <div className="relative z-10 pt-12">
-                     {showSecondScreen ? (
-                       <p className="text-base leading-relaxed text-right">
-                         פתחו תיקייה על שולחן העבודה שתשמש אתכם לשמירת חומרים ותוצרים
-                       </p>
-                     ) : (
-                       <>
-                         <h2 className="text-xl font-bold mb-3 text-right">
-                           כולם מדברים AI
-                         </h2>
-                         <p className="text-base leading-relaxed text-right">
-                           עולם הבינה המלאכותית משתנה במהירות, וזו ההזדמנות שלכם להתנסות, לחשוב אחרת, ולהבין איך אפשר לרתום את הכלים החדשים לטובת העבודה, הניהול והיצירתיות.
-                           <br /><br />
-                           מצפה לנו מסע של אתגרים, למידה חווייתית ותחרות ידידותית - ואולי גם הפתעה שווה במיוחד למי שיגיעו לפסגה.
-                         </p>
-                       </>
-                     )}
+                     <AnimatePresence mode="wait">
+                       {showSecondScreen ? (
+                         <motion.p 
+                           key="second-screen"
+                           className="text-base leading-relaxed text-right"
+                           initial={{ opacity: 0, y: 20 }}
+                           animate={{ opacity: 1, y: 0 }}
+                           exit={{ opacity: 0, y: -20 }}
+                           transition={{ duration: 0.4 }}
+                         >
+                           פתחו תיקייה על שולחן העבודה שתשמש אתכם לשמירת חומרים ותוצרים
+                         </motion.p>
+                       ) : (
+                         <motion.div
+                           key="first-screen"
+                           initial={{ opacity: 0, y: 20 }}
+                           animate={{ opacity: 1, y: 0 }}
+                           exit={{ opacity: 0, y: -20 }}
+                           transition={{ duration: 0.4 }}
+                         >
+                           <h2 className="text-xl font-bold mb-3 text-right">
+                             כולם מדברים AI
+                           </h2>
+                           <p className="text-base leading-relaxed text-right">
+                             עולם הבינה המלאכותית משתנה במהירות, וזו ההזדמנות שלכם להתנסות, לחשוב אחרת, ולהבין איך אפשר לרתום את הכלים החדשים לטובת העבודה, הניהול והיצירתיות.
+                             <br /><br />
+                             מצפה לנו מסע של אתגרים, למידה חווייתית ותחרות ידידותית - ואולי גם הפתעה שווה במיוחד למי שיגיעו לפסגה.
+                           </p>
+                         </motion.div>
+                       )}
+                     </AnimatePresence>
                    </div>
                  </motion.div>
 
                  {/* Green Gradient Card */}
                  <motion.div
                    initial={{ opacity: 0, x: 50 }}
-                   animate={{ opacity: 1, x: 0 }}
+                   animate={{ 
+                     opacity: 1, 
+                     x: 0,
+                     scale: showSecondScreen ? 0.98 : 1
+                   }}
                    transition={{ duration: 0.6, delay: 0.4 }}
                    className="relative rounded-2xl p-6 text-white overflow-hidden"
                    style={{
@@ -146,40 +176,74 @@ export default function WelcomeOverview() {
                  >
                   {/* Icon */}
                   <div className="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                    <img 
-                      src={showSecondScreen ? "/tip.svg" : "/hill.svg"} 
-                      alt="Tasks icon" 
-                      className="w-5 h-5"
-                    />
+                    <AnimatePresence mode="wait">
+                      <motion.img 
+                        key={showSecondScreen ? "tip" : "hill"}
+                        src={showSecondScreen ? "/tip.svg" : "/hill.svg"} 
+                        alt="Tasks icon" 
+                        className="w-5 h-5"
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </AnimatePresence>
                   </div>
                    
                    <div className="relative z-10 pt-12">
-                     {showSecondScreen ? (
-                       <p className="text-base leading-relaxed text-right">
-                         הרישום לכל ממשק עימו תעבדו הוא דרך חשבון ה Gmail שלכם (שם משתמש וסיסמא)
-                       </p>
-                     ) : (
-                       <>
-                         <h2 className="text-xl font-bold mb-3 text-right">
-                           משימות ואתגרים לפניך!
-                         </h2>
-                         <p className="text-base leading-relaxed text-right">
-                           התנסות חווייתית בכלי בינה מלאכותית פורצי דרך - כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.
-                         </p>
-                       </>
-                     )}
+                     <AnimatePresence mode="wait">
+                       {showSecondScreen ? (
+                         <motion.p 
+                           key="second-screen"
+                           className="text-base leading-relaxed text-right"
+                           initial={{ opacity: 0, y: 20 }}
+                           animate={{ opacity: 1, y: 0 }}
+                           exit={{ opacity: 0, y: -20 }}
+                           transition={{ duration: 0.4 }}
+                         >
+                           הרישום לכל ממשק עימו תעבדו הוא דרך חשבון ה Gmail שלכם (שם משתמש וסיסמא)
+                         </motion.p>
+                       ) : (
+                         <motion.div
+                           key="first-screen"
+                           initial={{ opacity: 0, y: 20 }}
+                           animate={{ opacity: 1, y: 0 }}
+                           exit={{ opacity: 0, y: -20 }}
+                           transition={{ duration: 0.4 }}
+                         >
+                           <h2 className="text-xl font-bold mb-3 text-right">
+                             משימות ואתגרים לפניך!
+                           </h2>
+                           <p className="text-base leading-relaxed text-right">
+                             התנסות חווייתית בכלי בינה מלאכותית פורצי דרך - כל משימה תזמן לכם הזדמנות להתנסות, לחקור ולגלות מה אפשר לעשות עם הכלים המתקדמים ביותר שיש לעולם ה-AI להציע.
+                           </p>
+                         </motion.div>
+                       )}
+                     </AnimatePresence>
                    </div>
                  </motion.div>
               </div>
 
               {/* Center Button Below Cards */}
               <div className="flex justify-center mt-10">
-                <button
+                <motion.button
                   onClick={handleNext}
                   className="bg-white text-black hover:bg-gray-100 rounded-xl text-lg font-bold shadow-md transition-all hover:scale-105 h-10 w-60"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  {showSecondScreen ? 'שנצא לדרך?' : 'הכנות אחרונות ומתחילים'}
-                </button>
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={showSecondScreen ? "second" : "first"}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {showSecondScreen ? 'שנצא לדרך?' : 'הכנות אחרונות ומתחילים'}
+                    </motion.span>
+                  </AnimatePresence>
+                </motion.button>
               </div>
             </motion.div>
           </div>
