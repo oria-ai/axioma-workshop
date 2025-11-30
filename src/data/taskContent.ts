@@ -162,7 +162,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 2,
-          content: "בקשו מהצ'אט שימצא מסמך מדיניות רשמי ועדכני על שימוש אחראי ב-AI ממדינה באירופה (למשל גרמניה, צרפת, פינלנד או האיחוד האירופי), והורידו אותו לתיקייה.",
+          content: "בקשו מהצט שימצא לכם קישור לאתר בו מופיעה מדיניות רשמית ועדכנית על שימוש אחראי ב-AI ממדינה באירופה (למשל גרמניה, צרפת, פינלנד או האיחוד האירופי).",
         },
         {
           id: 3,
@@ -180,7 +180,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 5,
-          content: "הדביקו את הקישור שמצאתם בסעיף 2, וכן את הקישור מהאתר של GOV.IL ",
+          content: "הדביקו את שני הקישורים (מסעיף 2 ומסעיף 4) לNotebookLM.",
         },
         {
           id: 6,
@@ -194,83 +194,35 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
     },
     {
       id: 3,
-      title: "תרגום והשוואת מסמכי מדיניות AI",
-      bgColor: "bg-blue-100",
-      subCards: [
-        {
-          id: 1,
-          content: "לאחר איתור המסמך האירופי, הורידו ושימרו את המסמך כ PDF בתיקייה שפתחתם.",
-        },
-        {
-          id: 2,
-          content: "העלו את השני הקבצים ל chat gpt / claude / gemini ובקשו ממנו שיבצע השוואה על בסיס פרמטרים שנראים לכם רלוונטים כמו: מציאת נקודות דמיון ושוני, עקרונות חוזרים, התייחסויות ייחודיות.",
-          actions: [
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
-          ],
-        },
-        {
-          id: 3,
-          content: "המסמך הישראלי כבר מצורף – את האירופי תאתרו בעצמכם בעזרת chat gpt / claude / gemini",
-          isTip: true,
-        },
-      ],
-    },
-    {
-      id: 4,
-      title: "השוואת מדיניות באקסל עם כלי שפה",
-      bgColor: "bg-blue-100",
-      subCards: [
-        {
-          id: 1,
-          content: `בקשו מ- Chat-GPT / Claude / Gemini להכין טבלה שמשווה בין ההמלצות המרכזיות (דמיון והבדלים), בצורה המתאימה לייצוא לאקסל (בפורמט .CSV).`,
-          actions: [
-            { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
-            { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },
-            { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
-          ],
-        },
-      ],
-    },
-    {
-      id: 5,
       title: "העמקה ויצירת פודקאסט ב-NotebookLM",
       bgColor: "bg-blue-100",
       subCards: [
         {
           id: 1,
-          content: "הדביקו את התובנות מהכלי בו השתמשתם ב-NotebookLM.",
-          actions: [
-            { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/', tooltipKey: 'notebooklm' },
-          ],
-        },
-        {
-          id: 2,
-          content: `בקשו העמקה (מגמות, פערים, יישום ציבורי/משרדי).
+          content: `בקשו מNotebookLM העמקה (מגמות, פערים, יישום ציבורי/משרדי).
 דוגמה לפנייה אחת מרוכזת:
 "נתח/י מגמות ודפוסים מההשוואה, מה ניתן ללמוד מהפערים, וכיצד ליישם את ההמלצות בהקשר ציבורי/משרדי."`,
         },
         {
-          id: 3,
+          id: 2,
           content: `בקשו לנסח תסריט לפודקאסט כתוב שמסכם את העיקר:
 המלצות ליישום עתידי
 דגשים מהשוואת הגישות
 מה חשוב להטמיע בארגון ממשלתי`,
         },
         {
-          id: 4,
+          id: 3,
           content: "לחצו Deep Dive conversation (בצד ימין) כדי לחולל את הפודקאסט.",
         },
         {
-          id: 5,
+          id: 4,
           content: "העתיקו את הקישור לפודקאסט (על ידי לחיצה על כפתור share) והדביקו אותו בפאדלט.",
           actions: [
             { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
           ],
         },
         {
-          id: 6,
+          id: 5,
           content: "בזמן שהנוטבוק חושב ניתן להתקדם הלאה עד שמייצר את הפודקאסט.",
           isTip: true,
         },
@@ -372,7 +324,7 @@ T - Time-bound: תחומה בזמן, עם מועד יעד ברור`,
           id: 1,
           content: `העזרו בכלי שבחרתם או באחד מכלי ה AI שלמטה לתכנן את המצגת.
 בקשו ממנו סיוע בתכנון המצגת - 
-בחירת הנושאים העיקריים, חלוקת השקפים והתוכן הנדרש.`,
+בחירת הנושאים העיקריים, חלוקת השקפים (עד 8) והתוכן הנדרש.`,
           actions: [
             { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
             { type: 'link', label: 'Gemini', url: 'https://gemini.google.com/', tooltipKey: 'gemini' },

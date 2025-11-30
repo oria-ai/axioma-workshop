@@ -9,7 +9,7 @@ export default function SiteFooter({ className }: SiteFooterProps) {
   // Navigation items - always show all items
   const navigationItems = [
     { label: "עמוד הבית", path: "/" },
-    { label: "הכנות אחרונות", path: "/?screen=2" },
+    { label: "הכנות לסדנא", path: "/?screen=2" },
     { label: "משימות משולחן העבודה", path: "/task/0" },
     { label: "המסע לפתרון אתגרים", path: "/intro" },
     { label: "סיכום", path: "/summary" }
