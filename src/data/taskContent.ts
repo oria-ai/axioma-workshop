@@ -57,7 +57,7 @@ export const TASK_INTRO_DATA: Record<string, {
     introText: `במהלך סדרת המשימות תתנסו בכלי בינה מלאכותית כדי לשפר את ניהול המשאבים האנושיים שלכם.`,
     cards: [
       "ניתוח קורות חיים", 
-      "בניית תהליך קליטת עובד",
+      "בניית תהליך קליטת עובד.ת",
       "בניית תוכנית חניכה",
       "תכנון שיחות משוב והערכה",
     ]
@@ -130,11 +130,6 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
             { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
           ],
         },
-        {
-          id: 6,
-          content: "ננו בננה (Nano Banana) הוא שם נוסף שבו השתמשו למודל ליצירה ועריכת תמונות, שנקרא כעת Gemini 2.5 Flash Image.",
-          isTip: true,
-        },
       ],
     },
   ],
@@ -166,7 +161,7 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 2,
-          content: "היכנסו ל- Chat-GPT / Claude / Gemini.",
+          content: "היכנסו לאחד ממודלי השפה - Chat-GPT / Claude / Gemini.",
           actions: [
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
             { type: 'link', label: 'Claude', url: 'https://claude.ai/', tooltipKey: 'claude' },
@@ -179,10 +174,29 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 4,
-          content: "השוו למסמך הישראלי שפורסם על ידי מערך הדיגיטל הלאומי (מצורף בקישור).",
+          content: "בואו נמצא את מסמך המדיניות של מדינת ישראל. היכנסו לקישור מאתר GOV.IL",
           actions: [
-            { type: 'download', label: 'להורדת הקובץ', fileUrl: 'https://drive.google.com/file/d/14p1kiohS6Sebg7376RTAquNikdyoY6D7/view?usp=sharing' },
+            { type: 'link', label: 'GOV.IL', url: 'https://drive.google.com/file/d/14p1kiohS6Sebg7376RTAquNikdyoY6D7/view', tooltipKey: 'gov.il' },  
           ],
+        },
+        {
+          id: 5,
+          content: "היכנסו ל - NotebookLM",
+          actions: [
+            { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/', tooltipKey: 'notebooklm' },
+          ],
+        },
+        {
+          id: 6,
+          content: "הדביקו את הקישור שמצאתם בסעיף 2, וכן את הקישור מהאתר של GOV.IL ",
+        },
+        {
+          id: 7,
+          content: 'כתבו בשורת החיפוש: צור לי השוואה בין המדיניות של מדינת ישראל לבין המדיניות שעולה מהקישור שצירפתי.\n\n(אתם יכולים לבקש התייחסות להיבטים שונים כמו נקודות זהות והבדלים, עקרונות חוזרים וכדומה).',
+        },
+        {
+          id: 8,
+          content: "בקשו מהכלי שימיר לכם את ההשווה לטבלה (במידה והוא לא עשה את זה בעצמו)",
         },
       ],
     },
@@ -258,7 +272,15 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
         },
         {
           id: 5,
-          content: "שמרו את התסריט/הפודקאסט לשיתוף בהמשך.",
+          content: "העתיקו את הקישור לפודקאסט (על ידי לחיצה על כפתור share) והדביקו אותו בפאדלט.",
+          actions: [
+            { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
+          ],
+        },
+        {
+          id: 6,
+          content: "בזמן שהנוטבוק חושב ניתן להתקדם הלאה עד שמייצר את הפודקאסט.",
+          isTip: true,
         },
       ],
     }],
@@ -1016,7 +1038,7 @@ export const TASK_INSTRUCTIONS: Record<string, InstructionCard[]> = Object.fromE
 
 export const TASKS: Record<string, { title: string; shortTitle: string; description: string; fileUrl?: string }> = {
   "0": {
-    title: "משימת פתיחה",
+    title: "משימת פתיחה - יצירת תמונה ועיבודה",
     shortTitle: "משימת פתיחה",
     description: "יצירת תמונת צוות עם AI"
   },

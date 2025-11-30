@@ -34,7 +34,7 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
             <Lightbulb className="h-4 w-4" style={{ color: '#5857E1' }} />
           </div>
           <h3 className="text-xl font-bold text-white text-right">
-            {taskId === "0" ? "מה תעשו במשימה?" : "מה תעשו במשימות?"}
+            {taskId === "0" ? "מה תלמדו במשימה?" : "מה תלמדו במשימות?"}
           </h3>
         </div>
 
@@ -53,8 +53,8 @@ export default function TaskIntroScreen({ taskId, onContinue }: TaskIntroScreenP
               className="border-none shadow-lg rounded-2xl flex-1 min-w-0 flex flex-col" 
               style={{ background: 'linear-gradient(180deg, #5857E1 0%, #3E74D4 100%)' }}
             >
-              <CardContent className="px-5 py-3 flex-1 flex items-center justify-center">
-                <p className="text-white text-center text-base leading-relaxed whitespace-pre-wrap">
+              <CardContent className={`px-5 py-3 flex-1 flex items-center ${taskId === "0" ? "justify-end" : "justify-center"}`}>
+                <p className={`text-white text-base leading-relaxed whitespace-pre-wrap ${taskId === "0" ? "text-right" : "text-center"}`}>
                   {cardText}
                 </p>
               </CardContent>

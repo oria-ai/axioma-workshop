@@ -21,15 +21,15 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
           </p>
         </div>
 
-        {/* Dual Instructions - Mobile: stacked cards, Desktop: 3-row structure */}
+        {/* Dual Instructions - Mobile: stacked cards, Desktop: 2 cards side by side */}
         {isMobile ? (
           <div className="grid grid-cols-1 gap-8 w-full">
             {/* Mobile First Card */}
             <Card className="bg-white/95 shadow-lg">
               <CardContent className="p-6">
-                <div className="flex flex-col items-center justify-between gap-5 h-full min-h-[250px]">
+                <div className="flex flex-col gap-5">
                   <p className="text-xs font-semibold text-right leading-relaxed text-[#192846]">
-                   1.	סרקו את ה QR באחד הפלאפונים של חברי הקבוצה, או{' '}
+                   1.	{' '}
                    <a
                      href="https://gemini.google.com/gem/e14c3940a116?usp=sharing"
                      target="_blank"
@@ -40,11 +40,6 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
                    </a>
                    {' '}(אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
                   </p>
-                  <img 
-                    src="/qr1.png" 
-                    alt="קוד QR ליצירת קשר עם הסוכן" 
-                    className="w-48 max-w-full rounded-2xl"
-                  />
                   <p className="text-xs font-semibold text-right leading-relaxed text-[#192846]">
                     קיבלתם מהסוכן פסקה שמציגה כיוונים לשיתופי פעולה. עכשיו עוברים למיפוי:
                   </p>
@@ -55,9 +50,9 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
             {/* Mobile Second Card */}
             <Card className="bg-white/95 shadow-lg">
               <CardContent className="p-6">
-                <div className="flex flex-col items-center justify-between gap-5 h-full min-h-[250px]">
+                <div className="flex flex-col gap-5">
                   <p className="text-xs font-semibold text-right leading-relaxed whitespace-pre-wrap text-[#192846]">
-                    {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך ה־QR או `}
+                    {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך הקישור `}
                     <a
                       href="https://padlet.com/axiomedu25/mydeskai-wdvtssyf6gtx72ab"
                       target="_blank"
@@ -73,86 +68,63 @@ export default function AiPartnerScreen({ onContinue, nextButtonText }: AiPartne
                     />
                     {`צהוב בתחתית והעלו את התמונה.\nכך ניצור לוח משותף שיציג את מפת הקשרים המלאה ויאפשר לזהות ממשקים מרכזיים להמשך עבודה משותפת.`}
                   </p>
-                  <img 
-                    src="/qr2.png" 
-                    alt="קוד QR להעלאת הטבלה לפאדלט" 
-                    className="w-48 max-w-full rounded-2xl"
-                  />
                 </div>
               </CardContent>
             </Card>
           </div>
         ) : (
-          /* Desktop: 3-row structure for aligned content */
-          <div className="w-full space-y-8">
-            {/* Row 1: First texts */}
-            <div className="grid grid-cols-2 gap-12">
-              <div className="flex justify-center px-6">
-                <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
-                  1.	סרקו את ה QR באחד הפלאפונים של חברי הקבוצה, או{' '}
-                  <a
-                    href="https://gemini.google.com/gem/e14c3940a116?usp=sharing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 underline font-semibold"
-                  >
-                    היכנסו לקישור
-                  </a>
-                  {' '}(אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
-                </p>
-              </div>
-              <div className="flex justify-center px-6">
-                <p className="text-xs md:text-sm font-semibold text-right leading-relaxed whitespace-pre-wrap text-[#192846]">
-                  {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך ה־QR או `}
-                  <a
-                    href="https://padlet.com/axiomedu25/mydeskai-wdvtssyf6gtx72ab"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 underline font-semibold"
-                  >
-                    הקישור
-                  </a>
-                  {`.\nג.\tלחצו על ה`}
-                  <span
-                    className="inline-block align-middle rounded-full bg-yellow-400 w-2.5 h-2.5 mx-1 relative -top-0.5"
-                    aria-hidden="true"
-                  />
-                  {`צהוב בתחתית והעלו את התמונה.`}
-                </p>
-              </div>
-            </div>
+          /* Desktop: 2 cards side by side */
+          <div className="grid grid-cols-2 gap-12 w-full">
+            {/* Left Card */}
+            <Card className="bg-white/95 shadow-lg">
+              <CardContent className="p-6">
+                <div className="flex flex-col gap-5">
+                  <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
+                    1.{' '}
+                    <a
+                      href="https://gemini.google.com/gem/e14c3940a116?usp=sharing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 underline font-semibold"
+                    >
+                      היכנסו לקישור
+                    </a>
+                    {' '}(אין צורך לעבוד במקביל אלא יחד באותו מכשיר), כתבו לסוכן "שלום" בשורת הפתיחה והתחילו לעבוד עימו.
+                  </p>
+                  <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
+                    קיבלתם מהסוכן פסקה שמציגה כיוונים לשיתופי פעולה. עכשיו עוברים למיפוי:
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
 
-            {/* Row 2: QR codes */}
-            <div className="grid grid-cols-2 gap-12">
-              <div className="flex justify-center">
-                <img 
-                  src="/qr1.png" 
-                  alt="קוד QR ליצירת קשר עם הסוכן" 
-                  className="w-48 md:w-56 max-w-full rounded-2xl"
-                />
-              </div>
-              <div className="flex justify-center">
-                <img 
-                  src="/qr2.png" 
-                  alt="קוד QR להעלאת הטבלה לפאדלט" 
-                  className="w-48 md:w-56 max-w-full rounded-2xl"
-                />
-              </div>
-            </div>
-
-            {/* Row 3: Bottom texts */}
-            <div className="grid grid-cols-2 gap-12">
-              <div className="flex justify-center px-6">
-                <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
-                  קיבלתם מהסוכן פסקה שמציגה כיוונים לשיתופי פעולה. עכשיו עוברים למיפוי:
-                </p>
-              </div>
-              <div className="flex justify-center px-6">
-                <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
-                  כך ניצור לוח משותף שיציג את מפת הקשרים המלאה ויאפשר לזהות ממשקים מרכזיים להמשך עבודה משותפת.
-                </p>
-              </div>
-            </div>
+            {/* Right Card */}
+            <Card className="bg-white/95 shadow-lg">
+              <CardContent className="p-6">
+                <div className="flex flex-col gap-5">
+                  <p className="text-xs md:text-sm font-semibold text-right leading-relaxed whitespace-pre-wrap text-[#192846]">
+                    {`2.\tשתפו את החיבור ביניכם בפאדלט.\nאיך עושים את זה?\nא.\tצלמו מסך של הפסקה.\nב.\tהיכנסו לפאדלט דרך `}
+                    <a
+                      href="https://padlet.com/axiomedu25/mydeskai-wdvtssyf6gtx72ab"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 underline font-semibold"
+                    >
+                      הקישור
+                    </a>
+                    {`.\nג.\tלחצו על ה`}
+                    <span
+                      className="inline-block align-middle rounded-full bg-yellow-400 w-2.5 h-2.5 mx-1 relative -top-0.5"
+                      aria-hidden="true"
+                    />
+                    {`צהוב בתחתית והעלו את התמונה.`}
+                  </p>
+                  <p className="text-xs md:text-sm font-semibold text-right leading-relaxed text-[#192846]">
+                    כך ניצור לוח משותף שיציג את מפת הקשרים המלאה ויאפשר לזהות ממשקים מרכזיים להמשך עבודה משותפת.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
