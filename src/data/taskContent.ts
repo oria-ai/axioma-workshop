@@ -102,14 +102,10 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.`,
-        },
-        {
-          id: 2,
           content: "צלמו את כל חברי הצוות ושימרו את התמונה בתיקייה שפתחתם במיוחד לטובת התנסות זו.",
         },
         {
-          id: 3,
+          id: 2,
           content: `העלו את התמונה למודל Nano Banana שפועל בתוך Gemini:
           א. בשורת החיפוש, לחצו על "Tools"
           ב. בחלון שנפתח, לחצו על "Create images"
@@ -120,11 +116,11 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           ],
         },
         {
-          id: 4,
+          id: 3,
           content: "הסירו את הרקע הקיים בתמונה ובחרו רקע חדש באווירת הכנס באמצעות כתיבת הנחייה בשורת הפרומפט.",
         },
         {
-          id: 5,
+          id: 4,
           content: "העלו את התמונה לפאדלט",
           actions: [
             { type: 'link', label: 'Padlet', url: 'https://padlet.com/axiomedu25/mydeskai-4llptfwecil07kvg', tooltipKey: 'padlet' },
@@ -157,10 +153,6 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
       subCards: [
         {
           id: 1,
-          content: `פיתחו תיקייה על שולחן העבודה שלכם, שתשמש אתכם בכל העבודה עם הממשק.`,
-        },
-        {
-          id: 2,
           content: "היכנסו לאחד ממודלי השפה - Chat-GPT / Claude / Gemini.",
           actions: [
             { type: 'link', label: 'ChatGPT', url: 'https://chatgpt.com', tooltipKey: 'chatgpt' },
@@ -169,33 +161,33 @@ export const RAW_TASK_INSTRUCTIONS: Record<string, Array<{
           ],
         },
         {
-          id: 3,
+          id: 2,
           content: "בקשו מהצ'אט שימצא מסמך מדיניות רשמי ועדכני על שימוש אחראי ב-AI ממדינה באירופה (למשל גרמניה, צרפת, פינלנד או האיחוד האירופי), והורידו אותו לתיקייה.",
         },
         {
-          id: 4,
+          id: 3,
           content: "בואו נמצא את מסמך המדיניות של מדינת ישראל. היכנסו לקישור מאתר GOV.IL",
           actions: [
             { type: 'link', label: 'GOV.IL', url: 'https://drive.google.com/file/d/14p1kiohS6Sebg7376RTAquNikdyoY6D7/view', tooltipKey: 'gov.il' },  
           ],
         },
         {
-          id: 5,
+          id: 4,
           content: "היכנסו ל - NotebookLM",
           actions: [
             { type: 'link', label: 'NotebookLM', url: 'https://notebooklm.google.com/', tooltipKey: 'notebooklm' },
           ],
         },
         {
-          id: 6,
+          id: 5,
           content: "הדביקו את הקישור שמצאתם בסעיף 2, וכן את הקישור מהאתר של GOV.IL ",
         },
         {
-          id: 7,
+          id: 6,
           content: 'כתבו בשורת החיפוש: צור לי השוואה בין המדיניות של מדינת ישראל לבין המדיניות שעולה מהקישור שצירפתי.\n\n(אתם יכולים לבקש התייחסות להיבטים שונים כמו נקודות זהות והבדלים, עקרונות חוזרים וכדומה).',
         },
         {
-          id: 8,
+          id: 7,
           content: "בקשו מהכלי שימיר לכם את ההשווה לטבלה (במידה והוא לא עשה את זה בעצמו)",
         },
       ],
