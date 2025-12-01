@@ -9,11 +9,11 @@ export default function SiteFooter({ className }: SiteFooterProps) {
   // Navigation items - always show all items
   const navigationItems = [
     { label: "עמוד הבית", path: "/" },
-    { label: "הכנות לסדנא", path: "/?screen=2" },
+    { label: "הכנות לסדנא", path: "/setup" },
     { label: "משימות משולחן העבודה", path: "/task/0" },
     { label: "המסע לפתרון אתגרים", path: "/intro" },
     { label: "סיכום", path: "/summary" }
-    ];
+  ];
 
   return (
     <footer className={cn("mt-auto py-4 border-t border-primary/10", className)}>

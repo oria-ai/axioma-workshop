@@ -15,6 +15,7 @@ import Summary from "./pages/8Summary";
 import NotFound from "./pages/NotFound";
 import Task from "./pages/3Task";
 import WelcomeOverview from "./pages/1Welcome";
+import Setup from "./pages/2Setup";
 
 // Create a client
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
           <Routes>
             {/* Task/Mission Flow */}
             <Route path="/" element={<WelcomeOverview />} />
+            <Route path="/setup" element={<Setup />} />
             <Route path="/task/:taskId" element={<Task />} />
             
             {/* Workshop Flow */}
